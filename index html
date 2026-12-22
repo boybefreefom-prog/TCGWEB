@@ -3480,10 +3480,10 @@
   });
 
   $('topupBtn').addEventListener('click', () => {
-    state.balance += 10000.00;
+    state.balance += 100000.00;
     logHistory('topup', 'เติมเงินเครดิต Global', 10000.00);
     updateWallet();
-    showToast('เติมเงินทดสอบ +$10,000.00 สำเร็จ');
+    showToast('เติมเงินทดสอบ +$100,000.00 สำเร็จ');
   });
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
