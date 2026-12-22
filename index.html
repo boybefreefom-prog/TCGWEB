@@ -71,7 +71,7 @@
       z-index: 1;
     }
 
-    /* ================= HEADER & LIVE TICKER ================= */
+    /* ================= HEADER & TICKER ================= */
     .top-header {
       position: relative;
       z-index: 30;
@@ -181,12 +181,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
       color: #e2e8f0;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.4s ease;
     }
     .ticker-content b { color: #fde047; }
     .ticker-content span.green { color: #34d399; font-weight: 700; }
 
-    /* Auto-hiding Install Prompt Strip (Browser mode only) */
     .install-prompt-strip {
       position: relative;
       z-index: 26;
@@ -221,7 +220,6 @@
       font-size: 13px !important;
     }
 
-    /* Pull Announcement Ribbon */
     .global-ribbon {
       position: absolute;
       top: 100px;
@@ -240,7 +238,7 @@
       transform: translateY(-25px) scale(0.92);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.45s ease;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -264,7 +262,7 @@
       z-index: 150;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s ease;
+      transition: 0.35s ease;
       box-shadow: 0 8px 25px rgba(0,0,0,0.85);
       white-space: nowrap;
       max-width: 92%;
@@ -276,7 +274,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Screens */
+    /* Screens (slower, smoother transitions) */
     .screen {
       position: relative;
       z-index: 10;
@@ -290,11 +288,11 @@
     }
     .screen.active {
       display: flex;
-      animation: screenIn 0.25s ease;
+      animation: screenIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes screenIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .screen.immersive {
@@ -306,7 +304,7 @@
       pointer-events: none;
     }
     .bottom-nav {
-      transition: transform 0.28s ease, opacity 0.28s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
     /* ================= STEP 1: PACK SLIDER ================= */
@@ -336,7 +334,7 @@
       position: absolute;
       width: 196px;
       height: 300px;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
       will-change: transform, opacity;
       cursor: pointer;
     }
@@ -368,15 +366,26 @@
     .visual-pack::before { top: 0; }
     .visual-pack::after { bottom: 0; }
 
-    /* Custom Pack Image Layer */
+    /* FULL-BLEED CUSTOM PACK IMAGE FIX */
+    .visual-pack.custom-full-pack {
+      padding: 0 !important;
+      border: none !important;
+      background: #05070f !important;
+    }
+    .visual-pack.custom-full-pack::before,
+    .visual-pack.custom-full-pack::after {
+      display: none !important;
+    }
     .pack-custom-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 4;
-      pointer-events: none;
+      object-position: center;
+      border-radius: 8px;
+      z-index: 5;
+      display: block;
     }
 
     .theme-ruins {
@@ -478,7 +487,7 @@
       width: 7px; height: 7px;
       border-radius: 50%;
       background: #475569;
-      transition: 0.22s;
+      transition: 0.35s ease;
       cursor: pointer;
     }
     .dot.active {
@@ -498,7 +507,6 @@
       margin-bottom: 6px;
     }
 
-    /* Pack Custom Image Controls */
     .pack-custom-bar {
       display: flex;
       gap: 8px;
@@ -621,7 +629,7 @@
     }
     .btn-purple-grad:active { transform: scale(0.97); }
 
-    /* ================= STEP 3: UPGRADED SWIPE-TO-TEAR PACK ================= */
+    /* ================= STEP 3: SCISSOR / ENERGY BLADE CUT TEAR ================= */
     #screen-tear {
       padding: 0;
       align-items: center;
@@ -638,14 +646,10 @@
       z-index: 10;
       text-align: center;
       flex-shrink: 0;
-      animation: hintFloat 1.6s infinite ease-in-out;
-    }
-    @keyframes hintFloat {
-      0%, 100% { opacity: 0.85; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-4px); }
+      transition: opacity 0.4s ease;
     }
 
-    .tear-zone {
+    .cut-stage {
       position: relative;
       flex: 1;
       width: 100%;
@@ -654,207 +658,229 @@
       justify-content: center;
       touch-action: none;
       overflow: hidden;
-      cursor: grab;
+      cursor: ew-resize;
     }
-    .tear-zone:active { cursor: grabbing; }
 
-    /* Dynamic burst beam behind pack */
-    .tear-beam {
+    /* Background energy beam from inside pack */
+    .cut-energy-beam {
       position: absolute;
-      width: 120px;
-      height: 480px;
+      width: 0px;
+      height: 460px;
       background: radial-gradient(ellipse at center,
         rgba(255,255,255,0.98) 0%,
         rgba(253,224,71,0.88) 25%,
-        rgba(236,72,153,0.45) 55%,
-        transparent 80%);
-      filter: blur(20px);
-      opacity: 0;
-      transform: scale(0.4);
-      transition: opacity 0.2s ease;
-      pointer-events: none;
-    }
-
-    /* Golden energy arcs shooting out */
-    .tear-shock-arc {
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      border: 3px solid #fef08a;
-      box-shadow: 0 0 35px #f59e0b, inset 0 0 25px #ec4899;
+        rgba(236,72,153,0.5) 55%,
+        transparent 82%);
+      filter: blur(24px);
       opacity: 0;
       pointer-events: none;
-      z-index: 15;
-    }
-    .tear-shock-arc.burst {
-      animation: tearArcBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes tearArcBurst {
-      0% { transform: scale(0.2) rotate(0deg); opacity: 1; }
-      100% { transform: scale(2.4) rotate(45deg); opacity: 0; }
+      transition: opacity 0.35s ease;
     }
 
-    .tear-pack-holder {
+    /* Pack container for Scissors Cut */
+    .cut-pack-box {
       position: relative;
-      width: 215px;
-      height: 335px;
+      width: 222px;
+      height: 342px;
       z-index: 6;
-      will-change: transform;
-      filter: drop-shadow(0 20px 35px rgba(0,0,0,0.9));
+      transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
     }
 
-    /* Laser seam fissure along the top tear line */
-    .tear-seam-fissure {
+    /* Inner dark/glowing cavity revealed when top flap peels back */
+    .cut-pack-cavity {
       position: absolute;
-      top: 102px;
-      left: -6px;
-      right: -6px;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, #fff 15%, #fef08a 50%, #fff 85%, transparent);
-      box-shadow:
-        0 0 14px 4px #fef08a,
-        0 0 30px 10px #f59e0b,
-        0 0 50px 16px rgba(236, 72, 153, 0.65);
-      z-index: 18;
-      pointer-events: none;
-      transition: transform 0.15s ease;
-    }
-    .tear-seam-fissure::before {
-      content: '';
-      position: absolute;
-      inset: -6px 0;
-      background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,0.9) 14px 18px, transparent 18px 36px);
-      opacity: 0.6;
-      filter: blur(2px);
-      animation: seamScan 1.2s linear infinite;
-    }
-    @keyframes seamScan {
-      from { transform: translateX(-30px); }
-      to { transform: translateX(30px); }
-    }
-
-    /* Top & Bottom halves of pack */
-    .tear-top-piece {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 104px;
-      z-index: 12;
-      overflow: hidden;
-      transform-origin: 70% 100%;
-      will-change: transform;
-      pointer-events: none;
-      border-radius: 8px 8px 0 0;
-    }
-
-    .tear-bottom-piece {
-      position: absolute;
-      top: 102px; bottom: 0; left: 0; right: 0;
-      z-index: 9;
-      overflow: hidden;
-      will-change: transform, filter;
-      border-radius: 0 0 8px 8px;
-    }
-
-    /* Animated Upward Swipe Guide Arrow */
-    .swipe-guide-arrow {
-      position: absolute;
-      bottom: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      pointer-events: none;
-      animation: guideFloat 1.4s infinite ease-in-out;
-      opacity: 0.92;
-    }
-    @keyframes guideFloat {
-      0%, 100% { transform: translate(-50%, 8px); opacity: 0.55; }
-      50% { transform: translate(-50%, -10px); opacity: 1; }
-    }
-    .swipe-guide-arrow span {
-      font-size: 11px;
-      background: rgba(0,0,0,0.7);
-      border: 1px solid rgba(253,224,71,0.65);
-      color: #fef08a;
-      padding: 2px 9px;
-      border-radius: 99px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .swipe-guide-arrow svg {
-      width: 24px;
+      left: 4px;
+      right: 4px;
+      top: 88px;
       height: 24px;
-      stroke: #fde047;
-      filter: drop-shadow(0 0 8px #f59e0b);
+      background: linear-gradient(90deg, #fef08a, #ffffff, #ec4899, #fef08a);
+      border-radius: 10px;
+      box-shadow: 0 0 28px 10px #fde047, 0 0 55px 18px #ec4899;
+      z-index: 5;
+      opacity: 0;
+      transform: scaleY(0.2);
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
-    /* Tear Sparks */
-    .seam-spark {
+    /* Bottom fixed half of pack (below seam at y=98px) */
+    .cut-pack-bottom {
       position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff 0%, #fde047 50%, transparent 80%);
+      top: 98px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.85);
+      z-index: 7;
+      background: #05070f;
+    }
+    .cut-pack-bottom > div {
+      position: absolute;
+      top: -98px;
+      left: 0;
+      width: 222px;
+      height: 342px;
+    }
+
+    /* Right uncut portion of top strip */
+    .cut-pack-top-uncut {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 98px;
+      overflow: hidden;
+      border-radius: 8px 8px 0 0;
+      z-index: 8;
+      will-change: clip-path;
+    }
+    .cut-pack-top-uncut > div {
+      width: 222px;
+      height: 342px;
+    }
+
+    /* Left cut & peeling foil flap */
+    .cut-pack-top-peeled {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 222px;
+      height: 98px;
+      overflow: hidden;
+      border-radius: 8px 8px 0 0;
+      z-index: 12;
+      transform-origin: left bottom;
+      will-change: clip-path, transform;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.7));
       pointer-events: none;
+    }
+    .cut-pack-top-peeled > div {
+      width: 222px;
+      height: 342px;
+    }
+
+    /* Glowing Jagged Cut Line behind the blade */
+    .cut-line-trail {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      height: 5px;
+      width: 0px;
+      background: linear-gradient(90deg, #fef08a, #fff, #fde047);
+      box-shadow:
+        0 0 12px 3px #fde047,
+        0 0 26px 8px #f59e0b,
+        0 0 45px 14px rgba(236, 72, 153, 0.7);
+      z-index: 16;
+      pointer-events: none;
+      border-radius: 4px;
+    }
+
+    /* Energy Scissors / Blade Cutter Head */
+    .energy-scissor-head {
+      position: absolute;
+      top: 96px;
+      left: 0px;
+      width: 44px;
+      height: 44px;
+      transform: translate(-50%, -50%);
       z-index: 20;
-      animation: sparkShoot 0.55s ease-out forwards;
+      pointer-events: none;
+      filter: drop-shadow(0 0 14px #fde047) drop-shadow(0 0 26px #ec4899);
+      transition: opacity 0.3s ease;
+    }
+    .scissor-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed rgba(253, 224, 71, 0.85);
+      animation: scissorSpin 3.2s linear infinite;
+    }
+    @keyframes scissorSpin {
+      to { transform: rotate(360deg); }
+    }
+    .scissor-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, #fde047 50%, #ec4899 90%);
+      box-shadow: 0 0 22px #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .scissor-core.snip {
+      animation: scissorSnip 0.28s ease;
+    }
+    @keyframes scissorSnip {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(-18deg) scale(1.18); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Foil / Spark Debris from cutting */
+    .cut-spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #fde047 50%, transparent 82%);
+      pointer-events: none;
+      z-index: 22;
+      animation: sparkShoot 0.68s ease-out forwards;
     }
     @keyframes sparkShoot {
-      0% { transform: translate(0,0) scale(1.2); opacity: 1; }
+      0% { transform: translate(0,0) scale(1.25); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; }
     }
 
-    /* Final tear burst class */
-    .tear-pack-holder.bursting {
-      animation: holderBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes holderBurst {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.14); filter: brightness(1.8); }
-      100% { transform: scale(0.2); opacity: 0; filter: brightness(3); }
+    /* Bursting state when cut finishes */
+    .cut-pack-box.rip-burst {
+      transform: scale(1.18);
+      filter: brightness(2.2);
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s ease, opacity 0.75s ease 0.15s;
     }
 
-    /* Tear Progress Panel */
-    .tear-swipe-panel {
+    /* Cut Progress Panel */
+    .cut-progress-panel {
       position: relative;
       z-index: 22;
       width: 86%;
       margin-bottom: 18px;
       flex-shrink: 0;
     }
-    .tear-hint-row {
+    .cut-hint-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: #cbd5e1;
       margin-bottom: 7px;
       padding: 0 2px;
     }
-    .tear-hint-row b { color: #fde047; }
-    .progress-rail {
+    .cut-hint-row b { color: #fde047; font-family: 'Orbitron', sans-serif; }
+    .cut-rail {
       width: 100%;
-      height: 10px;
+      height: 11px;
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
       border-radius: 99px;
       overflow: hidden;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
     }
-    .progress-fill {
+    .cut-rail-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6 0%, #a855f7 45%, #f59e0b 75%, #fde047 100%);
+      background: linear-gradient(90deg, #3b82f6 0%, #a855f7 40%, #f59e0b 75%, #fde047 100%);
       border-radius: 99px;
       box-shadow: 0 0 14px #fde047;
-      transition: width 0.05s linear;
+      transition: width 0.08s linear;
     }
 
-    /* ================= STEP 4: ULTRA SSS CINEMATIC CARD REVEAL ================= */
+    /* ================= STEP 4: ULTRA SSS CINEMATIC CARD REVEAL (SLOWER & GRANDER) ================= */
     #screen-result {
       align-items: center;
       justify-content: space-between;
@@ -879,11 +905,11 @@
       z-index: 90;
     }
     .sss-flash.flash-anim {
-      animation: megaFlash 1s ease-out forwards;
+      animation: megaFlash 1.25s ease-out forwards;
     }
     @keyframes megaFlash {
       0% { opacity: 0; }
-      15% { opacity: 1; }
+      18% { opacity: 1; }
       100% { opacity: 0; }
     }
 
@@ -893,7 +919,7 @@
       height: 560px;
       left: 50%;
       top: 44%;
-      transform: translate(-50%, -50%) scale(0.3);
+      transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
       border-radius: 50%;
       background:
         repeating-conic-gradient(
@@ -904,8 +930,8 @@
           transparent 42deg 60deg
         );
       opacity: 0;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
-      animation: rotatePortal 16s linear infinite;
+      transition: transform 1.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
+      animation: rotatePortal 20s linear infinite;
     }
     .cosmic-portal.active {
       transform: translate(-50%, -50%) scale(1);
@@ -921,13 +947,13 @@
       height: 380px;
       left: 50%;
       top: 44%;
-      transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
       border-radius: 50%;
       border: 2px dashed rgba(253, 224, 71, 0.7);
       box-shadow: 0 0 35px rgba(245, 158, 11, 0.55), inset 0 0 35px rgba(168, 85, 247, 0.45);
       opacity: 0;
-      transition: transform 0.85s ease, opacity 0.65s ease;
-      animation: spinReverse 10s linear infinite;
+      transition: transform 1.15s ease, opacity 0.9s ease;
+      animation: spinReverse 13s linear infinite;
     }
     .rune-ring.active {
       transform: translate(-50%, -50%) scale(1) rotate(120deg);
@@ -954,9 +980,9 @@
         rgba(56, 189, 248, 0.22) 295deg,
         transparent 330deg
       );
-      animation: rotatePortal 9s linear infinite;
+      animation: rotatePortal 12s linear infinite;
       opacity: 0;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.9s ease;
     }
     .energy-rays.active { opacity: 1; }
 
@@ -979,7 +1005,7 @@
       background: radial-gradient(circle, rgba(253,224,71,0.55) 0%, rgba(236,72,153,0.28) 45%, transparent 72%);
       filter: blur(22px);
       pointer-events: none;
-      animation: pulseAura 1.8s infinite alternate;
+      animation: pulseAura 2.4s infinite alternate;
     }
     @keyframes pulseAura {
       from { transform: scale(0.94); opacity: 0.78; }
@@ -998,7 +1024,7 @@
       z-index: 4;
     }
     .shockwave-ring.fire {
-      animation: shockExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: shockExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes shockExpand {
       0% { transform: scale(0.25); opacity: 1; }
@@ -1006,13 +1032,13 @@
     }
 
     .shake-heavy {
-      animation: screenShake 0.46s cubic-bezier(.36,.07,.19,.97) both;
+      animation: screenShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
     }
     @keyframes screenShake {
       10%, 90% { transform: translate3d(-3px, 2px, 0); }
       20%, 80% { transform: translate3d(5px, -3px, 0); }
-      30%, 50%, 70% { transform: translate3d(-6px, 3px, 0); }
-      40%, 60% { transform: translate3d(6px, -3px, 0); }
+      30%, 50%, 70% { transform: translate3d(-7px, 3px, 0); }
+      40%, 60% { transform: translate3d(7px, -3px, 0); }
     }
 
     .tcg-card-frame {
@@ -1038,27 +1064,32 @@
       position: absolute;
       inset: -50%;
       background: conic-gradient(#fde047, #ec4899, #8b5cf6, #38bdf8, #fde047);
-      animation: spinBorder 4s linear infinite;
+      animation: spinBorder 6s linear infinite;
       z-index: 0;
     }
     @keyframes spinBorder {
       to { transform: rotate(360deg); }
     }
 
+    /* Slower, grander 2.15s SSS summon */
     .tcg-card-frame.sss-summon {
-      animation: sssCardSummon 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sssCardSummon 2.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes sssCardSummon {
       0% {
         opacity: 0;
-        transform: translate3d(0, -150px, -900px) rotateY(720deg) rotateZ(-25deg) scale(0.15);
+        transform: translate3d(0, -190px, -950px) rotateY(720deg) rotateZ(-28deg) scale(0.12);
       }
-      45% {
+      40% {
+        opacity: 0.9;
+        transform: translate3d(0, -20px, 90px) rotateY(340deg) rotateZ(8deg) scale(1.14);
+      }
+      64% {
         opacity: 1;
-        transform: translate3d(0, 0, 120px) rotateY(360deg) rotateZ(6deg) scale(1.16);
+        transform: translate3d(0, 4px, 130px) rotateY(90deg) rotateZ(-3deg) scale(1.2);
       }
-      72% {
-        transform: translate3d(0, 4px, -10px) rotateY(0deg) rotateZ(-2deg) scale(0.95);
+      82% {
+        transform: translate3d(0, 2px, -10px) rotateY(0deg) rotateZ(1deg) scale(0.96);
       }
       100% {
         opacity: 1;
@@ -1086,7 +1117,7 @@
       background:
         linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.38) 45%, rgba(253,224,71,0.35) 50%, transparent 68%);
       background-size: 240% 240%;
-      animation: holoSweep 2.6s infinite linear;
+      animation: holoSweep 4s infinite linear;
       pointer-events: none;
       z-index: 6;
       mix-blend-mode: screen;
@@ -1205,8 +1236,8 @@
       flex-direction: column;
       align-items: center;
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 10;
       padding: 0 2px;
     }
@@ -1303,10 +1334,10 @@
     }
     @keyframes floatUpParticle {
       0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-160px) scale(0.2); opacity: 0; }
+      100% { transform: translateY(-170px) scale(0.2); opacity: 0; }
     }
 
-    /* ================= REWARDS SCREEN ================= */
+    /* ================= REWARDS ================= */
     .reward-card {
       background: rgba(16, 20, 38, 0.9);
       border: 1.5px solid rgba(245, 158, 11, 0.45);
@@ -1345,7 +1376,7 @@
       height: 100%;
       background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
       border-radius: 99px;
-      transition: width 0.35s ease;
+      transition: width 0.6s ease;
     }
     .reward-desc {
       font-size: 12.5px;
@@ -1477,7 +1508,7 @@
       justify-content: center;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; animation: screenIn 0.35s ease; }
     .modal-box {
       width: 100%;
       max-width: 360px;
@@ -1496,7 +1527,7 @@
     .modal-info { width: 100%; text-align: center; margin-bottom: 12px; }
     .modal-actions { width: 100%; display: flex; gap: 10px; }
 
-    /* ================= PROFILE & PWA INSTALL SECTION ================= */
+    /* ================= PROFILE ================= */
     .profile-hero {
       display: flex;
       align-items: center;
@@ -1540,7 +1571,6 @@
       font-weight: 600;
     }
 
-    /* PWA App Install Card in Profile */
     .pwa-card {
       background: linear-gradient(135deg, rgba(30, 27, 75, 0.85), rgba(15, 23, 42, 0.92));
       border: 1px solid rgba(139, 92, 246, 0.55);
@@ -1661,14 +1691,12 @@
 </head>
 <body>
 
-<!-- Hidden File Inputs -->
 <input type="file" id="cardImageFileInput" accept="image/*" style="display:none;" />
 <input type="file" id="packImageFileInput" accept="image/*" style="display:none;" />
 
 <div class="app-shell" id="appShell">
   <canvas id="cosmicBgCanvas"></canvas>
 
-  <!-- Pull Announcement Ribbon -->
   <div class="global-ribbon" id="globalRibbon">
     🌍 GLOBAL DROP! Trainer_Global เปิดได้ [SSS] สัตว์ยักษ์เขาทอง!
   </div>
@@ -1686,7 +1714,7 @@
     </div>
   </header>
 
-  <!-- Simulated Live Global Feed -->
+  <!-- Live Feed -->
   <div class="ticker-wrap">
     <span class="ticker-tag">LIVE</span>
     <div class="ticker-content" id="liveTickerContent">
@@ -1694,7 +1722,7 @@
     </div>
   </div>
 
-  <!-- Auto-hiding PWA Install Strip (Hidden in standalone app mode) -->
+  <!-- PWA Strip -->
   <div class="install-prompt-strip" id="installPromptStrip">
     <span>📲 ติดตั้ง POKÉVAULT เป็นแอปบนหน้าจอหลัก</span>
     <div style="display:flex;align-items:center;">
@@ -1721,7 +1749,6 @@
       <span id="storePackTitle">RUINS PACK</span>
     </div>
 
-    <!-- Custom Pack Image Controls -->
     <div class="pack-custom-bar">
       <button id="changePackImgBtn">🖼️ เปลี่ยนรูปซองนี้</button>
       <button id="resetPackImgBtn">↺ รูปซองเริ่มต้น</button>
@@ -1761,45 +1788,50 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 3: UPGRADED SWIPE-TO-TEAR PACK ==================== -->
+  <!-- ==================== SCREEN 3: SCISSOR / ENERGY BLADE CUT TEAR ==================== -->
   <section class="screen immersive" id="screen-tear">
-    <div class="tear-title" id="tearTitleText">ปัดขึ้นเพื่อฉีกเปิดแพ็คตามแนว</div>
+    <div class="tear-title" id="tearTitleText">ลากกรรไกรตัดซองจากซ้ายไปขวา</div>
 
-    <div class="tear-zone" id="tearZone">
-      <div class="tear-beam" id="tearBeam"></div>
-      <div class="tear-shock-arc" id="tearShockArc"></div>
+    <div class="cut-stage" id="cutStage">
+      <div class="cut-energy-beam" id="cutEnergyBeam"></div>
 
-      <div class="tear-pack-holder" id="tearPackHolder">
-        <!-- Glowing Tear Seam Fissure -->
-        <div class="tear-seam-fissure" id="tearSeamFissure"></div>
+      <div class="cut-pack-box" id="cutPackBox">
+        <!-- Glowing cavity inside pack along seam -->
+        <div class="cut-pack-cavity" id="cutPackCavity"></div>
 
-        <!-- Bottom Half (Full Pack Image aligned) -->
-        <div class="tear-bottom-piece" id="tearBottomPiece">
-          <div id="tearBottomPackInner" style="position:absolute; top:-102px; left:0; width:215px; height:335px;"></div>
+        <!-- Bottom half below seam -->
+        <div class="cut-pack-bottom" id="cutPackBottom">
+          <div id="cutBottomInner"></div>
         </div>
 
-        <!-- Top Half (Full Pack Image aligned) -->
-        <div class="tear-top-piece" id="tearTopPiece">
-          <div id="tearTopPackInner" style="position:absolute; top:0; left:0; width:215px; height:335px;"></div>
+        <!-- Right uncut portion of top strip -->
+        <div class="cut-pack-top-uncut" id="cutTopUncut">
+          <div id="cutTopUncutInner"></div>
         </div>
-      </div>
 
-      <!-- Animated Swipe Guide -->
-      <div class="swipe-guide-arrow" id="swipeGuideArrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
-        <span>ลากขึ้นตามแนวฉีก</span>
+        <!-- Left peeled/cut foil flap -->
+        <div class="cut-pack-top-peeled" id="cutTopPeeled">
+          <div id="cutTopPeeledInner"></div>
+        </div>
+
+        <!-- Glowing cut trail -->
+        <div class="cut-line-trail" id="cutLineTrail"></div>
+
+        <!-- Energy Scissors / Blade Head -->
+        <div class="energy-scissor-head" id="energyScissorHead">
+          <div class="scissor-ring"></div>
+          <div class="scissor-core" id="scissorCore">✂️</div>
+        </div>
       </div>
     </div>
 
-    <div class="tear-swipe-panel">
-      <div class="tear-hint-row">
-        <span>ความคืบหน้าการฉีกซอง</span>
-        <b id="tearPercentText">0%</b>
+    <div class="cut-progress-panel">
+      <div class="cut-hint-row">
+        <span id="cutGuideText">ลากกรรไกรหรือปัดขวางแนวจุดฉีก</span>
+        <b id="cutPercentText">0%</b>
       </div>
-      <div class="progress-rail">
-        <div class="progress-fill" id="tearProgressFill"></div>
+      <div class="cut-rail">
+        <div class="cut-rail-fill" id="cutProgressFill"></div>
       </div>
     </div>
   </section>
@@ -1820,7 +1852,6 @@
       <div class="shockwave-ring" id="shockwaveRing1"></div>
       <div class="shockwave-ring" id="shockwaveRing2"></div>
 
-      <!-- THE SINGLE SSS CHASE CARD -->
       <div class="tcg-card-frame" id="resultCardFrame" title="คลิกที่การ์ดเพื่อเปลี่ยนรูปภาพ">
         <div class="tcg-card-inner">
           <div class="sss-art-full" id="resArtFull">
@@ -1950,7 +1981,7 @@
     </div>
   </section>
 
-  <!-- ==================== SCREEN 7: PROFILE + PWA INSTALL ==================== -->
+  <!-- ==================== SCREEN 7: PROFILE ==================== -->
   <section class="screen" id="screen-profile">
     <div class="profile-hero">
       <div class="avatar-circle" id="profileAvatarBtn">🦊</div>
@@ -1963,7 +1994,6 @@
       </div>
     </div>
 
-    <!-- PWA Application Install Section -->
     <div class="pwa-card" id="pwaProfileCard">
       <div class="pwa-row">
         <div>
@@ -2029,7 +2059,7 @@
     </div>
   </div>
 
-  <!-- Modal: PWA Install Guide / Download -->
+  <!-- Modal: PWA Install Guide -->
   <div class="modal-backdrop" id="installGuideModal">
     <div class="modal-box" style="border-color:rgba(139,92,246,0.7);">
       <div style="font-size:18px;font-weight:700;color:#fef08a;margin-bottom:6px;">📲 ติดตั้ง POKÉVAULT เป็นแอป</div>
@@ -2037,12 +2067,12 @@
         เปิดใช้งานแบบเต็มหน้าจอเหมือนแอปจริง ไม่มีแถบเบราว์เซอร์รบกวน
       </div>
 
-      <div class="install-step-list" id="installGuideSteps">
+      <div class="install-step-list">
         <b>วิธีติดตั้งบนมือถือ:</b>
         <ul>
-          <li><b>Android (Chrome):</b> กดปุ่มเมนู ⋮ มุมขวาบน → เลือก <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มไปยังหน้าจอหลัก"</b></li>
-          <li><b>iPhone / iPad (Safari):</b> กดปุ่มแชร์ <b>⎋</b> ด้านล่าง → เลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b></li>
-          <li><b>คอมพิวเตอร์ (Chrome/Edge):</b> กดไอคอน ⊕ ตรงแถบที่อยู่ หรือเมนู → <b>"ติดตั้ง POKÉVAULT"</b></li>
+          <li><b>Android (Chrome):</b> กดเมนู ⋮ → <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มไปยังหน้าจอหลัก"</b></li>
+          <li><b>iPhone / iPad (Safari):</b> กดแชร์ <b>⎋</b> → <b>"เพิ่มไปยังหน้าจอโฮม"</b></li>
+          <li><b>คอมพิวเตอร์ (Chrome/Edge):</b> กดไอคอน ⊕ ตรงแถบที่อยู่ → <b>"ติดตั้ง POKÉVAULT"</b></li>
         </ul>
       </div>
 
@@ -2103,7 +2133,7 @@
         y: Math.random() * h,
         r: 0.5 + Math.random() * 1.4,
         alpha: 0.3 + Math.random() * 0.7,
-        speed: 0.008 + Math.random() * 0.02,
+        speed: 0.005 + Math.random() * 0.014,
         phase: Math.random() * Math.PI * 2,
         color: Math.random() > 0.75 ? '#fde047' : (Math.random() > 0.5 ? '#c4b5fd' : '#ffffff')
       });
@@ -2111,7 +2141,7 @@
 
     let t = 0;
     function draw() {
-      t += 0.006;
+      t += 0.0045;
       ctx.clearRect(0, 0, w, h);
 
       const neb1X = w * (0.3 + 0.12 * Math.sin(t));
@@ -2143,12 +2173,12 @@
       }
       ctx.globalAlpha = 1;
 
-      if (Math.random() < 0.012) {
+      if (Math.random() < 0.01) {
         shootingStars.push({
           x: Math.random() * w * 0.8,
           y: Math.random() * h * 0.35,
-          vx: 2.2 + Math.random() * 2,
-          vy: 1.1 + Math.random() * 1,
+          vx: 1.7 + Math.random() * 1.5,
+          vy: 0.85 + Math.random() * 0.8,
           life: 1
         });
       }
@@ -2156,7 +2186,7 @@
         const ss = shootingStars[i];
         ss.x += ss.vx;
         ss.y += ss.vy;
-        ss.life -= 0.025;
+        ss.life -= 0.018;
         if (ss.life <= 0) {
           shootingStars.splice(i, 1);
           continue;
@@ -2174,7 +2204,7 @@
     draw();
   })();
 
-  // ==================== 2. DETAILED GOLDEN COSMIC DRAGON SVG FALLBACK ====================
+  // ==================== 2. GOLDEN COSMIC DRAGON SVG FALLBACK ====================
   const FALLBACK_GOLD_DRAGON_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 580">
       <defs>
@@ -2261,22 +2291,17 @@
     </svg>
   `);
 
-  // ==================== 3. PWA STANDALONE DETECTION & INSTALL SYSTEM ====================
+  // ==================== 3. PWA STANDALONE & INSTALL ====================
   let deferredInstallPrompt = null;
-  let isAppInstalledOrStandalone = false;
-
   function detectStandaloneMode() {
     const mqStandalone = window.matchMedia('(display-mode: standalone)').matches;
     const mqFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
     const mqMinimal = window.matchMedia('(display-mode: minimal-ui)').matches;
     const iosStandalone = window.navigator.standalone === true;
     const androidAppReferrer = document.referrer && document.referrer.includes('android-app://');
-
-    isAppInstalledOrStandalone = mqStandalone || mqFullscreen || mqMinimal || iosStandalone || androidAppReferrer;
-    return isAppInstalledOrStandalone;
+    return mqStandalone || mqFullscreen || mqMinimal || iosStandalone || androidAppReferrer;
   }
 
-  // Generate Dynamic PWA Manifest & Icons via Canvas
   function setupDynamicManifest() {
     try {
       const iconCanvas = document.createElement('canvas');
@@ -2290,7 +2315,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 192, 192);
 
-      // Pokeball emblem
       ctx.beginPath();
       ctx.arc(96, 96, 52, 0, Math.PI * 2);
       ctx.fillStyle = '#ffffff';
@@ -2362,8 +2386,7 @@
         : 'สามารถติดตั้งลงหน้าจอหลักหรือดาวน์โหลดไฟล์แอปได้';
       installBtn.style.display = 'block';
 
-      const dismissed = sessionStorage.getItem('pwa_strip_dismissed') === '1';
-      if (!dismissed) {
+      if (sessionStorage.getItem('pwa_strip_dismissed') !== '1') {
         strip.classList.add('show');
       }
     }
@@ -2407,7 +2430,7 @@
       document.getElementById('installGuideModal').classList.remove('open');
       triggerInstallFlow();
     } else {
-      showToast('เบราว์เซอร์นี้ไม่รองรับการเด้งอัตโนมัติ กรุณาใช้วิธีตามคู่มือด้านบน');
+      showToast('กรุณาใช้วิธีติดตั้งตามคู่มือด้านบน');
     }
   });
 
@@ -2415,11 +2438,9 @@
     sessionStorage.setItem('pwa_strip_dismissed', '1');
     document.getElementById('installPromptStrip').classList.remove('show');
   });
-
   document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
     document.getElementById('installGuideModal').classList.remove('open');
   });
-
   document.getElementById('downloadAppFileBtn').addEventListener('click', () => {
     const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
     const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -2427,10 +2448,10 @@
     a.href = URL.createObjectURL(blob);
     a.download = 'pokevault-tcg-app.html';
     a.click();
-    showToast('⬇️ ดาวน์โหลดไฟล์แอปเรียบร้อย เปิดใช้ได้ทันที');
+    showToast('⬇️ ดาวน์โหลดไฟล์แอปเรียบร้อย');
   });
 
-  // ==================== 4. SIMULATED GLOBAL LIVE FEED ====================
+  // ==================== 4. GLOBAL LIVE FEED ====================
   const SIMULATED_GLOBAL_DROPS = [
     { user: '6*****38', card: 'Mega Charizard Y ex', price: 76.00 },
     { user: 'Kaito_JP', card: 'Umbreon VMAX', price: 12.50 },
@@ -2449,12 +2470,12 @@
     const item = SIMULATED_GLOBAL_DROPS[globalFeedIndex];
     const el = document.getElementById('liveTickerContent');
     if (!el) return;
-    el.style.opacity = '0.2';
+    el.style.opacity = '0.15';
     setTimeout(() => {
       el.innerHTML = `🌍 <b>${item.user}</b> เปิดได้ <b>${item.card}</b> <span class="green">$${item.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>`;
       el.style.opacity = '1';
-    }, 180);
-  }, 2600);
+    }, 350);
+  }, 3200);
 
   // ==================== 5. DATA & STATE ====================
   const CHASE_CARD = {
@@ -2477,9 +2498,9 @@
     { id:'prism', title:'PRISM COSMIC', themeClass:'theme-prism', cost:25.00, minVal:8.00, maxVal:9999.00, tierLabel:'ตำนาน ›' }
   ];
 
-  const STORAGE_KEY = 'pokevault_tcg_state_v6';
-  const CUSTOM_IMG_KEY = 'pokevault_chase_img_v6';
-  const PACK_IMGS_KEY = 'pokevault_pack_imgs_v6';
+  const STORAGE_KEY = 'pokevault_tcg_state_v7';
+  const CUSTOM_IMG_KEY = 'pokevault_chase_img_v7';
+  const PACK_IMGS_KEY = 'pokevault_pack_imgs_v7';
 
   let state = {
     balance: 10.00,
@@ -2541,7 +2562,7 @@
     box.textContent = msg;
     box.classList.add('show');
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => box.classList.remove('show'), 2300);
+    showToast._t = setTimeout(() => box.classList.remove('show'), 2600);
   }
 
   function updateWallet() {
@@ -2566,7 +2587,7 @@
     if (screenId === 'screen-store') renderRewardsBadge();
   }
 
-  // ==================== 6. IMAGE UPLOADERS (CARD + PER-PACK ARTWORK) ====================
+  // ==================== 6. IMAGE UPLOADERS ====================
   function compressImageFile(file, maxDim, quality, callback) {
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -2591,7 +2612,6 @@
     reader.readAsDataURL(file);
   }
 
-  // Card Image Picker
   const cardFileInput = $('cardImageFileInput');
   function openCardImagePicker() {
     cardFileInput.value = '';
@@ -2616,7 +2636,6 @@
     });
   });
 
-  // Per-Pack Image Picker
   const packFileInput = $('packImageFileInput');
   $('changePackImgBtn').addEventListener('click', () => {
     const pack = PACK_TIERS[activePackIndex];
@@ -2645,11 +2664,11 @@
       customPackImages[currentPackImgTargetId] = compressed;
       savePackImages();
       updatePackSliderVisuals(0);
-      showToast(`🖼️ เปลี่ยนรูปซอง ${targetPack ? targetPack.title : ''} สำเร็จ!`);
+      showToast(`🖼️ เปลี่ยนรูปซอง ${targetPack ? targetPack.title : ''} แบบเต็มซองสำเร็จ!`);
     });
   });
 
-  // ==================== 7. REWARDS SYSTEM ====================
+  // ==================== 7. REWARDS ====================
   function renderRewardsBadge() {
     const canRedeemPack = state.rewardPackProgress >= 10;
     const canRedeemVault = state.inventory.length >= 10;
@@ -2759,9 +2778,17 @@
     showToast('🎁 เปิดซองเริ่มต้นฟรี! เลือกซองที่ต้องการ');
   });
 
-  // ==================== 8. PACK VISUAL MARKUP (SUPPORTS CUSTOM IMAGE) ====================
+  // ==================== 8. FULL-BLEED PACK MARKUP ====================
   function getCleanPackMarkup(pack) {
     const customImg = customPackImages[pack.id];
+    if (customImg) {
+      return `
+        <div class="visual-pack ${pack.themeClass} custom-full-pack">
+          <img class="pack-custom-img" src="${customImg}" alt="${pack.title}" />
+        </div>
+      `;
+    }
+
     const emblem = pack.themeClass === 'theme-gold'
       ? `<svg style="width:92px;height:92px;filter:drop-shadow(0 0 12px rgba(255,220,130,0.9));position:relative;z-index:3;" viewBox="0 0 160 160">
            <ellipse cx="80" cy="80" rx="66" ry="26" fill="none" stroke="#ffdf9e" stroke-width="3" transform="rotate(-28 80 80)"/>
@@ -2773,14 +2800,6 @@
          </svg>`
       : `<div class="pack-center-emblem"></div>`;
 
-    if (customImg) {
-      return `
-        <div class="visual-pack ${pack.themeClass}">
-          <img class="pack-custom-img" src="${customImg}" alt="${pack.title}" />
-        </div>
-      `;
-    }
-
     return `
       <div class="visual-pack ${pack.themeClass}">
         <div style="height:6px;"></div>
@@ -2791,8 +2810,8 @@
     `;
   }
 
-  // ==================== 9. STEP 1: HORIZONTAL PACK SLIDER ====================
-  let activePackIndex = 1; // default RUINS PACK
+  // ==================== 9. STEP 1: PACK SLIDER ====================
+  let activePackIndex = 1;
   const packTrack = $('packSliderTrack');
   const sliderDots = $('sliderDots');
   const sliderViewport = $('packSliderViewport');
@@ -2874,7 +2893,7 @@
   sliderViewport.addEventListener('pointerup', endSliderDrag);
   sliderViewport.addEventListener('pointercancel', endSliderDrag);
 
-  // ==================== 10. STEP 2: 10-SLEEVE CIRCULAR WHEEL ====================
+  // ==================== 10. STEP 2: 10-SLEEVE WHEEL (SMOOTHER & SLOWER GLIDE) ====================
   const SLEEVE_COUNT = 10;
   let wheelAngle = 0, wheelTargetAngle = 0, wheelAnimating = false, wheelDragging = false, wheelLastX = 0;
 
@@ -2915,9 +2934,9 @@
     items.forEach((el, i) => {
       const diff = normalizeWheelDiff(i - wheelAngle);
       const abs = Math.abs(diff);
-      const tx = diff * 118;
+      const tx = diff * 116;
       const tz = -Math.pow(abs, 1.35) * 55 - 40;
-      const ry = -diff * 25;
+      const ry = -diff * 24;
       const scale = Math.max(0.5, 1 - abs * 0.1);
       const op = Math.max(0.06, 1 - Math.pow(abs, 1.15) * 0.22);
       const zIndex = Math.round(100 - abs * 12);
@@ -2932,7 +2951,8 @@
     if (!wheelDragging) {
       const diff = wheelTargetAngle - wheelAngle;
       if (Math.abs(diff) > 0.002) {
-        wheelAngle += diff * 0.16;
+        // Slower lerp (0.085) for smoother, more satisfying wheel glide
+        wheelAngle += diff * 0.085;
         updateWheelTransforms();
       } else {
         wheelAngle = wheelTargetAngle;
@@ -2962,7 +2982,7 @@
     if (!wheelDragging) return;
     const dx = e.clientX - wheelLastX;
     wheelLastX = e.clientX;
-    wheelAngle -= dx / 115;
+    wheelAngle -= dx / 135; // Slightly heavier resistance
     updateWheelTransforms();
   });
   function endWheelDrag() {
@@ -2975,7 +2995,6 @@
   wheelStage.addEventListener('pointerup', endWheelDrag);
   wheelStage.addEventListener('pointercancel', endWheelDrag);
 
-  // Step 1 -> Step 2
   $('buyPackBtn').addEventListener('click', () => {
     const pack = PACK_TIERS[activePackIndex];
     if (pack.cost > 0 && state.balance < pack.cost) {
@@ -2993,161 +3012,180 @@
     switchScreen('screen-wheel');
   });
 
-  // Step 2 -> Step 3
   function confirmSleeveAndTear() {
-    prepareTearScreen();
+    prepareCutScreen();
     switchScreen('screen-tear');
   }
   $('confirmSleeveBtn').addEventListener('click', confirmSleeveAndTear);
 
-  // ==================== 11. STEP 3: UPGRADED SWIPE-TO-TEAR ANIMATION ====================
-  let tearProgress = 0;
-  let tearDragging = false;
-  let tearStartY = 0;
-  let tearDone = false;
+  // ==================== 11. STEP 3: SCISSOR / ENERGY BLADE CUT MECHANIC ====================
+  const PACK_W = 222;
+  const SEAM_Y = 98;
+
+  let cutProgress = 0; // 0..1
+  let cutDragging = false;
+  let cutStartX = 0;
+  let cutStartY = 0;
+  let cutStartProgress = 0;
+  let cutDone = false;
   let lastSparkTime = 0;
 
-  const tearZone = $('tearZone');
-  const tearPackHolder = $('tearPackHolder');
-  const tearTopPiece = $('tearTopPiece');
-  const tearBottomPiece = $('tearBottomPiece');
-  const tearSeamFissure = $('tearSeamFissure');
-  const tearBeam = $('tearBeam');
-  const tearShockArc = $('tearShockArc');
-  const tearProgressFill = $('tearProgressFill');
-  const tearPercentText = $('tearPercentText');
-  const swipeGuideArrow = $('swipeGuideArrow');
+  const cutStage = $('cutStage');
+  const cutPackBox = $('cutPackBox');
+  const cutPackCavity = $('cutPackCavity');
+  const cutTopUncut = $('cutTopUncut');
+  const cutTopPeeled = $('cutTopPeeled');
+  const cutLineTrail = $('cutLineTrail');
+  const energyScissorHead = $('energyScissorHead');
+  const scissorCore = $('scissorCore');
+  const cutEnergyBeam = $('cutEnergyBeam');
+  const cutProgressFill = $('cutProgressFill');
+  const cutPercentText = $('cutPercentText');
+  const cutGuideText = $('cutGuideText');
 
-  function prepareTearScreen() {
-    tearProgress = 0;
-    tearDragging = false;
-    tearDone = false;
-    tearPackHolder.classList.remove('bursting');
-    tearShockArc.classList.remove('burst');
-    tearPackHolder.style.opacity = '1';
-    tearPackHolder.style.transform = 'scale(1)';
-    tearSeamFissure.style.opacity = '1';
-    swipeGuideArrow.style.display = 'flex';
-    $('tearTitleText').textContent = 'ปัดขึ้นเพื่อฉีกเปิดแพ็คตามแนว';
+  function prepareCutScreen() {
+    cutProgress = 0;
+    cutDragging = false;
+    cutDone = false;
+    cutPackBox.classList.remove('rip-burst');
+    cutPackBox.style.transform = '';
+    cutPackBox.style.filter = '';
+    cutPackBox.style.opacity = '1';
+    energyScissorHead.style.opacity = '1';
+    $('tearTitleText').textContent = 'ลากกรรไกรตัดซองจากซ้ายไปขวา';
 
     const pack = PACK_TIERS[activePackIndex];
     const markup = getCleanPackMarkup(pack);
-    // Both halves render the exact full 215x335 pack so custom images align seamlessly across the seam
-    $('tearTopPackInner').innerHTML = markup;
-    $('tearBottomPackInner').innerHTML = markup;
 
-    applyTearProgress(0);
+    // Render exact full pack inside bottom, uncut-top, and peeled-top so custom image aligns 100%
+    $('cutBottomInner').innerHTML = markup;
+    $('cutTopUncutInner').innerHTML = markup;
+    $('cutTopPeeledInner').innerHTML = markup;
+
+    applyScissorCut(0);
   }
 
-  function applyTearProgress(p) {
-    tearProgress = p;
-    const pct = Math.round(p * 100);
-    tearProgressFill.style.width = `${pct}%`;
-    tearPercentText.textContent = `${pct}%`;
+  function applyScissorCut(p) {
+    cutProgress = Math.max(0, Math.min(1, p));
+    const pct = Math.round(cutProgress * 100);
+    const cutPx = cutProgress * PACK_W;
 
-    // Top half lifts, shifts & rotates off the seam
-    const liftY = -p * 155;
-    const shiftX = p * 48;
-    const rot = p * 26;
-    const skew = p * -8;
-    tearTopPiece.style.transform = `translate3d(${shiftX}px, ${liftY}px, 0) rotate(${rot}deg) skewX(${skew}deg)`;
+    cutProgressFill.style.width = `${pct}%`;
+    cutPercentText.textContent = `${pct}%`;
 
-    // Bottom half subtly swells & brightens
-    const bottomScale = 1 + p * 0.05;
-    tearBottomPiece.style.transform = `scale(${bottomScale}) translateY(${p * 6}px)`;
-    tearBottomPiece.style.filter = `brightness(${1 + p * 0.55})`;
+    // Right uncut portion remains from cutPx to right edge
+    cutTopUncut.style.clipPath = `inset(0 0 0 ${cutPx}px)`;
 
-    // Seam glowing fissure widens with drag
-    tearSeamFissure.style.transform = `scaleY(${1 + p * 2.4}) translateY(${-p * 12}px)`;
-    tearSeamFissure.style.opacity = String(Math.max(0.25, 1 - p * 0.3));
+    // Left cut portion clipped to 0..cutPx and curls/peels upward as scissors move right
+    cutTopPeeled.style.clipPath = `inset(0 ${PACK_W - cutPx}px 0 0)`;
+    const peelLift = -cutProgress * 26;
+    const peelRot = -cutProgress * 16;
+    const peelSkew = -cutProgress * 14;
+    cutTopPeeled.style.transform = `translate3d(0, ${peelLift}px, 0) rotate(${peelRot}deg) skewX(${peelSkew}deg)`;
 
-    // Energy beam behind pack grows with progress
-    tearBeam.style.opacity = String(Math.min(1, p * 1.15));
-    tearBeam.style.width = `${120 + p * 230}px`;
-    tearBeam.style.transform = `scale(${0.5 + p * 0.8})`;
+    // Glowing inner cavity & cut trail
+    const trailW = Math.max(0, cutPx);
+    cutLineTrail.style.width = `${trailW}px`;
+    cutLineTrail.style.opacity = cutProgress > 0.02 ? '1' : '0.35';
 
-    // Pack holder slight zoom & shake when nearing full tear
-    if (p > 0.3 && p < 1) {
-      const jitterX = (Math.random() - 0.5) * p * 4;
-      const jitterY = (Math.random() - 0.5) * p * 4;
-      tearPackHolder.style.transform = `scale(${1 + p * 0.07}) translate(${jitterX}px, ${jitterY}px)`;
-    }
+    cutPackCavity.style.opacity = cutProgress > 0.02 ? String(Math.min(1, cutProgress * 2.2)) : '0';
+    cutPackCavity.style.transform = `scaleY(${0.25 + cutProgress * 1.1})`;
 
-    // Hide guide arrow as user starts dragging
-    if (p > 0.08) swipeGuideArrow.style.display = 'none';
+    // Move Energy Scissors Head along seam
+    const scissorX = Math.min(PACK_W - 4, Math.max(4, cutPx));
+    energyScissorHead.style.left = `${scissorX}px`;
+
+    // Background energy glow intensifies
+    cutEnergyBeam.style.opacity = String(Math.min(1, cutProgress * 1.1));
+    cutEnergyBeam.style.width = `${120 + cutProgress * 240}px`;
   }
 
-  function spawnSeamSparks(intensity = 1) {
+  function spawnCutSparks(intensity = 1) {
     const now = performance.now();
-    if (now - lastSparkTime < 45) return;
+    if (now - lastSparkTime < 60) return;
     lastSparkTime = now;
+
+    const scissorX = cutProgress * PACK_W;
     const count = Math.round(2 + intensity * 3);
+
     for (let i = 0; i < count; i++) {
       const sp = document.createElement('div');
-      sp.className = 'seam-spark';
-      const startX = 50 + (Math.random() - 0.5) * 190;
-      sp.style.left = `calc(50% + ${startX}px)`;
-      sp.style.top = '100px';
-      const dx = (Math.random() - 0.5) * 140;
-      const dy = -30 - Math.random() * 90;
+      sp.className = 'cut-spark';
+      sp.style.left = `${scissorX}px`;
+      sp.style.top = `${SEAM_Y}px`;
+      const dx = (Math.random() - 0.35) * 90;
+      const dy = -25 - Math.random() * 80;
       sp.style.setProperty('--dx', dx + 'px');
       sp.style.setProperty('--dy', dy + 'px');
-      tearZone.appendChild(sp);
-      setTimeout(() => sp.remove(), 580);
+      cutPackBox.appendChild(sp);
+      setTimeout(() => sp.remove(), 700);
     }
+
+    // Snip animation on scissor core
+    scissorCore.classList.remove('snip');
+    void scissorCore.offsetWidth;
+    scissorCore.classList.add('snip');
   }
 
-  tearZone.addEventListener('pointerdown', (e) => {
-    if (tearDone) return;
-    tearDragging = true;
-    tearStartY = e.clientY;
-    tearZone.setPointerCapture(e.pointerId);
+  cutStage.addEventListener('pointerdown', (e) => {
+    if (cutDone) return;
+    cutDragging = true;
+    cutStartX = e.clientX;
+    cutStartY = e.clientY;
+    cutStartProgress = cutProgress;
+    cutStage.setPointerCapture(e.pointerId);
   });
 
-  tearZone.addEventListener('pointermove', (e) => {
-    if (!tearDragging || tearDone) return;
-    const dy = tearStartY - e.clientY; // swipe up positive
-    const p = Math.max(0, Math.min(1, dy / 185));
-    applyTearProgress(p);
-    if (p > 0.08) spawnSeamSparks(p);
+  cutStage.addEventListener('pointermove', (e) => {
+    if (!cutDragging || cutDone) return;
+    const dx = e.clientX - cutStartX;
+    const dyUp = cutStartY - e.clientY;
+
+    // Supports BOTH horizontal left-to-right scissor drag AND upward swipe
+    const deltaP = Math.max(dx / 180, dyUp / 190);
+    const nextP = Math.max(cutStartProgress, Math.min(1, cutStartProgress + deltaP));
+
+    if (nextP !== cutProgress) {
+      applyScissorCut(nextP);
+      spawnCutSparks(nextP);
+    }
   });
 
-  function finishTearDrag() {
-    if (!tearDragging || tearDone) return;
-    tearDragging = false;
-    if (tearProgress >= 0.52) {
-      executeFullTearBurst();
+  function finishCutDrag() {
+    if (!cutDragging || cutDone) return;
+    cutDragging = false;
+
+    if (cutProgress >= 0.72) {
+      triggerFullScissorRip();
     } else {
-      // Snap back smoothly
-      applyTearProgress(0);
-      tearPackHolder.style.transform = 'scale(1)';
-      swipeGuideArrow.style.display = 'flex';
-      showToast('ปัดขึ้นบนซองให้สุดแนวเพื่อฉีกเปิด');
+      // Let it stay or gently remind to cut further
+      showToast('ลากกรรไกรต่อจนสุดขอบซองเพื่อฉีกเปิด');
     }
   }
-  tearZone.addEventListener('pointerup', finishTearDrag);
-  tearZone.addEventListener('pointercancel', finishTearDrag);
+  cutStage.addEventListener('pointerup', finishCutDrag);
+  cutStage.addEventListener('pointercancel', finishCutDrag);
 
-  // Convenience click on title also hints or triggers if user prefers quick click
-  $('tearTitleText').addEventListener('click', () => {
-    if (!tearDone) executeFullTearBurst();
-  });
+  function triggerFullScissorRip() {
+    if (cutDone) return;
+    cutDone = true;
+    cutDragging = false;
 
-  function executeFullTearBurst() {
-    if (tearDone) return;
-    tearDone = true;
-    tearDragging = false;
-    applyTearProgress(1);
-    swipeGuideArrow.style.display = 'none';
-
+    applyScissorCut(1);
+    cutGuideText.textContent = 'ตัดทะลุซองแล้ว! กำลังเปิดแพ็ค...';
     $('tearTitleText').textContent = '⚡ ฉีกซองทะลุขีดจำกัด!';
-    tearShockArc.classList.add('burst');
-    tearPackHolder.classList.add('bursting');
 
-    // Extra spark explosion
+    energyScissorHead.style.opacity = '0';
+    cutLineTrail.style.opacity = '0';
+
+    // Extra sparks burst
     for (let k = 0; k < 4; k++) {
-      setTimeout(() => spawnSeamSparks(2), k * 70);
+      setTimeout(() => spawnCutSparks(2), k * 90);
     }
+
+    // Slower, dramatic burst (1.05s) before transitioning to SSS reveal
+    setTimeout(() => {
+      cutPackBox.classList.add('rip-burst');
+    }, 180);
 
     setTimeout(() => {
       try {
@@ -3159,10 +3197,10 @@
         showToast('เกิดข้อผิดพลาด กรุณาลองใหม่');
         switchScreen('screen-store');
       }
-    }, 620);
+    }, 1180);
   }
 
-  // ==================== 12. STEP 4: SSS REVEAL (KEPT INTACT) ====================
+  // ==================== 12. STEP 4: SSS REVEAL (SLOWER & GRANDER) ====================
   let currentDrawnCard = null;
 
   function drawChaseCard() {
@@ -3228,30 +3266,34 @@
 
     skipBtn.classList.add('show');
 
+    // 1. Slowly open cosmic portal & rune circle
     fxTimeouts.push(setTimeout(() => {
       portal.classList.add('active');
       rune.classList.add('active');
       rays.classList.add('active');
-    }, 60));
+    }, 80));
 
+    // 2. Card descends in 2.15s dramatic 720 spin
     fxTimeouts.push(setTimeout(() => {
       frame.classList.add('sss-summon');
-    }, 240));
+    }, 360));
 
+    // 3. Impact slam at 1.68s: Flash + Screen shake + Shockwave + Gold particles
     fxTimeouts.push(setTimeout(() => {
       flash.classList.add('flash-anim');
       appShell.classList.add('shake-heavy');
       shock1.classList.add('fire');
       shock2.classList.add('fire');
-      spawnGoldParticles(26);
+      spawnGoldParticles(30);
       showGlobalRibbon();
-    }, 880));
+    }, 1680));
 
+    // 4. Value & buttons appear smoothly at 2.35s
     fxTimeouts.push(setTimeout(() => {
       bottomUI.classList.add('show');
       skipBtn.classList.remove('show');
       renderRewardsBadge();
-    }, 1380));
+    }, 2350));
   }
 
   function finishFXImmediately() {
@@ -3278,9 +3320,9 @@
       p.style.height = size + 'px';
       p.style.left = (15 + Math.random() * 70) + '%';
       p.style.top = (30 + Math.random() * 40) + '%';
-      p.style.animationDuration = (0.9 + Math.random() * 1.1) + 's';
+      p.style.animationDuration = (1.3 + Math.random() * 1.4) + 's';
       layer.appendChild(p);
-      setTimeout(() => p.remove(), 2100);
+      setTimeout(() => p.remove(), 2800);
     }
   }
 
@@ -3288,7 +3330,7 @@
     const ribbon = $('globalRibbon');
     ribbon.textContent = `🌍 GLOBAL DROP! ${state.username} เปิดได้ [SSS] สัตว์ยักษ์เขาทอง!`;
     ribbon.classList.add('show');
-    setTimeout(() => ribbon.classList.remove('show'), 3400);
+    setTimeout(() => ribbon.classList.remove('show'), 3600);
   }
 
   const cardStage = $('cardStage');
