@@ -1,0 +1,3510 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070912" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="POKÉVAULT" />
+  <title>POKÉVAULT TCG — Global SSS Chase Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #04050b;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      max-height: 920px;
+      background: radial-gradient(circle at 50% 18%, #151a32 0%, #070914 58%, #020308 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 60px rgba(99, 102, 241, 0.3);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-shell.installed-app-mode {
+      max-width: 100%;
+      max-height: 100dvh;
+      height: 100dvh;
+    }
+
+    #cosmicBgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ================= HEADER & LIVE TICKER ================= */
+    .top-header {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px 6px;
+      background: linear-gradient(to bottom, rgba(4, 6, 14, 0.95), rgba(4, 6, 14, 0.4), transparent);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(15, 19, 34, 0.88);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .pokeball {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      position: relative;
+      display: inline-block;
+    }
+    .pokeball::after {
+      content: '';
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .wallet-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wallet-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(15, 19, 34, 0.85);
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid rgba(139, 92, 246, 0.6);
+      background: rgba(139, 92, 246, 0.25);
+      color: #fff;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .ticker-wrap {
+      position: relative;
+      z-index: 25;
+      height: 28px;
+      margin: 0 12px 4px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: rgba(10, 14, 28, 0.82);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      box-shadow: inset 0 0 12px rgba(245, 158, 11, 0.1);
+    }
+
+    .ticker-tag {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      color: #000;
+      font-weight: 700;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .ticker-content {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e2e8f0;
+      transition: opacity 0.25s ease;
+    }
+    .ticker-content b { color: #fde047; }
+    .ticker-content span.green { color: #34d399; font-weight: 700; }
+
+    /* Auto-hiding Install Prompt Strip (Browser mode only) */
+    .install-prompt-strip {
+      position: relative;
+      z-index: 26;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 12px 5px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.32), rgba(124, 58, 237, 0.38));
+      border: 1px solid rgba(139, 92, 246, 0.55);
+      font-size: 11.5px;
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .install-prompt-strip.show { display: flex; }
+    .install-prompt-strip button {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .install-dismiss-btn {
+      background: transparent !important;
+      color: #94a3b8 !important;
+      padding: 2px 5px !important;
+      font-size: 13px !important;
+    }
+
+    /* Pull Announcement Ribbon */
+    .global-ribbon {
+      position: absolute;
+      top: 100px;
+      left: 12px;
+      right: 12px;
+      z-index: 110;
+      background: linear-gradient(90deg, rgba(120,53,15,0.96), rgba(245,158,11,0.96), rgba(168,85,247,0.96));
+      border: 1px solid #fef08a;
+      border-radius: 10px;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 6px 25px rgba(245, 158, 11, 0.7);
+      transform: translateY(-25px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1), opacity 0.3s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .global-ribbon.show {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .toast {
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: rgba(15, 23, 42, 0.97);
+      border: 1px solid rgba(253, 224, 71, 0.8);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      z-index: 150;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.85);
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Screens */
+    .screen {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      padding: 0 14px 76px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 0;
+    }
+    .screen.active {
+      display: flex;
+      animation: screenIn 0.25s ease;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen.immersive {
+      padding-bottom: 12px;
+    }
+    .app-shell.immersive-mode .bottom-nav {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      transition: transform 0.28s ease, opacity 0.28s ease;
+    }
+
+    /* ================= STEP 1: PACK SLIDER ================= */
+    .slider-viewport {
+      position: relative;
+      width: 100%;
+      height: 326px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+
+    .slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pack-slide-item {
+      position: absolute;
+      width: 196px;
+      height: 300px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+
+    .visual-pack {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 30px 14px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.85), inset 0 0 18px rgba(255,255,255,0.4);
+    }
+    .visual-pack::before,
+    .visual-pack::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 11px;
+      background: repeating-linear-gradient(90deg, rgba(0,0,0,0.28) 0 2px, rgba(255,255,255,0.45) 2px 4px);
+      border-top: 1px solid rgba(255,255,255,0.45);
+      border-bottom: 1px solid rgba(0,0,0,0.35);
+      z-index: 6;
+    }
+    .visual-pack::before { top: 0; }
+    .visual-pack::after { bottom: 0; }
+
+    /* Custom Pack Image Layer */
+    .pack-custom-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .theme-ruins {
+      background:
+        linear-gradient(130deg, transparent 40%, rgba(56,189,248,0.7) 42%, rgba(3,105,161,0.92) 50%, transparent 52%),
+        radial-gradient(circle at 50% 58%, #38bdf8 0%, #0284c7 22%, transparent 55%),
+        linear-gradient(145deg, #d7dbe0, #9da3a8 52%, #c8cdd2);
+      border-top: 10px solid #b8bec4;
+      border-bottom: 10px solid #b8bec4;
+    }
+    .theme-ruins .pack-title { color: #1e3a5f; text-shadow: 0 1px 1px rgba(255,255,255,0.85); }
+
+    .theme-bronze {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,220,150,0.35), transparent 60%),
+        linear-gradient(135deg, #5a2f0e 0%, #c67d34 32%, #f9d99b 52%, #a45a1f 75%, #492307 100%);
+      border-top: 11px solid #8a4a19;
+      border-bottom: 11px solid #8a4a19;
+    }
+    .theme-bronze .pack-title { color: #fff3d6; }
+
+    .theme-silver {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(125,211,252,0.4), transparent 62%),
+        linear-gradient(135deg, #334155 0%, #94a3b8 35%, #f1f5f9 52%, #64748b 76%, #1e293b 100%);
+      border-top: 11px solid #64748b;
+      border-bottom: 11px solid #64748b;
+    }
+    .theme-silver .pack-title { color: #e0f2fe; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+
+    .theme-gold {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,225,150,0.42), transparent 60%),
+        linear-gradient(135deg, #6e3912 0%, #d88e3f 28%, #ffe5ad 50%, #b56724 74%, #53290a 100%);
+      border-top: 12px solid #9c5821;
+      border-bottom: 12px solid #9c5821;
+    }
+    .theme-gold .pack-title { color: #fff5de; text-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+
+    .theme-prism {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(216,180,254,0.55), transparent 58%),
+        linear-gradient(135deg, #1e1b4b 0%, #7c3aed 32%, #f472b6 50%, #06b6d4 74%, #0f172a 100%);
+      border-top: 12px solid #4c1d95;
+      border-bottom: 12px solid #4c1d95;
+    }
+    .theme-prism .pack-title { color: #fdf4ff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+
+    .pack-title {
+      position: relative;
+      z-index: 3;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-align: center;
+    }
+
+    .pack-center-emblem {
+      position: relative;
+      z-index: 3;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, #64748b 65%, #1e293b 100%);
+      border: 3px solid rgba(255,255,255,0.75);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.7), inset 0 0 12px #000;
+      display: grid;
+      place-items: center;
+    }
+    .pack-center-emblem::after {
+      content: '';
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #38bdf8 48%, #0f172a 92%);
+    }
+
+    .slider-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 0 6px;
+      flex-shrink: 0;
+    }
+    .slider-arrow {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .dots-wrap { display: flex; gap: 6px; align-items: center; }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #475569;
+      transition: 0.22s;
+      cursor: pointer;
+    }
+    .dot.active {
+      width: 18px;
+      border-radius: 99px;
+      background: #fff;
+    }
+
+    .pack-header-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    /* Pack Custom Image Controls */
+    .pack-custom-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .pack-custom-bar button {
+      flex: 1;
+      height: 31px;
+      border-radius: 9px;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      background: rgba(15, 19, 36, 0.85);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .pack-custom-bar button:active { transform: scale(0.97); }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: rgba(15, 19, 35, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 14px;
+      padding: 8px 6px;
+      margin-bottom: 9px;
+    }
+    .stat-cell { text-align: center; position: relative; }
+    .stat-cell:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 18%; height: 64%; width: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .stat-num { font-size: 15px; font-weight: 700; margin-top: 1px; }
+
+    .primary-cta {
+      width: 100%;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(33, 40, 62, 0.95) 0%, rgba(15, 19, 32, 0.98) 100%);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+    .primary-cta:active { transform: scale(0.98); }
+
+    /* ================= STEP 2: 10-SLEEVE CIRCULAR WHEEL ================= */
+    #screen-wheel {
+      padding: 0 0 16px;
+      overflow: hidden;
+    }
+
+    .wheel-top-info {
+      text-align: center;
+      padding: 6px 16px 0;
+      flex-shrink: 0;
+    }
+    .wheel-top-info h3 { font-size: 17px; font-weight: 500; color: #f1f5f9; }
+    .wheel-top-info p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .wheel-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      touch-action: none;
+      cursor: grab;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .wheel-ring {
+      position: relative;
+      width: 210px;
+      height: 322px;
+    }
+
+    .wheel-item {
+      position: absolute;
+      inset: 0;
+      width: 198px;
+      height: 310px;
+      left: 6px;
+      top: 6px;
+      will-change: transform, opacity;
+    }
+
+    .wheel-footer {
+      padding: 8px 20px 0;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .btn-purple-grad {
+      width: 100%;
+      height: 50px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 55%, #a855f7 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.55);
+    }
+    .btn-purple-grad:active { transform: scale(0.97); }
+
+    /* ================= STEP 3: UPGRADED SWIPE-TO-TEAR PACK ================= */
+    #screen-tear {
+      padding: 0;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tear-title {
+      padding-top: 10px;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #fef08a;
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+      z-index: 10;
+      text-align: center;
+      flex-shrink: 0;
+      animation: hintFloat 1.6s infinite ease-in-out;
+    }
+    @keyframes hintFloat {
+      0%, 100% { opacity: 0.85; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .tear-zone {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .tear-zone:active { cursor: grabbing; }
+
+    /* Dynamic burst beam behind pack */
+    .tear-beam {
+      position: absolute;
+      width: 120px;
+      height: 480px;
+      background: radial-gradient(ellipse at center,
+        rgba(255,255,255,0.98) 0%,
+        rgba(253,224,71,0.88) 25%,
+        rgba(236,72,153,0.45) 55%,
+        transparent 80%);
+      filter: blur(20px);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    /* Golden energy arcs shooting out */
+    .tear-shock-arc {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 3px solid #fef08a;
+      box-shadow: 0 0 35px #f59e0b, inset 0 0 25px #ec4899;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .tear-shock-arc.burst {
+      animation: tearArcBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes tearArcBurst {
+      0% { transform: scale(0.2) rotate(0deg); opacity: 1; }
+      100% { transform: scale(2.4) rotate(45deg); opacity: 0; }
+    }
+
+    .tear-pack-holder {
+      position: relative;
+      width: 215px;
+      height: 335px;
+      z-index: 6;
+      will-change: transform;
+      filter: drop-shadow(0 20px 35px rgba(0,0,0,0.9));
+    }
+
+    /* Laser seam fissure along the top tear line */
+    .tear-seam-fissure {
+      position: absolute;
+      top: 102px;
+      left: -6px;
+      right: -6px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #fff 15%, #fef08a 50%, #fff 85%, transparent);
+      box-shadow:
+        0 0 14px 4px #fef08a,
+        0 0 30px 10px #f59e0b,
+        0 0 50px 16px rgba(236, 72, 153, 0.65);
+      z-index: 18;
+      pointer-events: none;
+      transition: transform 0.15s ease;
+    }
+    .tear-seam-fissure::before {
+      content: '';
+      position: absolute;
+      inset: -6px 0;
+      background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255,255,255,0.9) 14px 18px, transparent 18px 36px);
+      opacity: 0.6;
+      filter: blur(2px);
+      animation: seamScan 1.2s linear infinite;
+    }
+    @keyframes seamScan {
+      from { transform: translateX(-30px); }
+      to { transform: translateX(30px); }
+    }
+
+    /* Top & Bottom halves of pack */
+    .tear-top-piece {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 104px;
+      z-index: 12;
+      overflow: hidden;
+      transform-origin: 70% 100%;
+      will-change: transform;
+      pointer-events: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tear-bottom-piece {
+      position: absolute;
+      top: 102px; bottom: 0; left: 0; right: 0;
+      z-index: 9;
+      overflow: hidden;
+      will-change: transform, filter;
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* Animated Upward Swipe Guide Arrow */
+    .swipe-guide-arrow {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      pointer-events: none;
+      animation: guideFloat 1.4s infinite ease-in-out;
+      opacity: 0.92;
+    }
+    @keyframes guideFloat {
+      0%, 100% { transform: translate(-50%, 8px); opacity: 0.55; }
+      50% { transform: translate(-50%, -10px); opacity: 1; }
+    }
+    .swipe-guide-arrow span {
+      font-size: 11px;
+      background: rgba(0,0,0,0.7);
+      border: 1px solid rgba(253,224,71,0.65);
+      color: #fef08a;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .swipe-guide-arrow svg {
+      width: 24px;
+      height: 24px;
+      stroke: #fde047;
+      filter: drop-shadow(0 0 8px #f59e0b);
+    }
+
+    /* Tear Sparks */
+    .seam-spark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #fde047 50%, transparent 80%);
+      pointer-events: none;
+      z-index: 20;
+      animation: sparkShoot 0.55s ease-out forwards;
+    }
+    @keyframes sparkShoot {
+      0% { transform: translate(0,0) scale(1.2); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.1); opacity: 0; }
+    }
+
+    /* Final tear burst class */
+    .tear-pack-holder.bursting {
+      animation: holderBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes holderBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.14); filter: brightness(1.8); }
+      100% { transform: scale(0.2); opacity: 0; filter: brightness(3); }
+    }
+
+    /* Tear Progress Panel */
+    .tear-swipe-panel {
+      position: relative;
+      z-index: 22;
+      width: 86%;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .tear-hint-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+      padding: 0 2px;
+    }
+    .tear-hint-row b { color: #fde047; }
+    .progress-rail {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6 0%, #a855f7 45%, #f59e0b 75%, #fde047 100%);
+      border-radius: 99px;
+      box-shadow: 0 0 14px #fde047;
+      transition: width 0.05s linear;
+    }
+
+    /* ================= STEP 4: ULTRA SSS CINEMATIC CARD REVEAL ================= */
+    #screen-result {
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px 14px;
+      overflow: hidden;
+    }
+
+    .sss-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sss-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 45%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+    .sss-flash.flash-anim {
+      animation: megaFlash 1s ease-out forwards;
+    }
+    @keyframes megaFlash {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .cosmic-portal {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%) scale(0.3);
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(253, 224, 71, 0.26) 0deg 12deg,
+          transparent 12deg 30deg,
+          rgba(168, 85, 247, 0.24) 30deg 42deg,
+          transparent 42deg 60deg
+        );
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+      animation: rotatePortal 16s linear infinite;
+    }
+    .cosmic-portal.active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    @keyframes rotatePortal {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .rune-ring {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+      border-radius: 50%;
+      border: 2px dashed rgba(253, 224, 71, 0.7);
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.55), inset 0 0 35px rgba(168, 85, 247, 0.45);
+      opacity: 0;
+      transition: transform 0.85s ease, opacity 0.65s ease;
+      animation: spinReverse 10s linear infinite;
+    }
+    .rune-ring.active {
+      transform: translate(-50%, -50%) scale(1) rotate(120deg);
+      opacity: 0.9;
+    }
+    @keyframes spinReverse {
+      to { transform: translate(-50%, -50%) rotate(-360deg); }
+    }
+
+    .energy-rays {
+      position: absolute;
+      inset: -20%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(253, 224, 71, 0.28) 15deg,
+        transparent 32deg,
+        rgba(255, 255, 255, 0.22) 55deg,
+        transparent 75deg,
+        rgba(192, 132, 252, 0.25) 120deg,
+        transparent 150deg,
+        rgba(253, 224, 71, 0.3) 210deg,
+        transparent 250deg,
+        rgba(56, 189, 248, 0.22) 295deg,
+        transparent 330deg
+      );
+      animation: rotatePortal 9s linear infinite;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .energy-rays.active { opacity: 1; }
+
+    .card-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      min-height: 0;
+      z-index: 5;
+    }
+
+    .card-burst-aura {
+      position: absolute;
+      width: 300px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(253,224,71,0.55) 0%, rgba(236,72,153,0.28) 45%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: pulseAura 1.8s infinite alternate;
+    }
+    @keyframes pulseAura {
+      from { transform: scale(0.94); opacity: 0.78; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+
+    .shockwave-ring {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #fef08a;
+      box-shadow: 0 0 35px #f59e0b, inset 0 0 25px #fef08a;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .shockwave-ring.fire {
+      animation: shockExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockExpand {
+      0% { transform: scale(0.25); opacity: 1; }
+      100% { transform: scale(3.7); opacity: 0; }
+    }
+
+    .shake-heavy {
+      animation: screenShake 0.46s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes screenShake {
+      10%, 90% { transform: translate3d(-3px, 2px, 0); }
+      20%, 80% { transform: translate3d(5px, -3px, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 3px, 0); }
+      40%, 60% { transform: translate3d(6px, -3px, 0); }
+    }
+
+    .tcg-card-frame {
+      position: relative;
+      z-index: 8;
+      width: 242px;
+      height: 342px;
+      border-radius: 15px;
+      padding: 7px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 30%, #ec4899 55%, #8b5cf6 78%, #38bdf8 100%);
+      box-shadow:
+        0 22px 52px rgba(0,0,0,0.95),
+        0 0 45px rgba(253, 224, 71, 0.85),
+        0 0 85px rgba(236, 72, 153, 0.45);
+      will-change: transform, opacity;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .tcg-card-frame::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(#fde047, #ec4899, #8b5cf6, #38bdf8, #fde047);
+      animation: spinBorder 4s linear infinite;
+      z-index: 0;
+    }
+    @keyframes spinBorder {
+      to { transform: rotate(360deg); }
+    }
+
+    .tcg-card-frame.sss-summon {
+      animation: sssCardSummon 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sssCardSummon {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -150px, -900px) rotateY(720deg) rotateZ(-25deg) scale(0.15);
+      }
+      45% {
+        opacity: 1;
+        transform: translate3d(0, 0, 120px) rotateY(360deg) rotateZ(6deg) scale(1.16);
+      }
+      72% {
+        transform: translate3d(0, 4px, -10px) rotateY(0deg) rotateZ(-2deg) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale(1);
+      }
+    }
+
+    .tcg-card-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      background: #080b18;
+      border: 1.5px solid rgba(254, 240, 138, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tcg-card-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.38) 45%, rgba(253,224,71,0.35) 50%, transparent 68%);
+      background-size: 240% 240%;
+      animation: holoSweep 2.6s infinite linear;
+      pointer-events: none;
+      z-index: 6;
+      mix-blend-mode: screen;
+    }
+    @keyframes holoSweep {
+      0% { background-position: 160% 160%; }
+      100% { background-position: -60% -60%; }
+    }
+
+    .sss-art-full {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      background: #0a0f24;
+    }
+
+    .sss-art-full img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-head {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.84), transparent);
+      color: #fff;
+    }
+
+    .sss-rank-badge {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 10px rgba(236,72,153,0.9);
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .card-name-txt {
+      font-size: 13.5px;
+      font-weight: 700;
+      flex: 1;
+      color: #fef9c3;
+      text-shadow: 0 1px 4px #000, 0 0 10px rgba(245,158,11,0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-hp-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+      text-shadow: 0 1px 4px #000;
+      margin-left: 4px;
+    }
+
+    .sss-bottom-overlay {
+      position: relative;
+      z-index: 4;
+      margin-top: auto;
+      padding: 7px 8px 6px;
+      background: linear-gradient(to top, rgba(4, 6, 16, 0.96) 0%, rgba(4, 6, 16, 0.82) 70%, transparent 100%);
+      color: #fff;
+    }
+
+    .sss-rarity-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      color: #fde047;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .atk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(253, 224, 71, 0.85);
+    }
+
+    .atk-body {
+      font-size: 8px;
+      line-height: 1.25;
+      color: #e2e8f0;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .result-bottom-ui {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: 10;
+      padding: 0 2px;
+    }
+    .result-bottom-ui.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .value-block {
+      text-align: center;
+      margin-bottom: 6px;
+      width: 100%;
+    }
+    .value-caption {
+      font-size: 11px;
+      color: #fde047;
+      letter-spacing: 0.4px;
+      font-weight: 600;
+    }
+    .value-amount {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 27px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(253, 224, 71, 0.9), 0 2px 6px #000;
+      line-height: 1.12;
+    }
+    .value-card-title {
+      font-size: 13px;
+      color: #fef9c3;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 8px;
+    }
+
+    .action-pair { width: 100%; display: flex; gap: 10px; }
+    .btn-half {
+      flex: 1;
+      height: 46px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      color: #fff;
+    }
+    .btn-half:active { transform: scale(0.96); }
+    .btn-dark-glass {
+      background: rgba(20, 24, 40, 0.92);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-sell-grad {
+      background: linear-gradient(90deg, #f59e0b 0%, #ec4899 50%, #8b5cf6 100%);
+      box-shadow: 0 6px 22px rgba(236, 72, 153, 0.55);
+    }
+
+    .continue-btn {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 3px 10px;
+    }
+
+    .skip-fx-btn {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 110;
+      background: rgba(0,0,0,0.68);
+      border: 1px solid rgba(253, 224, 71, 0.65);
+      color: #fde047;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      cursor: pointer;
+      display: none;
+    }
+    .skip-fx-btn.show { display: block; }
+
+    .gold-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #fde047 45%, transparent 75%);
+      pointer-events: none;
+      animation: floatUpParticle linear forwards;
+      z-index: 4;
+    }
+    @keyframes floatUpParticle {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-160px) scale(0.2); opacity: 0; }
+    }
+
+    /* ================= REWARDS SCREEN ================= */
+    .reward-card {
+      background: rgba(16, 20, 38, 0.9);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.55);
+    }
+    .reward-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .reward-title-row h3 { font-size: 15.5px; color: #fef08a; }
+    .reward-count-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fde047;
+      background: rgba(245, 158, 11, 0.2);
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+    .reward-progress-rail {
+      width: 100%;
+      height: 11px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .reward-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .reward-desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .reward-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.45);
+    }
+    .reward-btn:disabled {
+      background: rgba(51, 65, 85, 0.8);
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .free-pack-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(59,130,246,0.22));
+      border: 1px solid rgba(52,211,153,0.55);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .free-pack-banner b { color: #6ee7b7; font-size: 14px; }
+    .free-pack-banner small { color: #cbd5e1; font-size: 11.5px; display: block; }
+
+    /* ================= VAULT ================= */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 10px;
+    }
+    .section-head h2 { font-size: 18.5px; }
+    .vault-total { font-family: 'Orbitron', sans-serif; font-size: 13px; color: #fde047; font-weight: 700; }
+
+    .filter-bar { display: flex; gap: 7px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-chip {
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      color: #cbd5e1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-chip.active {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: #f59e0b;
+      color: #fff;
+    }
+
+    .vault-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-bottom: 16px; }
+    .vault-item {
+      background: rgba(16, 20, 36, 0.92);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      border-radius: 13px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .vault-thumb {
+      width: 100%;
+      height: 128px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 7px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(253,224,71,0.5);
+    }
+    .vault-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vault-sss-tag {
+      position: absolute;
+      top: 4px; left: 4px;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      z-index: 2;
+    }
+    .vault-card-title { font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 2px; color: #fef9c3; }
+    .vault-card-price { font-family: 'Orbitron', sans-serif; font-size: 12.5px; color: #fde047; margin-bottom: 6px; }
+    .vault-quick-sell {
+      width: 100%;
+      padding: 5px 0;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #101424;
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.35);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .modal-box .tcg-card-frame { width: 205px; height: 294px; margin-bottom: 12px; }
+    .modal-info { width: 100%; text-align: center; margin-bottom: 12px; }
+    .modal-actions { width: 100%; display: flex; gap: 10px; }
+
+    /* ================= PROFILE & PWA INSTALL SECTION ================= */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(16, 20, 36, 0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 4px 0 10px;
+    }
+    .avatar-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid; place-items: center;
+      font-size: 26px;
+      border: 2px solid rgba(255,255,255,0.5);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .profile-meta { flex: 1; }
+    .profile-name-row { display: flex; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 700; }
+    .edit-name-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .vip-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    /* PWA App Install Card in Profile */
+    .pwa-card {
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.85), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(139, 92, 246, 0.55);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .pwa-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .pwa-status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .pwa-status-badge.browser {
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.65);
+      color: #93c5fd;
+    }
+    .pwa-status-badge.installed {
+      background: rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      color: #6ee7b7;
+    }
+    .pwa-install-btn {
+      width: 100%;
+      height: 40px;
+      margin-top: 9px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .p-stat-box {
+      background: rgba(16, 20, 36, 0.85);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 11px;
+      padding: 8px 11px;
+    }
+    .p-stat-box span { display: block; font-size: 10.5px; color: var(--muted); }
+    .p-stat-box b { font-family: 'Orbitron', sans-serif; font-size: 13px; color: #fff; margin-top: 2px; display: block; }
+
+    .history-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 19, 34, 0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .history-row small { color: var(--muted); display: block; font-size: 10px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 64px;
+      background: rgba(7, 9, 17, 0.96);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 40;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      color: #64748b;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn svg { width: 21px; height: 21px; fill: currentColor; }
+    .nav-btn.active { color: #a78bfa; font-weight: 600; }
+    .nav-dot-badge {
+      position: absolute;
+      top: 6px;
+      right: 24%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+      display: none;
+    }
+    .nav-dot-badge.show { display: block; }
+
+    .install-step-list {
+      width: 100%;
+      text-align: left;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .install-step-list li { margin-left: 16px; margin-bottom: 5px; }
+  </style>
+</head>
+<body>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="cardImageFileInput" accept="image/*" style="display:none;" />
+<input type="file" id="packImageFileInput" accept="image/*" style="display:none;" />
+
+<div class="app-shell" id="appShell">
+  <canvas id="cosmicBgCanvas"></canvas>
+
+  <!-- Pull Announcement Ribbon -->
+  <div class="global-ribbon" id="globalRibbon">
+    🌍 GLOBAL DROP! Trainer_Global เปิดได้ [SSS] สัตว์ยักษ์เขาทอง!
+  </div>
+
+  <!-- Top Bar -->
+  <header class="top-header">
+    <div class="brand-logo">
+      <span class="pokeball"></span>
+      <span>POKÉVAULT</span>
+    </div>
+    <div class="wallet-group">
+      <button class="icon-btn" id="pickImageTopBtn" title="ใส่รูปการ์ดจริง">📷</button>
+      <div class="wallet-pill" id="balanceUI">$10.00</div>
+      <button class="icon-btn" id="topupBtn" title="เติมเงิน">+</button>
+    </div>
+  </header>
+
+  <!-- Simulated Live Global Feed -->
+  <div class="ticker-wrap">
+    <span class="ticker-tag">LIVE</span>
+    <div class="ticker-content" id="liveTickerContent">
+      🌍 <b>6*****38</b> เปิดได้ <b>Mega Charizard Y ex</b> <span class="green">$76.00</span>
+    </div>
+  </div>
+
+  <!-- Auto-hiding PWA Install Strip (Hidden in standalone app mode) -->
+  <div class="install-prompt-strip" id="installPromptStrip">
+    <span>📲 ติดตั้ง POKÉVAULT เป็นแอปบนหน้าจอหลัก</span>
+    <div style="display:flex;align-items:center;">
+      <button id="stripInstallBtn">ติดตั้ง</button>
+      <button class="install-dismiss-btn" id="dismissInstallStripBtn">✕</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <!-- ==================== SCREEN 1: PACK SLIDER ==================== -->
+  <section class="screen active" id="screen-store">
+    <div class="slider-viewport" id="packSliderViewport">
+      <div class="slider-track" id="packSliderTrack"></div>
+    </div>
+
+    <div class="slider-nav">
+      <button class="slider-arrow" id="prevPackArrow">‹</button>
+      <div class="dots-wrap" id="sliderDots"></div>
+      <button class="slider-arrow" id="nextPackArrow">›</button>
+    </div>
+
+    <div class="pack-header-row">
+      <span id="storePackTitle">RUINS PACK</span>
+    </div>
+
+    <!-- Custom Pack Image Controls -->
+    <div class="pack-custom-bar">
+      <button id="changePackImgBtn">🖼️ เปลี่ยนรูปซองนี้</button>
+      <button id="resetPackImgBtn">↺ รูปซองเริ่มต้น</button>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-lbl">มูลค่าต่ำสุด</div>
+        <div class="stat-num" id="storeMinVal">$0.30</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-lbl">มูลค่าสูงสุด</div>
+        <div class="stat-num" id="storeMaxVal">$9,999</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-lbl">รูปแบบแพ็ค</div>
+        <div class="stat-num" id="storeTierStyle">ปกติ ›</div>
+      </div>
+    </div>
+
+    <button class="primary-cta" id="buyPackBtn">ซื้อและเปิด · $1</button>
+  </section>
+
+  <!-- ==================== SCREEN 2: 10-SLEEVE CIRCULAR WHEEL ==================== -->
+  <section class="screen immersive" id="screen-wheel">
+    <div class="wheel-top-info">
+      <h3>เปิดแพ็คของคุณ</h3>
+      <p id="wheelSubTitle">ปัดซ้าย/ขวาหมุนได้ไม่จำกัด</p>
+    </div>
+
+    <div class="wheel-stage" id="wheelStage">
+      <div class="wheel-ring" id="wheelRing"></div>
+    </div>
+
+    <div class="wheel-footer">
+      <button class="btn-purple-grad" id="confirmSleeveBtn">เลือกแพ็ก</button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 3: UPGRADED SWIPE-TO-TEAR PACK ==================== -->
+  <section class="screen immersive" id="screen-tear">
+    <div class="tear-title" id="tearTitleText">ปัดขึ้นเพื่อฉีกเปิดแพ็คตามแนว</div>
+
+    <div class="tear-zone" id="tearZone">
+      <div class="tear-beam" id="tearBeam"></div>
+      <div class="tear-shock-arc" id="tearShockArc"></div>
+
+      <div class="tear-pack-holder" id="tearPackHolder">
+        <!-- Glowing Tear Seam Fissure -->
+        <div class="tear-seam-fissure" id="tearSeamFissure"></div>
+
+        <!-- Bottom Half (Full Pack Image aligned) -->
+        <div class="tear-bottom-piece" id="tearBottomPiece">
+          <div id="tearBottomPackInner" style="position:absolute; top:-102px; left:0; width:215px; height:335px;"></div>
+        </div>
+
+        <!-- Top Half (Full Pack Image aligned) -->
+        <div class="tear-top-piece" id="tearTopPiece">
+          <div id="tearTopPackInner" style="position:absolute; top:0; left:0; width:215px; height:335px;"></div>
+        </div>
+      </div>
+
+      <!-- Animated Swipe Guide -->
+      <div class="swipe-guide-arrow" id="swipeGuideArrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        <span>ลากขึ้นตามแนวฉีก</span>
+      </div>
+    </div>
+
+    <div class="tear-swipe-panel">
+      <div class="tear-hint-row">
+        <span>ความคืบหน้าการฉีกซอง</span>
+        <b id="tearPercentText">0%</b>
+      </div>
+      <div class="progress-rail">
+        <div class="progress-fill" id="tearProgressFill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 4: ULTRA SSS CINEMATIC CARD REVEAL ==================== -->
+  <section class="screen immersive" id="screen-result">
+    <div class="sss-fx-layer">
+      <div class="sss-flash" id="sssFlash"></div>
+      <div class="energy-rays" id="energyRays"></div>
+      <div class="cosmic-portal" id="cosmicPortal"></div>
+      <div class="rune-ring" id="runeRing"></div>
+    </div>
+
+    <button class="skip-fx-btn" id="skipFxBtn">ข้ามเอฟเฟกต์ ›</button>
+
+    <div class="card-stage" id="cardStage">
+      <div class="card-burst-aura"></div>
+      <div class="shockwave-ring" id="shockwaveRing1"></div>
+      <div class="shockwave-ring" id="shockwaveRing2"></div>
+
+      <!-- THE SINGLE SSS CHASE CARD -->
+      <div class="tcg-card-frame" id="resultCardFrame" title="คลิกที่การ์ดเพื่อเปลี่ยนรูปภาพ">
+        <div class="tcg-card-inner">
+          <div class="sss-art-full" id="resArtFull">
+            <img id="resCardImg" alt="สัตว์ยักษ์เขาทอง" />
+          </div>
+
+          <div class="card-head">
+            <span class="sss-rank-badge" id="resBadge">SSS</span>
+            <span class="card-name-txt" id="resCardName">สัตว์ยักษ์เขาทอง</span>
+            <span class="card-hp-txt">HP 9999</span>
+          </div>
+
+          <div class="sss-bottom-overlay">
+            <div class="sss-rarity-line">
+              <span>GLOBAL CHASE • SECRET GOD TIER</span>
+              <span>1/1 MYTHIC</span>
+            </div>
+            <div class="atk-top">
+              <span id="resAtkName">☄️ Golden Cosmos Judgment</span>
+              <span id="resAtkDmg">9999+</span>
+            </div>
+            <div class="atk-body" id="resAtkDesc">
+              สัตว์ยักษ์เขาทองผู้พิทักษ์ดวงดาว คำรามทำลายทุกสนามและเพิ่มพลังโจมตีสูงสุดข้ามเซิร์ฟเวอร์
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-bottom-ui" id="resultBottomUI">
+      <div class="value-block">
+        <div class="value-caption">★ มูลค่าตลาดโลก (Global Market Value) ★</div>
+        <div class="value-amount" id="resPrice">$9,999.00</div>
+        <div class="value-card-title" id="resBottomName">สัตว์ยักษ์เขาทอง [SSS]</div>
+      </div>
+
+      <div class="action-pair">
+        <button class="btn-half btn-dark-glass" id="keepCardBtn">
+          <span>📥</span><span>เก็บเข้าคลัง</span>
+        </button>
+        <button class="btn-half btn-sell-grad" id="sellCardBtn">
+          <span>💲</span><span>ขาย</span>
+        </button>
+      </div>
+
+      <div class="continue-btn" id="continueAfterResultBtn">ดำเนินการต่อ</div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 5: VAULT ==================== -->
+  <section class="screen" id="screen-vault">
+    <div class="section-head">
+      <h2>คลังการ์ดของฉัน</h2>
+      <div class="vault-total" id="vaultTotalUI">มูลค่ารวม: $0.00</div>
+    </div>
+
+    <div class="filter-bar" id="vaultFilterBar">
+      <div class="filter-chip active" data-filter="all">ทั้งหมด</div>
+      <div class="filter-chip" data-filter="SSS">SSS God Tier</div>
+    </div>
+
+    <div class="vault-grid" id="vaultGrid"></div>
+  </section>
+
+  <!-- ==================== SCREEN 6: REWARDS ==================== -->
+  <section class="screen" id="screen-rewards">
+    <div class="section-head">
+      <h2>ศูนย์รางวัล & สะสมการ์ด</h2>
+    </div>
+
+    <div class="free-pack-banner" id="freePackBanner" style="display:none;">
+      <div>
+        <b>🎁 คุณมีซองเริ่มต้นฟรี!</b>
+        <small id="freePackCountText">พร้อมเปิดได้ทันที 1 ซอง</small>
+      </div>
+      <button class="btn-half btn-sell-grad" style="flex:0 0 auto; padding:0 14px; height:36px; font-size:13px;" id="openFreePackNowBtn">
+        เปิดเลย
+      </button>
+    </div>
+
+    <div class="reward-card">
+      <div class="reward-title-row">
+        <h3>📦 ภารกิจเปิดแพ็คสะสม</h3>
+        <span class="reward-count-pill" id="rewardPackCounter">0 / 10</span>
+      </div>
+      <div class="reward-progress-rail">
+        <div class="reward-progress-fill" id="rewardPackBar" style="width:0%;"></div>
+      </div>
+      <div class="reward-desc">
+        เปิดแพ็คการ์ดสะสมครบ <b>10 แพ็ค</b> แลกรับ <b>ซองเริ่มต้นฟรี (Starter Pack) 1 ซอง</b>
+      </div>
+      <button class="reward-btn" id="redeemPackRewardBtn" disabled>สะสมครบ 10 แพ็คเพื่อแลกซองเริ่มต้น</button>
+    </div>
+
+    <div class="reward-card">
+      <div class="reward-title-row">
+        <h3>🃏 ภารกิจสะสมการ์ดในคลัง</h3>
+        <span class="reward-count-pill" id="rewardVaultCounter">0 / 10</span>
+      </div>
+      <div class="reward-progress-rail">
+        <div class="reward-progress-fill" id="rewardVaultBar" style="width:0%;"></div>
+      </div>
+      <div class="reward-desc">
+        เก็บการ์ดสะสมไว้ในคลังครบ <b>10 ใบ</b> แลกรับ <b>ซองเริ่มต้นฟรี 1 ซอง</b>
+      </div>
+      <button class="reward-btn" id="redeemVaultRewardBtn" disabled>สะสมการ์ดครบ 10 ใบเพื่อแลกซองเริ่มต้น</button>
+    </div>
+
+    <div class="reward-card">
+      <div class="reward-title-row">
+        <h3>🏆 รางวัลเปิดซองครบ Milestone</h3>
+        <span class="reward-count-pill" id="milestoneTotalOpened">0 ครั้ง</span>
+      </div>
+      <div class="reward-desc" style="margin-bottom:8px;">
+        รับโบนัสเครดิตเพิ่มเมื่อเปิดแพ็คครบตามเป้าหมาย
+      </div>
+      <div style="display:flex; flex-direction:column; gap:7px;">
+        <div class="history-row">
+          <div><b>เปิดครบ 3 แพ็ค</b><small>รับเงินโบนัส +$2.00</small></div>
+          <button class="vault-quick-sell" style="width:auto; padding:5px 12px;" id="claimM3Btn">รับรางวัล</button>
+        </div>
+        <div class="history-row">
+          <div><b>เปิดครบ 5 แพ็ค</b><small>รับเงินโบนัส +$5.00</small></div>
+          <button class="vault-quick-sell" style="width:auto; padding:5px 12px;" id="claimM5Btn">รับรางวัล</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 7: PROFILE + PWA INSTALL ==================== -->
+  <section class="screen" id="screen-profile">
+    <div class="profile-hero">
+      <div class="avatar-circle" id="profileAvatarBtn">🦊</div>
+      <div class="profile-meta">
+        <div class="profile-name-row">
+          <span id="profileNameText">Trainer_Global</span>
+          <button class="edit-name-btn" id="editNameBtn">แก้ไข</button>
+        </div>
+        <div class="vip-badge" id="profileVipBadge">VIP Lv.1 • 0 XP</div>
+      </div>
+    </div>
+
+    <!-- PWA Application Install Section -->
+    <div class="pwa-card" id="pwaProfileCard">
+      <div class="pwa-row">
+        <div>
+          <div style="font-size:13.5px;font-weight:700;color:#fff;">📱 แอปพลิเคชัน POKÉVAULT</div>
+          <div style="font-size:11px;color:#94a3b8;" id="pwaModeDesc">ตรวจสอบโหมดการเปิดใช้งาน...</div>
+        </div>
+        <span class="pwa-status-badge browser" id="pwaStatusBadge">เว็บเบราว์เซอร์</span>
+      </div>
+      <button class="pwa-install-btn" id="profileInstallAppBtn">📲 ดาวน์โหลด / ติดตั้งแอปพลิเคชัน</button>
+    </div>
+
+    <div class="profile-stats-grid">
+      <div class="p-stat-box"><span>เปิดซองทั้งหมด</span><b id="stPacksOpened">0</b></div>
+      <div class="p-stat-box"><span>ยอดใช้จ่ายรวม</span><b id="stTotalSpent">$0.00</b></div>
+      <div class="p-stat-box"><span>ยอดขายการ์ดรวม</span><b id="stTotalEarned">$0.00</b></div>
+      <div class="p-stat-box"><span>มูลค่าคลังการ์ด</span><b id="stVaultValue">$0.00</b></div>
+      <div class="p-stat-box"><span>กำไร/ขาดทุนสุทธิ</span><b id="stNetPnL">$0.00</b></div>
+      <div class="p-stat-box"><span>การ์ดที่ดีที่สุด</span><b id="stBestPull" style="font-size:11.5px;">-</b></div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:8px;">
+      <h2 style="font-size:15px;">ประวัติล่าสุด</h2>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <!-- Modal: Card Detail -->
+  <div class="modal-backdrop" id="cardDetailModal">
+    <div class="modal-box">
+      <div class="tcg-card-frame" id="modCardFrame">
+        <div class="tcg-card-inner">
+          <div class="sss-art-full" id="modArtFull">
+            <img id="modCardImg" alt="สัตว์ยักษ์เขาทอง" />
+          </div>
+          <div class="card-head">
+            <span class="sss-rank-badge" id="modBadge">SSS</span>
+            <span class="card-name-txt" id="modCardName">สัตว์ยักษ์เขาทอง</span>
+            <span class="card-hp-txt">HP 9999</span>
+          </div>
+          <div class="sss-bottom-overlay">
+            <div class="sss-rarity-line">
+              <span>GLOBAL CHASE • SECRET GOD TIER</span>
+              <span>1/1</span>
+            </div>
+            <div class="atk-top">
+              <span id="modAtkName"></span>
+              <span id="modAtkDmg"></span>
+            </div>
+            <div class="atk-body" id="modAtkDesc"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <div style="font-size:12px;color:#fde047;font-weight:600;">★ มูลค่าตลาดโลก (Global Market Value) ★</div>
+        <div style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:#fff;text-shadow:0 0 12px #f59e0b;" id="modPrice">$9,999.00</div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-half btn-dark-glass" id="closeModalBtn">ปิด</button>
+        <button class="btn-half btn-sell-grad" id="modalSellBtn">ขาย</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: PWA Install Guide / Download -->
+  <div class="modal-backdrop" id="installGuideModal">
+    <div class="modal-box" style="border-color:rgba(139,92,246,0.7);">
+      <div style="font-size:18px;font-weight:700;color:#fef08a;margin-bottom:6px;">📲 ติดตั้ง POKÉVAULT เป็นแอป</div>
+      <div style="font-size:12px;color:#94a3b8;text-align:center;margin-bottom:10px;">
+        เปิดใช้งานแบบเต็มหน้าจอเหมือนแอปจริง ไม่มีแถบเบราว์เซอร์รบกวน
+      </div>
+
+      <div class="install-step-list" id="installGuideSteps">
+        <b>วิธีติดตั้งบนมือถือ:</b>
+        <ul>
+          <li><b>Android (Chrome):</b> กดปุ่มเมนู ⋮ มุมขวาบน → เลือก <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มไปยังหน้าจอหลัก"</b></li>
+          <li><b>iPhone / iPad (Safari):</b> กดปุ่มแชร์ <b>⎋</b> ด้านล่าง → เลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b></li>
+          <li><b>คอมพิวเตอร์ (Chrome/Edge):</b> กดไอคอน ⊕ ตรงแถบที่อยู่ หรือเมนู → <b>"ติดตั้ง POKÉVAULT"</b></li>
+        </ul>
+      </div>
+
+      <div class="modal-actions" style="flex-direction:column;gap:8px;">
+        <button class="pwa-install-btn" style="margin-top:0;" id="triggerNativeInstallBtn">📲 ติดตั้งแอปทันที (ถ้าเบราว์เซอร์รองรับ)</button>
+        <button class="btn-half btn-dark-glass" style="width:100%;height:40px;font-size:13px;" id="downloadAppFileBtn">⬇️ ดาวน์โหลดไฟล์แอป (.html) ไปใช้แบบออฟไลน์</button>
+        <button class="btn-half btn-dark-glass" style="width:100%;height:38px;font-size:12.5px;" id="closeInstallModalBtn">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-btn active" data-screen="screen-store">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>หน้าหลัก</span>
+    </div>
+    <div class="nav-btn" data-screen="screen-vault">
+      <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>
+      <span>ห้องจัดแสดง</span>
+    </div>
+    <div class="nav-btn" data-screen="screen-vault">
+      <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+      <span>คอลเลกชัน</span>
+    </div>
+    <div class="nav-btn" data-screen="screen-rewards">
+      <span class="nav-dot-badge" id="rewardBadgeDot"></span>
+      <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+      <span>รางวัล</span>
+    </div>
+    <div class="nav-btn" data-screen="screen-profile">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span>โปรไฟล์</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+  // ==================== 1. ANIMATED COSMIC NEBULA BACKGROUND ====================
+  (function initCosmicBackground() {
+    const canvas = document.getElementById('cosmicBgCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    const stars = [];
+    const shootingStars = [];
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = canvas.width = rect.width;
+      h = canvas.height = rect.height;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 80; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 0.5 + Math.random() * 1.4,
+        alpha: 0.3 + Math.random() * 0.7,
+        speed: 0.008 + Math.random() * 0.02,
+        phase: Math.random() * Math.PI * 2,
+        color: Math.random() > 0.75 ? '#fde047' : (Math.random() > 0.5 ? '#c4b5fd' : '#ffffff')
+      });
+    }
+
+    let t = 0;
+    function draw() {
+      t += 0.006;
+      ctx.clearRect(0, 0, w, h);
+
+      const neb1X = w * (0.3 + 0.12 * Math.sin(t));
+      const neb1Y = h * (0.28 + 0.08 * Math.cos(t * 0.8));
+      const g1 = ctx.createRadialGradient(neb1X, neb1Y, 10, neb1X, neb1Y, w * 0.72);
+      g1.addColorStop(0, 'rgba(124, 58, 237, 0.26)');
+      g1.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
+      g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      const neb2X = w * (0.78 + 0.1 * Math.cos(t * 0.7));
+      const neb2Y = h * (0.65 + 0.09 * Math.sin(t * 0.9));
+      const g2 = ctx.createRadialGradient(neb2X, neb2Y, 10, neb2X, neb2Y, w * 0.68);
+      g2.addColorStop(0, 'rgba(245, 158, 11, 0.16)');
+      g2.addColorStop(0.5, 'rgba(236, 72, 153, 0.10)');
+      g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = a;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (Math.random() < 0.012) {
+        shootingStars.push({
+          x: Math.random() * w * 0.8,
+          y: Math.random() * h * 0.35,
+          vx: 2.2 + Math.random() * 2,
+          vy: 1.1 + Math.random() * 1,
+          life: 1
+        });
+      }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const ss = shootingStars[i];
+        ss.x += ss.vx;
+        ss.y += ss.vy;
+        ss.life -= 0.025;
+        if (ss.life <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(253, 224, 71, ${ss.life})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(ss.x, ss.y);
+        ctx.lineTo(ss.x - ss.vx * 10, ss.y - ss.vy * 10);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // ==================== 2. DETAILED GOLDEN COSMIC DRAGON SVG FALLBACK ====================
+  const FALLBACK_GOLD_DRAGON_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 580">
+      <defs>
+        <radialGradient id="cosmos" cx="50%" cy="44%" r="72%">
+          <stop offset="0%" stop-color="#9333ea"/>
+          <stop offset="35%" stop-color="#3b0764"/>
+          <stop offset="68%" stop-color="#1e1b4b"/>
+          <stop offset="100%" stop-color="#020617"/>
+        </radialGradient>
+        <radialGradient id="nebPink" cx="25%" cy="72%" r="40%">
+          <stop offset="0%" stop-color="#ec4899" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="nebCyan" cx="78%" cy="28%" r="40%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fffbeb"/>
+          <stop offset="28%" stop-color="#fde047"/>
+          <stop offset="62%" stop-color="#d97706"/>
+          <stop offset="100%" stop-color="#451a03"/>
+        </linearGradient>
+        <linearGradient id="darkArmor" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b2f2f"/>
+          <stop offset="50%" stop-color="#1c1917"/>
+          <stop offset="100%" stop-color="#0c0a09"/>
+        </linearGradient>
+        <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <rect width="420" height="580" fill="url(#cosmos)"/>
+      <rect width="420" height="580" fill="url(#nebPink)"/>
+      <rect width="420" height="580" fill="url(#nebCyan)"/>
+      <ellipse cx="310" cy="180" rx="34" ry="12" fill="#fde047" opacity="0.25" transform="rotate(-25 310 180)"/>
+      <circle cx="295" cy="140" r="68" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="7 6" opacity="0.72"/>
+      <circle cx="295" cy="140" r="50" fill="none" stroke="#e879f9" stroke-width="1.6" opacity="0.72"/>
+      <polygon points="295,82 332,124 295,166 258,124" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.65"/>
+      <g fill="#fff" opacity="0.85">
+        <circle cx="52" cy="70" r="2.2"/><circle cx="370" cy="65" r="2.5"/>
+        <circle cx="85" cy="160" r="1.8"/><circle cx="348" cy="210" r="2.2"/>
+        <circle cx="38" cy="310" r="2"/><circle cx="382" cy="345" r="2.4"/>
+        <circle cx="195" cy="42" r="2.2"/><circle cx="130" cy="480" r="2.5"/>
+        <circle cx="295" cy="505" r="2"/><circle cx="62" cy="430" r="1.8"/>
+      </g>
+      <g fill="none" stroke="#bae6fd" stroke-width="2.5" filter="url(#goldGlow)">
+        <polyline points="135,185 168,215 150,242 192,278"/>
+        <polyline points="280,195 245,232 268,262 228,304"/>
+        <polyline points="90,260 125,282 105,310"/>
+        <polyline points="325,265 292,288 312,315"/>
+      </g>
+      <g filter="url(#goldGlow)">
+        <polygon points="35,285 122,158 148,290 82,355" fill="url(#darkArmor)" stroke="url(#goldGrad)" stroke-width="5"/>
+        <polygon points="52,275 120,178 134,275 88,325" fill="url(#goldGrad)" opacity="0.68"/>
+        <polygon points="385,265 298,148 272,282 338,342" fill="url(#darkArmor)" stroke="url(#goldGrad)" stroke-width="5"/>
+        <polygon points="368,258 300,168 286,268 332,315" fill="url(#goldGrad)" opacity="0.68"/>
+      </g>
+      <path d="M175,395 Q65,455 42,548 Q98,492 205,425" fill="none" stroke="url(#goldGrad)" stroke-width="18" stroke-linecap="round" filter="url(#goldGlow)"/>
+      <path d="M175,395 Q65,455 42,548" fill="none" stroke="#fffbeb" stroke-width="4" stroke-linecap="round"/>
+      <g filter="url(#goldGlow)">
+        <polygon points="182,132 242,148 278,265 256,395 156,390 132,260" fill="url(#darkArmor)" stroke="url(#goldGrad)" stroke-width="6"/>
+        <polygon points="206,165 244,212 208,292 172,214" fill="url(#goldGrad)" stroke="#fffbeb" stroke-width="2"/>
+        <polygon points="206,188 224,214 206,256 188,214" fill="#3b0764" stroke="#fde047" stroke-width="2"/>
+        <polygon points="138,315 104,358 118,378 132,352 145,384 156,356" fill="url(#goldGrad)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="268,305 302,348 288,368 274,342 260,372 250,345" fill="url(#goldGrad)" stroke="#451a03" stroke-width="2"/>
+      </g>
+      <g filter="url(#goldGlow)">
+        <path d="M168,96 Q118,36 82,24 Q128,64 152,118 Z" fill="url(#goldGrad)" stroke="#fffbeb" stroke-width="2.5"/>
+        <path d="M216,92 Q258,32 304,22 Q262,62 232,116 Z" fill="url(#goldGrad)" stroke="#fffbeb" stroke-width="2.5"/>
+        <polygon points="155,105 122,135 158,140 135,172 176,165" fill="url(#goldGrad)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="232,102 265,132 228,138 250,168 210,162" fill="url(#goldGrad)" stroke="#451a03" stroke-width="2"/>
+        <polygon points="192,74 228,104 216,154 168,150 156,104" fill="url(#darkArmor)" stroke="url(#goldGrad)" stroke-width="5"/>
+        <polygon points="192,86 214,106 206,138 176,135" fill="url(#goldGrad)" opacity="0.85"/>
+        <ellipse cx="178" cy="112" rx="5.5" ry="3.5" fill="#fff" transform="rotate(15 178 112)"/>
+        <ellipse cx="178" cy="112" rx="2.8" ry="2" fill="#ef4444"/>
+        <ellipse cx="212" cy="110" rx="5.5" ry="3.5" fill="#fff" transform="rotate(-15 212 110)"/>
+        <ellipse cx="212" cy="110" rx="2.8" ry="2" fill="#ef4444"/>
+      </g>
+    </svg>
+  `);
+
+  // ==================== 3. PWA STANDALONE DETECTION & INSTALL SYSTEM ====================
+  let deferredInstallPrompt = null;
+  let isAppInstalledOrStandalone = false;
+
+  function detectStandaloneMode() {
+    const mqStandalone = window.matchMedia('(display-mode: standalone)').matches;
+    const mqFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
+    const mqMinimal = window.matchMedia('(display-mode: minimal-ui)').matches;
+    const iosStandalone = window.navigator.standalone === true;
+    const androidAppReferrer = document.referrer && document.referrer.includes('android-app://');
+
+    isAppInstalledOrStandalone = mqStandalone || mqFullscreen || mqMinimal || iosStandalone || androidAppReferrer;
+    return isAppInstalledOrStandalone;
+  }
+
+  // Generate Dynamic PWA Manifest & Icons via Canvas
+  function setupDynamicManifest() {
+    try {
+      const iconCanvas = document.createElement('canvas');
+      iconCanvas.width = 192;
+      iconCanvas.height = 192;
+      const ctx = iconCanvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 192, 192);
+      grad.addColorStop(0, '#1e1b4b');
+      grad.addColorStop(0.5, '#7c3aed');
+      grad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 192, 192);
+
+      // Pokeball emblem
+      ctx.beginPath();
+      ctx.arc(96, 96, 52, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#0f172a';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(44, 96);
+      ctx.lineTo(148, 96);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(96, 96, 18, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde047';
+      ctx.fill();
+      ctx.stroke();
+
+      const iconUrl = iconCanvas.toDataURL('image/png');
+      const manifest = {
+        name: 'POKÉVAULT TCG Global',
+        short_name: 'POKÉVAULT',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#070912',
+        theme_color: '#070912',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = manifestUrl;
+      document.head.appendChild(link);
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+    } catch (e) {}
+  }
+  setupDynamicManifest();
+
+  function updatePWAModeUI() {
+    const standalone = detectStandaloneMode();
+    const appShell = document.getElementById('appShell');
+    const strip = document.getElementById('installPromptStrip');
+    const badge = document.getElementById('pwaStatusBadge');
+    const desc = document.getElementById('pwaModeDesc');
+    const installBtn = document.getElementById('profileInstallAppBtn');
+
+    appShell.classList.toggle('installed-app-mode', standalone);
+
+    if (standalone) {
+      strip.classList.remove('show');
+      badge.textContent = '✅ เปิดผ่านแอปแล้ว';
+      badge.className = 'pwa-status-badge installed';
+      desc.textContent = 'กำลังใช้งานในโหมดแอป Standalone (ไม่แสดงปุ่มติดตั้งซ้ำ)';
+      installBtn.style.display = 'none';
+    } else {
+      badge.textContent = '🌐 เปิดผ่านเว็บ';
+      badge.className = 'pwa-status-badge browser';
+      desc.textContent = deferredInstallPrompt
+        ? 'พร้อมติดตั้งเป็นแอปได้ทันที (กดปุ่มด้านล่าง)'
+        : 'สามารถติดตั้งลงหน้าจอหลักหรือดาวน์โหลดไฟล์แอปได้';
+      installBtn.style.display = 'block';
+
+      const dismissed = sessionStorage.getItem('pwa_strip_dismissed') === '1';
+      if (!dismissed) {
+        strip.classList.add('show');
+      }
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updatePWAModeUI();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    document.getElementById('installPromptStrip').classList.remove('show');
+    showToast('🎉 ติดตั้งแอป POKÉVAULT สำเร็จแล้ว!');
+    updatePWAModeUI();
+  });
+
+  function triggerInstallFlow() {
+    if (detectStandaloneMode()) {
+      showToast('คุณกำลังใช้งานผ่านแอป Standalone อยู่แล้ว');
+      return;
+    }
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then((choice) => {
+        if (choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          updatePWAModeUI();
+        }
+      });
+    } else {
+      document.getElementById('installGuideModal').classList.add('open');
+    }
+  }
+
+  document.getElementById('stripInstallBtn').addEventListener('click', triggerInstallFlow);
+  document.getElementById('profileInstallAppBtn').addEventListener('click', triggerInstallFlow);
+  document.getElementById('triggerNativeInstallBtn').addEventListener('click', () => {
+    if (deferredInstallPrompt) {
+      document.getElementById('installGuideModal').classList.remove('open');
+      triggerInstallFlow();
+    } else {
+      showToast('เบราว์เซอร์นี้ไม่รองรับการเด้งอัตโนมัติ กรุณาใช้วิธีตามคู่มือด้านบน');
+    }
+  });
+
+  document.getElementById('dismissInstallStripBtn').addEventListener('click', () => {
+    sessionStorage.setItem('pwa_strip_dismissed', '1');
+    document.getElementById('installPromptStrip').classList.remove('show');
+  });
+
+  document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+    document.getElementById('installGuideModal').classList.remove('open');
+  });
+
+  document.getElementById('downloadAppFileBtn').addEventListener('click', () => {
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pokevault-tcg-app.html';
+    a.click();
+    showToast('⬇️ ดาวน์โหลดไฟล์แอปเรียบร้อย เปิดใช้ได้ทันที');
+  });
+
+  // ==================== 4. SIMULATED GLOBAL LIVE FEED ====================
+  const SIMULATED_GLOBAL_DROPS = [
+    { user: '6*****38', card: 'Mega Charizard Y ex', price: 76.00 },
+    { user: 'Kaito_JP', card: 'Umbreon VMAX', price: 12.50 },
+    { user: 'Luna_TH', card: 'สัตว์ยักษ์เขาทอง [SSS]', price: 9999.00 },
+    { user: 'Ash_Global', card: 'Pikachu Gold VMAX', price: 94.00 },
+    { user: 'Nova_KR', card: 'Lugia Prism Legend', price: 750.00 },
+    { user: 'DragonMaster99', card: 'Gengar VMAX', price: 14.80 },
+    { user: 'Sakura_TW', card: 'สัตว์ยักษ์เขาทอง [SSS]', price: 9999.00 },
+    { user: 'ProPuller_X', card: 'Gold Star Rayquaza', price: 340.00 },
+    { user: 'MewtwoKing', card: 'Mewtwo VSTAR', price: 58.00 }
+  ];
+
+  let globalFeedIndex = 0;
+  setInterval(() => {
+    globalFeedIndex = (globalFeedIndex + 1) % SIMULATED_GLOBAL_DROPS.length;
+    const item = SIMULATED_GLOBAL_DROPS[globalFeedIndex];
+    const el = document.getElementById('liveTickerContent');
+    if (!el) return;
+    el.style.opacity = '0.2';
+    setTimeout(() => {
+      el.innerHTML = `🌍 <b>${item.user}</b> เปิดได้ <b>${item.card}</b> <span class="green">$${item.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span>`;
+      el.style.opacity = '1';
+    }, 180);
+  }, 2600);
+
+  // ==================== 5. DATA & STATE ====================
+  const CHASE_CARD = {
+    id: 'golden_horn_beast_sss',
+    name: 'สัตว์ยักษ์เขาทอง',
+    rarity: 'SSS',
+    badge: 'SSS',
+    attackName: '☄️ Golden Cosmos Judgment',
+    attackDmg: '9999+',
+    desc: 'Global Rarest SSS Tier. สัตว์ยักษ์เขาทองผู้พิทักษ์ดวงดาว คำรามทำลายทุกสนามและเพิ่มพลังโจมตีสูงสุดข้ามเซิร์ฟเวอร์',
+    price: 9999.00
+  };
+
+  const PACK_TIERS = [
+    { id:'starter', title:'STARTER PACK', themeClass:'theme-ruins', cost:0.00, minVal:0.30, maxVal:9999.00, tierLabel:'ซองเริ่มต้น ›' },
+    { id:'ruins', title:'RUINS PACK', themeClass:'theme-ruins', cost:1.00, minVal:0.30, maxVal:9999.00, tierLabel:'ปกติ ›' },
+    { id:'bronze', title:'BRONZE PACK', themeClass:'theme-bronze', cost:2.50, minVal:0.80, maxVal:9999.00, tierLabel:'บรอนซ์ ›' },
+    { id:'silver', title:'SILVER PACK', themeClass:'theme-silver', cost:5.00, minVal:1.50, maxVal:9999.00, tierLabel:'ซิลเวอร์ ›' },
+    { id:'gold', title:'WEEKLY REWARD', themeClass:'theme-gold', cost:10.00, minVal:3.00, maxVal:9999.00, tierLabel:'โกลด์พรีเมียม ›' },
+    { id:'prism', title:'PRISM COSMIC', themeClass:'theme-prism', cost:25.00, minVal:8.00, maxVal:9999.00, tierLabel:'ตำนาน ›' }
+  ];
+
+  const STORAGE_KEY = 'pokevault_tcg_state_v6';
+  const CUSTOM_IMG_KEY = 'pokevault_chase_img_v6';
+  const PACK_IMGS_KEY = 'pokevault_pack_imgs_v6';
+
+  let state = {
+    balance: 10.00,
+    username: 'Trainer_Global',
+    avatar: '🦊',
+    xp: 0,
+    packsOpened: 0,
+    rewardPackProgress: 0,
+    freeStartPacks: 0,
+    totalSpent: 0,
+    totalEarned: 0,
+    bestPull: 0,
+    bestPullName: '-',
+    claimedM3: false,
+    claimedM5: false,
+    inventory: [],
+    history: []
+  };
+
+  let customCardImageDataUrl = '';
+  let customPackImages = {};
+  let activeFreePackMode = false;
+  let currentPackImgTargetId = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = { ...state, ...JSON.parse(raw) };
+      const savedImg = localStorage.getItem(CUSTOM_IMG_KEY);
+      if (savedImg) customCardImageDataUrl = savedImg;
+      const savedPacks = localStorage.getItem(PACK_IMGS_KEY);
+      if (savedPacks) customPackImages = JSON.parse(savedPacks) || {};
+    } catch (e) {}
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function savePackImages() {
+    try { localStorage.setItem(PACK_IMGS_KEY, JSON.stringify(customPackImages)); } catch (e) {}
+  }
+
+  function getActiveCardImageSrc() {
+    return customCardImageDataUrl || 'card.jpg';
+  }
+
+  function bindCardImage(imgEl, src) {
+    imgEl.onerror = () => {
+      imgEl.onerror = null;
+      imgEl.src = FALLBACK_GOLD_DRAGON_SVG;
+    };
+    imgEl.src = src || FALLBACK_GOLD_DRAGON_SVG;
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const appShell = $('appShell');
+
+  function showToast(msg) {
+    const box = $('toastBox');
+    box.textContent = msg;
+    box.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => box.classList.remove('show'), 2300);
+  }
+
+  function updateWallet() {
+    $('balanceUI').textContent = `$${state.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    saveState();
+  }
+
+  function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const target = $(screenId);
+    if (target) target.classList.add('active');
+
+    const immersive = ['screen-wheel', 'screen-tear', 'screen-result'].includes(screenId);
+    appShell.classList.toggle('immersive-mode', immersive);
+
+    if (screenId === 'screen-vault') renderVault();
+    if (screenId === 'screen-profile') {
+      renderProfile();
+      updatePWAModeUI();
+    }
+    if (screenId === 'screen-rewards') renderRewards();
+    if (screenId === 'screen-store') renderRewardsBadge();
+  }
+
+  // ==================== 6. IMAGE UPLOADERS (CARD + PER-PACK ARTWORK) ====================
+  function compressImageFile(file, maxDim, quality, callback) {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let tw = img.width, th = img.height;
+        if (tw > maxDim || th > maxDim) {
+          const scale = Math.min(maxDim / tw, maxDim / th);
+          tw = Math.round(tw * scale);
+          th = Math.round(th * scale);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = tw;
+        canvas.height = th;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, tw, th);
+        callback(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = () => showToast('❌ ไม่สามารถโหลดรูปภาพได้');
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // Card Image Picker
+  const cardFileInput = $('cardImageFileInput');
+  function openCardImagePicker() {
+    cardFileInput.value = '';
+    cardFileInput.click();
+  }
+  $('pickImageTopBtn').addEventListener('click', openCardImagePicker);
+  $('resultCardFrame').addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    openCardImagePicker();
+  });
+
+  cardFileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    compressImageFile(file, 540, 0.82, (compressed) => {
+      customCardImageDataUrl = compressed;
+      try { localStorage.setItem(CUSTOM_IMG_KEY, compressed); } catch (err) {}
+      bindCardImage($('resCardImg'), compressed);
+      bindCardImage($('modCardImg'), compressed);
+      if ($('screen-vault').classList.contains('active')) renderVault();
+      showToast('✅ ใส่รูป สัตว์ยักษ์เขาทอง เรียบร้อยแล้ว!');
+    });
+  });
+
+  // Per-Pack Image Picker
+  const packFileInput = $('packImageFileInput');
+  $('changePackImgBtn').addEventListener('click', () => {
+    const pack = PACK_TIERS[activePackIndex];
+    currentPackImgTargetId = pack.id;
+    packFileInput.value = '';
+    packFileInput.click();
+  });
+
+  $('resetPackImgBtn').addEventListener('click', () => {
+    const pack = PACK_TIERS[activePackIndex];
+    if (customPackImages[pack.id]) {
+      delete customPackImages[pack.id];
+      savePackImages();
+      updatePackSliderVisuals(0);
+      showToast(`↺ คืนรูปซอง ${pack.title} เป็นแบบเริ่มต้นแล้ว`);
+    } else {
+      showToast('ซองนี้กำลังใช้รูปแบบเริ่มต้นอยู่แล้ว');
+    }
+  });
+
+  packFileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !currentPackImgTargetId) return;
+    const targetPack = PACK_TIERS.find(p => p.id === currentPackImgTargetId);
+    compressImageFile(file, 560, 0.84, (compressed) => {
+      customPackImages[currentPackImgTargetId] = compressed;
+      savePackImages();
+      updatePackSliderVisuals(0);
+      showToast(`🖼️ เปลี่ยนรูปซอง ${targetPack ? targetPack.title : ''} สำเร็จ!`);
+    });
+  });
+
+  // ==================== 7. REWARDS SYSTEM ====================
+  function renderRewardsBadge() {
+    const canRedeemPack = state.rewardPackProgress >= 10;
+    const canRedeemVault = state.inventory.length >= 10;
+    const canClaimM3 = state.packsOpened >= 3 && !state.claimedM3;
+    const canClaimM5 = state.packsOpened >= 5 && !state.claimedM5;
+    const dot = $('rewardBadgeDot');
+    if (dot) {
+      dot.classList.toggle('show', canRedeemPack || canRedeemVault || state.freeStartPacks > 0 || canClaimM3 || canClaimM5);
+    }
+  }
+
+  function renderRewards() {
+    const freeBanner = $('freePackBanner');
+    if (state.freeStartPacks > 0) {
+      freeBanner.style.display = 'flex';
+      $('freePackCountText').textContent = `คุณมีซองเริ่มต้นฟรี ${state.freeStartPacks} ซอง พร้อมเปิดทันที`;
+    } else {
+      freeBanner.style.display = 'none';
+    }
+
+    const pCount = Math.min(10, state.rewardPackProgress);
+    $('rewardPackCounter').textContent = `${pCount} / 10`;
+    $('rewardPackBar').style.width = `${(pCount / 10) * 100}%`;
+    const btnPack = $('redeemPackRewardBtn');
+    if (state.rewardPackProgress >= 10) {
+      btnPack.disabled = false;
+      btnPack.textContent = '🎁 แลกรับซองเริ่มต้นฟรี (1 ซอง)';
+    } else {
+      btnPack.disabled = true;
+      btnPack.textContent = `สะสมอีก ${10 - pCount} แพ็ค เพื่อแลกซองเริ่มต้น`;
+    }
+
+    const vCount = Math.min(10, state.inventory.length);
+    $('rewardVaultCounter').textContent = `${vCount} / 10`;
+    $('rewardVaultBar').style.width = `${(vCount / 10) * 100}%`;
+    const btnVault = $('redeemVaultRewardBtn');
+    if (state.inventory.length >= 10) {
+      btnVault.disabled = false;
+      btnVault.textContent = '🎁 ใช้การ์ด 10 ใบ แลกรับซองเริ่มต้นฟรี';
+    } else {
+      btnVault.disabled = true;
+      btnVault.textContent = `สะสมการ์ดในคลังอีก ${10 - vCount} ใบ`;
+    }
+
+    $('milestoneTotalOpened').textContent = `${state.packsOpened} ครั้ง`;
+    const m3 = $('claimM3Btn');
+    m3.disabled = state.claimedM3 || state.packsOpened < 3;
+    m3.textContent = state.claimedM3 ? 'รับแล้ว' : (state.packsOpened >= 3 ? 'รับ +$2' : 'ยังไม่ครบ');
+
+    const m5 = $('claimM5Btn');
+    m5.disabled = state.claimedM5 || state.packsOpened < 5;
+    m5.textContent = state.claimedM5 ? 'รับแล้ว' : (state.packsOpened >= 5 ? 'รับ +$5' : 'ยังไม่ครบ');
+
+    renderRewardsBadge();
+  }
+
+  $('redeemPackRewardBtn').addEventListener('click', () => {
+    if (state.rewardPackProgress < 10) return;
+    state.rewardPackProgress -= 10;
+    state.freeStartPacks += 1;
+    logHistory('reward', 'แลกซองเริ่มต้นฟรี (10 แพ็ค)', 0);
+    saveState();
+    renderRewards();
+    showToast('🎉 แลกซองเริ่มต้นฟรีสำเร็จ! กด "เปิดเลย" ได้ทันที');
+  });
+
+  $('redeemVaultRewardBtn').addEventListener('click', () => {
+    if (state.inventory.length < 10) return;
+    state.inventory.splice(0, 10);
+    state.freeStartPacks += 1;
+    logHistory('reward', 'ใช้การ์ด 10 ใบแลกซองเริ่มต้นฟรี', 0);
+    saveState();
+    renderRewards();
+    showToast('🎉 แลกซองเริ่มต้นฟรีสำเร็จ! กด "เปิดเลย" ได้ทันที');
+  });
+
+  $('claimM3Btn').addEventListener('click', () => {
+    if (state.claimedM3 || state.packsOpened < 3) return;
+    state.claimedM3 = true;
+    state.balance += 2.00;
+    state.totalEarned += 2.00;
+    logHistory('reward', 'โบนัสเปิดครบ 3 แพ็ค', 2.00);
+    updateWallet();
+    renderRewards();
+    showToast('รับโบนัส +$2.00 สำเร็จ!');
+  });
+
+  $('claimM5Btn').addEventListener('click', () => {
+    if (state.claimedM5 || state.packsOpened < 5) return;
+    state.claimedM5 = true;
+    state.balance += 5.00;
+    state.totalEarned += 5.00;
+    logHistory('reward', 'โบนัสเปิดครบ 5 แพ็ค', 5.00);
+    updateWallet();
+    renderRewards();
+    showToast('รับโบนัส +$5.00 สำเร็จ!');
+  });
+
+  $('openFreePackNowBtn').addEventListener('click', () => {
+    if (state.freeStartPacks <= 0) return;
+    state.freeStartPacks -= 1;
+    saveState();
+    activeFreePackMode = true;
+    activePackIndex = 0;
+    buildWheelDOM();
+    switchScreen('screen-wheel');
+    showToast('🎁 เปิดซองเริ่มต้นฟรี! เลือกซองที่ต้องการ');
+  });
+
+  // ==================== 8. PACK VISUAL MARKUP (SUPPORTS CUSTOM IMAGE) ====================
+  function getCleanPackMarkup(pack) {
+    const customImg = customPackImages[pack.id];
+    const emblem = pack.themeClass === 'theme-gold'
+      ? `<svg style="width:92px;height:92px;filter:drop-shadow(0 0 12px rgba(255,220,130,0.9));position:relative;z-index:3;" viewBox="0 0 160 160">
+           <ellipse cx="80" cy="80" rx="66" ry="26" fill="none" stroke="#ffdf9e" stroke-width="3" transform="rotate(-28 80 80)"/>
+           <ellipse cx="80" cy="80" rx="56" ry="22" fill="none" stroke="#fde6b8" stroke-width="2" transform="rotate(24 80 80)"/>
+           <circle cx="80" cy="80" r="15" fill="none" stroke="#fff" stroke-width="2"/>
+           <circle cx="80" cy="40" r="3.5" fill="#fff"/>
+           <circle cx="46" cy="100" r="4" fill="#ffdf9e"/>
+           <circle cx="114" cy="98" r="3.5" fill="#fff"/>
+         </svg>`
+      : `<div class="pack-center-emblem"></div>`;
+
+    if (customImg) {
+      return `
+        <div class="visual-pack ${pack.themeClass}">
+          <img class="pack-custom-img" src="${customImg}" alt="${pack.title}" />
+        </div>
+      `;
+    }
+
+    return `
+      <div class="visual-pack ${pack.themeClass}">
+        <div style="height:6px;"></div>
+        <div class="pack-title">${pack.title}</div>
+        ${emblem}
+        <div style="height:6px;"></div>
+      </div>
+    `;
+  }
+
+  // ==================== 9. STEP 1: HORIZONTAL PACK SLIDER ====================
+  let activePackIndex = 1; // default RUINS PACK
+  const packTrack = $('packSliderTrack');
+  const sliderDots = $('sliderDots');
+  const sliderViewport = $('packSliderViewport');
+
+  function buildPackSliderDOM() {
+    packTrack.innerHTML = '';
+    sliderDots.innerHTML = '';
+
+    PACK_TIERS.forEach((pack, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'pack-slide-item';
+      slide.innerHTML = getCleanPackMarkup(pack);
+      slide.addEventListener('click', () => {
+        if (activePackIndex !== idx) setActivePack(idx);
+      });
+      packTrack.appendChild(slide);
+
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (idx === activePackIndex ? ' active' : '');
+      dot.addEventListener('click', () => setActivePack(idx));
+      sliderDots.appendChild(dot);
+    });
+
+    updatePackSliderVisuals(0);
+  }
+
+  function updatePackSliderVisuals(dragOffsetPx = 0) {
+    const items = packTrack.querySelectorAll('.pack-slide-item');
+    items.forEach((el, i) => {
+      const diff = i - activePackIndex;
+      const abs = Math.abs(diff);
+      const tx = diff * 138 + dragOffsetPx;
+      const scale = Math.max(0.74, 1 - abs * 0.14);
+      const rotY = -diff * 20;
+      const z = -abs * 55;
+      const op = Math.max(0.2, 1 - abs * 0.34);
+
+      el.style.transform = `translate3d(${tx}px, 0, ${z}px) rotateY(${rotY}deg) scale(${scale})`;
+      el.style.opacity = op;
+      el.style.zIndex = 50 - Math.round(abs * 10);
+      el.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+    });
+
+    sliderDots.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === activePackIndex));
+
+    const pack = PACK_TIERS[activePackIndex];
+    $('storePackTitle').textContent = pack.title;
+    $('storeMinVal').textContent = `$${pack.minVal.toFixed(2)}`;
+    $('storeMaxVal').textContent = `$${pack.maxVal.toFixed(0)}`;
+    $('storeTierStyle').textContent = pack.tierLabel;
+    $('buyPackBtn').textContent = pack.cost === 0 ? 'เปิดซองเริ่มต้นฟรี · $0' : `ซื้อและเปิด · $${pack.cost.toFixed(2).replace(/\.00$/, '')}`;
+  }
+
+  function setActivePack(idx) {
+    activePackIndex = (idx + PACK_TIERS.length) % PACK_TIERS.length;
+    updatePackSliderVisuals(0);
+  }
+
+  $('prevPackArrow').addEventListener('click', () => setActivePack(activePackIndex - 1));
+  $('nextPackArrow').addEventListener('click', () => setActivePack(activePackIndex + 1));
+
+  let sliderDragging = false, sliderStartX = 0, sliderDeltaX = 0;
+  sliderViewport.addEventListener('pointerdown', (e) => {
+    sliderDragging = true; sliderStartX = e.clientX; sliderDeltaX = 0;
+    sliderViewport.setPointerCapture(e.pointerId);
+  });
+  sliderViewport.addEventListener('pointermove', (e) => {
+    if (!sliderDragging) return;
+    sliderDeltaX = e.clientX - sliderStartX;
+    updatePackSliderVisuals(sliderDeltaX * 0.72);
+  });
+  function endSliderDrag() {
+    if (!sliderDragging) return;
+    sliderDragging = false;
+    if (sliderDeltaX < -50) setActivePack(activePackIndex + 1);
+    else if (sliderDeltaX > 50) setActivePack(activePackIndex - 1);
+    else updatePackSliderVisuals(0);
+  }
+  sliderViewport.addEventListener('pointerup', endSliderDrag);
+  sliderViewport.addEventListener('pointercancel', endSliderDrag);
+
+  // ==================== 10. STEP 2: 10-SLEEVE CIRCULAR WHEEL ====================
+  const SLEEVE_COUNT = 10;
+  let wheelAngle = 0, wheelTargetAngle = 0, wheelAnimating = false, wheelDragging = false, wheelLastX = 0;
+
+  const wheelRing = $('wheelRing');
+  const wheelStage = $('wheelStage');
+
+  function buildWheelDOM() {
+    wheelRing.innerHTML = '';
+    const pack = PACK_TIERS[activePackIndex];
+    const cleanMarkup = getCleanPackMarkup(pack);
+
+    for (let i = 0; i < SLEEVE_COUNT; i++) {
+      const item = document.createElement('div');
+      item.className = 'wheel-item';
+      item.innerHTML = cleanMarkup;
+      item.addEventListener('click', () => {
+        const diff = normalizeWheelDiff(i - wheelAngle);
+        if (Math.abs(diff) < 0.25) {
+          confirmSleeveAndTear();
+        } else {
+          snapWheelTo(Math.round(wheelAngle + diff));
+        }
+      });
+      wheelRing.appendChild(item);
+    }
+    $('wheelSubTitle').textContent = `${pack.title} • ปัดซ้าย/ขวาหมุนได้ไม่จำกัด`;
+    updateWheelTransforms();
+  }
+
+  function normalizeWheelDiff(d) {
+    let v = ((d % SLEEVE_COUNT) + SLEEVE_COUNT) % SLEEVE_COUNT;
+    if (v > SLEEVE_COUNT / 2) v -= SLEEVE_COUNT;
+    return v;
+  }
+
+  function updateWheelTransforms() {
+    const items = wheelRing.querySelectorAll('.wheel-item');
+    items.forEach((el, i) => {
+      const diff = normalizeWheelDiff(i - wheelAngle);
+      const abs = Math.abs(diff);
+      const tx = diff * 118;
+      const tz = -Math.pow(abs, 1.35) * 55 - 40;
+      const ry = -diff * 25;
+      const scale = Math.max(0.5, 1 - abs * 0.1);
+      const op = Math.max(0.06, 1 - Math.pow(abs, 1.15) * 0.22);
+      const zIndex = Math.round(100 - abs * 12);
+
+      el.style.transform = `translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${scale})`;
+      el.style.opacity = op;
+      el.style.zIndex = zIndex;
+    });
+  }
+
+  function animateWheelLoop() {
+    if (!wheelDragging) {
+      const diff = wheelTargetAngle - wheelAngle;
+      if (Math.abs(diff) > 0.002) {
+        wheelAngle += diff * 0.16;
+        updateWheelTransforms();
+      } else {
+        wheelAngle = wheelTargetAngle;
+        updateWheelTransforms();
+        wheelAnimating = false;
+        return;
+      }
+    }
+    requestAnimationFrame(animateWheelLoop);
+  }
+
+  function snapWheelTo(targetFloat) {
+    wheelTargetAngle = targetFloat;
+    if (!wheelAnimating) {
+      wheelAnimating = true;
+      requestAnimationFrame(animateWheelLoop);
+    }
+  }
+
+  wheelStage.addEventListener('pointerdown', (e) => {
+    wheelDragging = true;
+    wheelLastX = e.clientX;
+    wheelTargetAngle = wheelAngle;
+    wheelStage.setPointerCapture(e.pointerId);
+  });
+  wheelStage.addEventListener('pointermove', (e) => {
+    if (!wheelDragging) return;
+    const dx = e.clientX - wheelLastX;
+    wheelLastX = e.clientX;
+    wheelAngle -= dx / 115;
+    updateWheelTransforms();
+  });
+  function endWheelDrag() {
+    if (!wheelDragging) return;
+    wheelDragging = false;
+    wheelTargetAngle = Math.round(wheelAngle);
+    wheelAnimating = true;
+    requestAnimationFrame(animateWheelLoop);
+  }
+  wheelStage.addEventListener('pointerup', endWheelDrag);
+  wheelStage.addEventListener('pointercancel', endWheelDrag);
+
+  // Step 1 -> Step 2
+  $('buyPackBtn').addEventListener('click', () => {
+    const pack = PACK_TIERS[activePackIndex];
+    if (pack.cost > 0 && state.balance < pack.cost) {
+      showToast('ยอดเงินไม่พอ กดปุ่ม + เพื่อเติมเงิน');
+      return;
+    }
+    if (pack.cost > 0) {
+      state.balance -= pack.cost;
+      state.totalSpent += pack.cost;
+      updateWallet();
+    } else {
+      activeFreePackMode = true;
+    }
+    buildWheelDOM();
+    switchScreen('screen-wheel');
+  });
+
+  // Step 2 -> Step 3
+  function confirmSleeveAndTear() {
+    prepareTearScreen();
+    switchScreen('screen-tear');
+  }
+  $('confirmSleeveBtn').addEventListener('click', confirmSleeveAndTear);
+
+  // ==================== 11. STEP 3: UPGRADED SWIPE-TO-TEAR ANIMATION ====================
+  let tearProgress = 0;
+  let tearDragging = false;
+  let tearStartY = 0;
+  let tearDone = false;
+  let lastSparkTime = 0;
+
+  const tearZone = $('tearZone');
+  const tearPackHolder = $('tearPackHolder');
+  const tearTopPiece = $('tearTopPiece');
+  const tearBottomPiece = $('tearBottomPiece');
+  const tearSeamFissure = $('tearSeamFissure');
+  const tearBeam = $('tearBeam');
+  const tearShockArc = $('tearShockArc');
+  const tearProgressFill = $('tearProgressFill');
+  const tearPercentText = $('tearPercentText');
+  const swipeGuideArrow = $('swipeGuideArrow');
+
+  function prepareTearScreen() {
+    tearProgress = 0;
+    tearDragging = false;
+    tearDone = false;
+    tearPackHolder.classList.remove('bursting');
+    tearShockArc.classList.remove('burst');
+    tearPackHolder.style.opacity = '1';
+    tearPackHolder.style.transform = 'scale(1)';
+    tearSeamFissure.style.opacity = '1';
+    swipeGuideArrow.style.display = 'flex';
+    $('tearTitleText').textContent = 'ปัดขึ้นเพื่อฉีกเปิดแพ็คตามแนว';
+
+    const pack = PACK_TIERS[activePackIndex];
+    const markup = getCleanPackMarkup(pack);
+    // Both halves render the exact full 215x335 pack so custom images align seamlessly across the seam
+    $('tearTopPackInner').innerHTML = markup;
+    $('tearBottomPackInner').innerHTML = markup;
+
+    applyTearProgress(0);
+  }
+
+  function applyTearProgress(p) {
+    tearProgress = p;
+    const pct = Math.round(p * 100);
+    tearProgressFill.style.width = `${pct}%`;
+    tearPercentText.textContent = `${pct}%`;
+
+    // Top half lifts, shifts & rotates off the seam
+    const liftY = -p * 155;
+    const shiftX = p * 48;
+    const rot = p * 26;
+    const skew = p * -8;
+    tearTopPiece.style.transform = `translate3d(${shiftX}px, ${liftY}px, 0) rotate(${rot}deg) skewX(${skew}deg)`;
+
+    // Bottom half subtly swells & brightens
+    const bottomScale = 1 + p * 0.05;
+    tearBottomPiece.style.transform = `scale(${bottomScale}) translateY(${p * 6}px)`;
+    tearBottomPiece.style.filter = `brightness(${1 + p * 0.55})`;
+
+    // Seam glowing fissure widens with drag
+    tearSeamFissure.style.transform = `scaleY(${1 + p * 2.4}) translateY(${-p * 12}px)`;
+    tearSeamFissure.style.opacity = String(Math.max(0.25, 1 - p * 0.3));
+
+    // Energy beam behind pack grows with progress
+    tearBeam.style.opacity = String(Math.min(1, p * 1.15));
+    tearBeam.style.width = `${120 + p * 230}px`;
+    tearBeam.style.transform = `scale(${0.5 + p * 0.8})`;
+
+    // Pack holder slight zoom & shake when nearing full tear
+    if (p > 0.3 && p < 1) {
+      const jitterX = (Math.random() - 0.5) * p * 4;
+      const jitterY = (Math.random() - 0.5) * p * 4;
+      tearPackHolder.style.transform = `scale(${1 + p * 0.07}) translate(${jitterX}px, ${jitterY}px)`;
+    }
+
+    // Hide guide arrow as user starts dragging
+    if (p > 0.08) swipeGuideArrow.style.display = 'none';
+  }
+
+  function spawnSeamSparks(intensity = 1) {
+    const now = performance.now();
+    if (now - lastSparkTime < 45) return;
+    lastSparkTime = now;
+    const count = Math.round(2 + intensity * 3);
+    for (let i = 0; i < count; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'seam-spark';
+      const startX = 50 + (Math.random() - 0.5) * 190;
+      sp.style.left = `calc(50% + ${startX}px)`;
+      sp.style.top = '100px';
+      const dx = (Math.random() - 0.5) * 140;
+      const dy = -30 - Math.random() * 90;
+      sp.style.setProperty('--dx', dx + 'px');
+      sp.style.setProperty('--dy', dy + 'px');
+      tearZone.appendChild(sp);
+      setTimeout(() => sp.remove(), 580);
+    }
+  }
+
+  tearZone.addEventListener('pointerdown', (e) => {
+    if (tearDone) return;
+    tearDragging = true;
+    tearStartY = e.clientY;
+    tearZone.setPointerCapture(e.pointerId);
+  });
+
+  tearZone.addEventListener('pointermove', (e) => {
+    if (!tearDragging || tearDone) return;
+    const dy = tearStartY - e.clientY; // swipe up positive
+    const p = Math.max(0, Math.min(1, dy / 185));
+    applyTearProgress(p);
+    if (p > 0.08) spawnSeamSparks(p);
+  });
+
+  function finishTearDrag() {
+    if (!tearDragging || tearDone) return;
+    tearDragging = false;
+    if (tearProgress >= 0.52) {
+      executeFullTearBurst();
+    } else {
+      // Snap back smoothly
+      applyTearProgress(0);
+      tearPackHolder.style.transform = 'scale(1)';
+      swipeGuideArrow.style.display = 'flex';
+      showToast('ปัดขึ้นบนซองให้สุดแนวเพื่อฉีกเปิด');
+    }
+  }
+  tearZone.addEventListener('pointerup', finishTearDrag);
+  tearZone.addEventListener('pointercancel', finishTearDrag);
+
+  // Convenience click on title also hints or triggers if user prefers quick click
+  $('tearTitleText').addEventListener('click', () => {
+    if (!tearDone) executeFullTearBurst();
+  });
+
+  function executeFullTearBurst() {
+    if (tearDone) return;
+    tearDone = true;
+    tearDragging = false;
+    applyTearProgress(1);
+    swipeGuideArrow.style.display = 'none';
+
+    $('tearTitleText').textContent = '⚡ ฉีกซองทะลุขีดจำกัด!';
+    tearShockArc.classList.add('burst');
+    tearPackHolder.classList.add('bursting');
+
+    // Extra spark explosion
+    for (let k = 0; k < 4; k++) {
+      setTimeout(() => spawnSeamSparks(2), k * 70);
+    }
+
+    setTimeout(() => {
+      try {
+        drawChaseCard();
+        renderResultAndPlaySSS();
+        switchScreen('screen-result');
+      } catch (err) {
+        console.error(err);
+        showToast('เกิดข้อผิดพลาด กรุณาลองใหม่');
+        switchScreen('screen-store');
+      }
+    }, 620);
+  }
+
+  // ==================== 12. STEP 4: SSS REVEAL (KEPT INTACT) ====================
+  let currentDrawnCard = null;
+
+  function drawChaseCard() {
+    const pack = PACK_TIERS[activePackIndex];
+    currentDrawnCard = {
+      ...CHASE_CARD,
+      price: 9999.00,
+      uid: Date.now() + '_' + Math.floor(Math.random() * 10000),
+      sourcePack: pack.title
+    };
+
+    state.packsOpened += 1;
+    state.rewardPackProgress += 1;
+    state.xp += 500;
+    state.bestPull = currentDrawnCard.price;
+    state.bestPullName = `${currentDrawnCard.name} [SSS]`;
+    logHistory('keep', `เปิดได้ [SSS] ${currentDrawnCard.name}`, currentDrawnCard.price);
+    saveState();
+  }
+
+  function renderResultAndPlaySSS() {
+    const c = currentDrawnCard;
+
+    $('resBadge').textContent = 'SSS';
+    $('resCardName').textContent = c.name;
+    $('resAtkName').textContent = c.attackName;
+    $('resAtkDmg').textContent = c.attackDmg;
+    $('resAtkDesc').textContent = c.desc;
+    $('resPrice').textContent = `$${c.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    $('resBottomName').textContent = `${c.name} [SSS Global God Tier]`;
+
+    bindCardImage($('resCardImg'), getActiveCardImageSrc());
+    playSpectacularFX();
+  }
+
+  let fxTimeouts = [];
+  function playSpectacularFX() {
+    fxTimeouts.forEach(clearTimeout);
+    fxTimeouts = [];
+
+    const frame = $('resultCardFrame');
+    const portal = $('cosmicPortal');
+    const rune = $('runeRing');
+    const rays = $('energyRays');
+    const flash = $('sssFlash');
+    const shock1 = $('shockwaveRing1');
+    const shock2 = $('shockwaveRing2');
+    const bottomUI = $('resultBottomUI');
+    const skipBtn = $('skipFxBtn');
+
+    frame.classList.remove('sss-summon');
+    portal.classList.remove('active');
+    rune.classList.remove('active');
+    rays.classList.remove('active');
+    flash.classList.remove('flash-anim');
+    shock1.classList.remove('fire');
+    shock2.classList.remove('fire');
+    bottomUI.classList.remove('show');
+    appShell.classList.remove('shake-heavy');
+    skipBtn.classList.remove('show');
+
+    void frame.offsetWidth;
+
+    skipBtn.classList.add('show');
+
+    fxTimeouts.push(setTimeout(() => {
+      portal.classList.add('active');
+      rune.classList.add('active');
+      rays.classList.add('active');
+    }, 60));
+
+    fxTimeouts.push(setTimeout(() => {
+      frame.classList.add('sss-summon');
+    }, 240));
+
+    fxTimeouts.push(setTimeout(() => {
+      flash.classList.add('flash-anim');
+      appShell.classList.add('shake-heavy');
+      shock1.classList.add('fire');
+      shock2.classList.add('fire');
+      spawnGoldParticles(26);
+      showGlobalRibbon();
+    }, 880));
+
+    fxTimeouts.push(setTimeout(() => {
+      bottomUI.classList.add('show');
+      skipBtn.classList.remove('show');
+      renderRewardsBadge();
+    }, 1380));
+  }
+
+  function finishFXImmediately() {
+    fxTimeouts.forEach(clearTimeout);
+    $('resultCardFrame').classList.add('sss-summon');
+    $('cosmicPortal').classList.add('active');
+    $('runeRing').classList.add('active');
+    $('energyRays').classList.add('active');
+    $('resultBottomUI').classList.add('show');
+    $('skipFxBtn').classList.remove('show');
+    showGlobalRibbon();
+    renderRewardsBadge();
+  }
+
+  $('skipFxBtn').addEventListener('click', finishFXImmediately);
+
+  function spawnGoldParticles(count) {
+    const layer = document.querySelector('.sss-fx-layer');
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'gold-particle';
+      const size = 5 + Math.random() * 9;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (15 + Math.random() * 70) + '%';
+      p.style.top = (30 + Math.random() * 40) + '%';
+      p.style.animationDuration = (0.9 + Math.random() * 1.1) + 's';
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 2100);
+    }
+  }
+
+  function showGlobalRibbon() {
+    const ribbon = $('globalRibbon');
+    ribbon.textContent = `🌍 GLOBAL DROP! ${state.username} เปิดได้ [SSS] สัตว์ยักษ์เขาทอง!`;
+    ribbon.classList.add('show');
+    setTimeout(() => ribbon.classList.remove('show'), 3400);
+  }
+
+  const cardStage = $('cardStage');
+  cardStage.addEventListener('pointermove', (e) => {
+    const frame = $('resultCardFrame');
+    if (!frame.classList.contains('sss-summon')) return;
+    const rect = cardStage.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    frame.style.transform = `rotateY(${x * 15}deg) rotateX(${-y * 15}deg) scale(1.02)`;
+  });
+  cardStage.addEventListener('pointerleave', () => {
+    const frame = $('resultCardFrame');
+    frame.style.transform = '';
+  });
+
+  function logHistory(type, text, amount) {
+    state.history.unshift({
+      type, text, amount,
+      time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+    });
+    if (state.history.length > 25) state.history.pop();
+  }
+
+  $('keepCardBtn').addEventListener('click', () => {
+    if (!currentDrawnCard) return;
+    state.inventory.unshift({ ...currentDrawnCard });
+    logHistory('keep', `เก็บ [SSS] ${currentDrawnCard.name} เข้าคลัง`, currentDrawnCard.price);
+    saveState();
+    showToast(`เก็บ ${currentDrawnCard.name} [SSS] เข้าคลังแล้ว`);
+    currentDrawnCard = null;
+    activeFreePackMode = false;
+    switchScreen('screen-store');
+  });
+
+  $('sellCardBtn').addEventListener('click', () => {
+    if (!currentDrawnCard) return;
+    state.balance += currentDrawnCard.price;
+    state.totalEarned += currentDrawnCard.price;
+    logHistory('sell', `ขาย [SSS] ${currentDrawnCard.name}`, currentDrawnCard.price);
+    updateWallet();
+    showToast(`ขาย ${currentDrawnCard.name} รับเงิน $${currentDrawnCard.price.toLocaleString()}`);
+    currentDrawnCard = null;
+    activeFreePackMode = false;
+    switchScreen('screen-store');
+  });
+
+  $('continueAfterResultBtn').addEventListener('click', () => {
+    currentDrawnCard = null;
+    activeFreePackMode = false;
+    switchScreen('screen-store');
+  });
+
+  // ==================== 13. VAULT, PROFILE, NAV ====================
+  let vaultFilter = 'all';
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      vaultFilter = chip.dataset.filter;
+      renderVault();
+    });
+  });
+
+  function renderVault() {
+    const grid = $('vaultGrid');
+    const list = state.inventory.filter(c => vaultFilter === 'all' || c.rarity === vaultFilter);
+    const totalVal = state.inventory.reduce((sum, c) => sum + c.price, 0);
+    $('vaultTotalUI').textContent = `มูลค่ารวม: $${totalVal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+
+    if (list.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:36px 12px;line-height:1.6;">ยังไม่มีการ์ดในคลัง<br>เปิดซองแล้วกด "เก็บเข้าคลัง" หรือสะสมครบ 10 ใบเพื่อแลกซองเริ่มต้น</div>`;
+      return;
+    }
+
+    const imgSrc = getActiveCardImageSrc();
+
+    grid.innerHTML = list.map(card => {
+      const realIndex = state.inventory.findIndex(item => item.uid === card.uid);
+      return `
+        <div class="vault-item" data-open-idx="${realIndex}">
+          <div class="vault-thumb">
+            <span class="vault-sss-tag">SSS</span>
+            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${FALLBACK_GOLD_DRAGON_SVG}'" />
+          </div>
+          <div class="vault-card-title">${card.name}</div>
+          <div class="vault-card-price">$${card.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}</div>
+          <button class="vault-quick-sell" data-quick-sell="${realIndex}">ขายด่วน</button>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.vault-item').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.dataset.quickSell !== undefined) return;
+        openCardDetailModal(Number(el.dataset.openIdx));
+      });
+    });
+
+    grid.querySelectorAll('[data-quick-sell]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sellFromVault(Number(btn.dataset.quickSell));
+      });
+    });
+  }
+
+  let modalCardIndex = -1;
+  function openCardDetailModal(idx) {
+    const card = state.inventory[idx];
+    if (!card) return;
+    modalCardIndex = idx;
+    $('modCardName').textContent = card.name;
+    $('modBadge').textContent = 'SSS';
+    $('modAtkName').textContent = card.attackName;
+    $('modAtkDmg').textContent = card.attackDmg;
+    $('modAtkDesc').textContent = card.desc;
+    $('modPrice').textContent = `$${card.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    $('modalSellBtn').textContent = `ขาย $${card.price.toLocaleString()}`;
+    bindCardImage($('modCardImg'), getActiveCardImageSrc());
+    $('cardDetailModal').classList.add('open');
+  }
+
+  $('closeModalBtn').addEventListener('click', () => $('cardDetailModal').classList.remove('open'));
+  $('modalSellBtn').addEventListener('click', () => {
+    if (modalCardIndex < 0) return;
+    sellFromVault(modalCardIndex);
+    $('cardDetailModal').classList.remove('open');
+  });
+
+  function sellFromVault(idx) {
+    const card = state.inventory[idx];
+    if (!card) return;
+    state.balance += card.price;
+    state.totalEarned += card.price;
+    state.inventory.splice(idx, 1);
+    logHistory('sell', `ขาย [SSS] ${card.name} จากคลัง`, card.price);
+    updateWallet();
+    renderVault();
+    showToast(`ขาย ${card.name} รับเงิน $${card.price.toLocaleString()}`);
+  }
+
+  const AVATARS = ['🦊', '🐉', '⚡', '🌙', '🔥', '💎', '🌟', '👾'];
+  function renderProfile() {
+    $('profileNameText').textContent = state.username;
+    $('profileAvatarBtn').textContent = state.avatar;
+    const level = Math.floor(state.xp / 100) + 1;
+    $('profileVipBadge').textContent = `VIP Lv.${level} • ${state.xp} XP`;
+
+    const vaultVal = state.inventory.reduce((s, c) => s + c.price, 0);
+    $('stPacksOpened').textContent = state.packsOpened;
+    $('stTotalSpent').textContent = `$${state.totalSpent.toFixed(2)}`;
+    $('stTotalEarned').textContent = `$${state.totalEarned.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    $('stVaultValue').textContent = `$${vaultVal.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+
+    const net = state.totalEarned + vaultVal - state.totalSpent;
+    const pnlEl = $('stNetPnL');
+    pnlEl.textContent = `${net >= 0 ? '+' : ''}$${net.toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+    pnlEl.style.color = net >= 0 ? '#34d399' : '#f87171';
+    $('stBestPull').textContent = state.bestPull > 0 ? `${state.bestPullName} ($${state.bestPull.toLocaleString()})` : '-';
+
+    const hist = $('historyList');
+    hist.innerHTML = state.history.length === 0
+      ? `<div style="text-align:center;color:#94a3b8;font-size:12px;padding:12px;">ยังไม่มีประวัติการเปิดซอง</div>`
+      : state.history.map(h => `
+          <div class="history-row">
+            <div><b>${h.text}</b><small>${h.time}</small></div>
+            <div style="color:${h.type === 'sell' ? '#34d399' : '#fde047'};font-family:'Orbitron',sans-serif;font-size:12px;">
+              $${Number(h.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            </div>
+          </div>`).join('');
+  }
+
+  $('editNameBtn').addEventListener('click', () => {
+    const next = prompt('ใส่ชื่อผู้เล่นใหม่:', state.username);
+    if (next && next.trim()) {
+      state.username = next.trim().slice(0, 18);
+      saveState();
+      renderProfile();
+      showToast('อัปเดตชื่อโปรไฟล์แล้ว');
+    }
+  });
+
+  $('profileAvatarBtn').addEventListener('click', () => {
+    const cur = AVATARS.indexOf(state.avatar);
+    state.avatar = AVATARS[(cur + 1) % AVATARS.length];
+    saveState();
+    renderProfile();
+  });
+
+  $('topupBtn').addEventListener('click', () => {
+    state.balance += 10000.00;
+    logHistory('topup', 'เติมเงินเครดิต Global', 10000.00);
+    updateWallet();
+    showToast('เติมเงินทดสอบ +$10,000.00 สำเร็จ');
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      switchScreen(btn.dataset.screen);
+    });
+  });
+
+  // INIT
+  loadState();
+  updateWallet();
+  buildPackSliderDOM();
+  renderVault();
+  renderProfile();
+  renderRewards();
+  renderRewardsBadge();
+  bindCardImage($('resCardImg'), getActiveCardImageSrc());
+  bindCardImage($('modCardImg'), getActiveCardImageSrc());
+  updatePWAModeUI();
+</script>
+</body>
+</html>
