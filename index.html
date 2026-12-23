@@ -5,102 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0c1d12">
-<title>Ways of the Qilin — PG Soft Offline / Hub Edition</title>
+<meta name="theme-color" content="#0b1c12">
+<title>Ways of the Qilin — PG Soft Offline / Hub Edition v2</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
     width: 100%; height: 100dvh; max-height: 100dvh; overflow: hidden;
-    background: #050d08;
+    background: #040a06;
     font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
     display: flex; align-items: center; justify-content: center;
   }
 
-  /* =========================================================
-     APP CONTAINER (Strict Fit - No Overflow)
-     ========================================================= */
   #app {
     position: relative;
-    width: 100vw; max-width: 480px;
-    height: 100dvh; max-height: 960px;
+    width: 100vw; max-width: 460px;
+    height: 100dvh; max-height: 920px;
     background: #0b1c12;
     overflow: hidden;
     display: flex; flex-direction: column;
     box-shadow: 0 0 50px rgba(0,0,0,0.95);
   }
 
-  /* =========================================================
-     1. SPLASH SCREEN (PDF Cover / Image 3)
-     ========================================================= */
+  /* ================= SPLASH ================= */
   #splash {
     position: absolute; inset: 0; z-index: 90;
-    background: radial-gradient(circle at 50% 32%, #fff7cc 0%, #f7b955 28%, #b85d9c 62%, #4a2c6b 85%, #24143b 100%);
+    background: radial-gradient(circle at 50% 28%, #fff7cc 0%, #f7b955 26%, #b85d9c 60%, #4a2c6b 85%, #24143b 100%);
     background-size: cover; background-position: center;
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    padding: 16px 14px 20px;
-    transition: opacity 0.5s ease, visibility 0.5s;
+    padding: 12px 12px 18px;
+    transition: opacity 0.45s ease, visibility 0.45s;
   }
   #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   .splash-top-tools {
-    width: 100%; display: flex; justify-content: flex-end; gap: 8px; z-index: 10;
+    width: 100%; display: flex; justify-content: flex-end; gap: 6px; z-index: 10;
   }
   .mini-tool-btn {
-    background: rgba(0,0,0,0.55); border: 1.5px solid #ffd863; color: #ffe885;
-    border-radius: 99px; padding: 5px 11px; font-size: 11px; font-weight: 800;
-    cursor: pointer; backdrop-filter: blur(4px);
+    position: relative; overflow: hidden;
+    background: rgba(0,0,0,0.62); border: 1.5px solid #ffd863; color: #ffe885;
+    border-radius: 99px; padding: 6px 12px; font-size: 11px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .mini-tool-btn input[type=file] {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer;
   }
   .splash-stage {
     position: relative; width: 100%; flex: 1; min-height: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .splash-moon {
-    position: absolute; top: 4%; width: 150px; height: 150px; border-radius: 50%;
+    position: absolute; top: 3%; width: 140px; height: 140px; border-radius: 50%;
     background: radial-gradient(circle, #ffffff 38%, rgba(255,255,255,0) 72%);
     opacity: 0.9; pointer-events: none;
   }
   .splash-qilin-box {
-    position: relative; width: 220px; height: 230px; max-height: 42%; z-index: 2;
+    position: relative; width: 190px; height: 205px; max-height: 38%; z-index: 2;
     display: flex; align-items: center; justify-content: center;
   }
   .splash-qilin-box img, .splash-qilin-box svg {
     width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(0 8px 18px rgba(140,30,0,0.55));
+    filter: drop-shadow(0 8px 16px rgba(140,30,0,0.5));
   }
-  .splash-logo {
-    position: relative; z-index: 5; text-align: center; margin-top: 4px;
-  }
+  .splash-logo { position: relative; z-index: 5; text-align: center; margin-top: 6px; }
+  .splash-logo img { max-width: 230px; max-height: 100px; object-fit: contain; }
   .logo-ways {
-    font-size: clamp(22px, 6vw, 30px); font-weight: 900; letter-spacing: 2px;
+    font-size: clamp(20px, 5.5vw, 27px); font-weight: 900; letter-spacing: 2px;
     color: #ffe69a; text-shadow: 0 2px 0 #6b3a00, 0 4px 0 #2b1500, 0 0 14px #ffae00;
-    transform: rotate(-3deg); -webkit-text-stroke: 1.2px #3d1d00;
+    transform: rotate(-3deg); -webkit-text-stroke: 1px #3d1d00;
   }
   .logo-qilin {
-    font-size: clamp(44px, 13vw, 62px); font-weight: 900; line-height: 0.92;
+    font-size: clamp(40px, 12vw, 56px); font-weight: 900; line-height: 0.92;
     background: linear-gradient(180deg, #fff6c2 0%, #ffd15c 45%, #b8770a 75%, #5e3700 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 4px 0 #2e1600) drop-shadow(0 6px 12px rgba(0,0,0,0.65));
     font-family: Georgia, 'Times New Roman', serif; font-style: italic; transform: rotate(-4deg);
   }
   .splash-sub {
-    position: relative; z-index: 5; margin-top: 10px; text-align: center;
-    color: #fff2b2; font-size: clamp(11px, 3.2vw, 13.5px); font-weight: 800; line-height: 1.4;
+    position: relative; z-index: 5; margin-top: 8px; text-align: center;
+    color: #fff2b2; font-size: clamp(10.5px, 3vw, 13px); font-weight: 800; line-height: 1.38;
     text-shadow: 0 2px 4px #000, 0 0 8px #a84300; padding: 0 6px;
   }
   .splash-try-btn {
-    position: relative; z-index: 6; margin-top: 16px;
-    padding: 12px 46px; border-radius: 12px;
+    position: relative; z-index: 6; margin-top: 14px;
+    padding: 11px 44px; border-radius: 12px;
     background: linear-gradient(180deg, #52e08b 0%, #1e9b52 55%, #0e5c2d 100%);
     border: 2.5px solid #ffe58f;
     box-shadow: 0 0 22px rgba(100,255,160,0.65), inset 0 2px 5px rgba(255,255,255,0.5);
-    color: #04240f; font-size: 18px; font-weight: 900; letter-spacing: 1.5px; cursor: pointer;
-    animation: pulseBtn 1.6s infinite;
+    color: #04240f; font-size: 17px; font-weight: 900; letter-spacing: 1.5px; cursor: pointer;
   }
-  @keyframes pulseBtn { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
-  /* =========================================================
-     2. MAIN GAME LAYOUT (Strict Flex Fit)
-     ========================================================= */
+  /* ================= MAIN GAME UI ================= */
   #game-ui {
     position: relative; width: 100%; height: 100%;
     display: flex; flex-direction: column;
@@ -108,23 +102,24 @@
     background-size: cover; background-position: center;
   }
 
-  /* Top Jade Header */
   .jade-header {
-    position: relative; flex: 0 0 38px;
+    position: relative; flex: 0 0 36px;
     background: linear-gradient(180deg, #1c7c54 0%, #0f5737 60%, #07331f 100%);
     border-bottom: 2px solid #967428;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 0 8px; overflow: hidden;
+    padding: 0 6px; overflow: hidden;
   }
-  .jade-header-left, .jade-header-right {
-    display: flex; align-items: center; gap: 5px; z-index: 2;
-  }
+  .jade-header-left, .jade-header-right { display: flex; align-items: center; gap: 5px; z-index: 2; }
   .hdr-icon-btn {
+    position: relative; overflow: hidden;
     width: 26px; height: 26px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #2ca06c, #0a3d24);
     border: 1.5px solid #d9b14b; color: #ffe885;
     font-size: 12px; display: flex; align-items: center; justify-content: center;
     cursor: pointer;
+  }
+  .hdr-icon-btn input[type=file] {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
   }
   .ways-plaque {
     position: relative; z-index: 2;
@@ -132,32 +127,27 @@
     border: 2px solid #d9b14b; border-radius: 7px;
     padding: 2px 14px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.4);
-    color: #ffe885; font-size: 13px; font-weight: 900; letter-spacing: 0.6px;
+    color: #ffe885; font-size: 12.5px; font-weight: 900; letter-spacing: 0.6px;
     text-shadow: 0 2px 2px #06291a; white-space: nowrap;
   }
 
-  /* Ornate Reels Area */
   .reels-outer {
     position: relative; flex: 1 1 auto; min-height: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 4px 8px 2px;
+    padding: 4px 6px 2px;
   }
-  /* Sculpted Jade & Gold Frame around Reels (Image 4) */
   .reel-casing {
     position: relative;
-    padding: 6px;
+    padding: 5px;
     border-radius: 12px;
     background: linear-gradient(135deg, #2c8a5c 0%, #144f32 35%, #0b301d 70%, #1f734b 100%);
     border: 3px solid #e0b84c;
-    box-shadow:
-      0 0 0 2px #5c4010,
-      0 6px 18px rgba(0,0,0,0.85),
-      inset 0 0 14px rgba(0,0,0,0.75),
-      inset 0 0 0 2px rgba(255,235,150,0.25);
+    box-shadow: 0 0 0 2px #5c4010, 0 6px 18px rgba(0,0,0,0.85), inset 0 0 14px rgba(0,0,0,0.75);
     display: flex; flex-direction: column; align-items: center;
+    max-width: 100%;
   }
   .reel-casing::before, .reel-casing::after {
-    content: ""; position: absolute; width: 22px; height: 22px;
+    content: ""; position: absolute; width: 20px; height: 20px;
     border: 2.5px solid #f7d462; pointer-events: none; z-index: 5;
   }
   .reel-casing::before { top: -3px; left: -3px; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
@@ -165,41 +155,34 @@
 
   #reel-frame {
     position: relative;
-    background: #18281d;
+    background: #16261c;
     border: 2.5px solid #7d5f1f;
     border-radius: 6px;
     overflow: hidden;
     box-shadow: inset 0 0 22px rgba(0,0,0,0.9);
     background-size: cover; background-position: center;
   }
-
   .reel-col { position: absolute; top: 0; bottom: 0; }
 
-  /* Symbol Cells */
   .sym-cell {
     position: absolute; left: 1.2px; right: 1.2px;
     border-radius: 5px;
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    box-shadow: inset 0 0 0 1.2px rgba(255,255,255,0.12), 0 2px 3px rgba(0,0,0,0.65);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 2px 3px rgba(0,0,0,0.65);
+    background: rgba(16,32,22,0.82);
   }
   .sym-cell.silver-frame {
-    box-shadow:
-      inset 0 0 0 3px #dfe6ee,
-      inset 0 0 8px rgba(255,255,255,0.65),
-      0 0 10px rgba(215,225,235,0.85);
+    box-shadow: inset 0 0 0 3px #dfe6ee, inset 0 0 8px rgba(255,255,255,0.65), 0 0 10px rgba(215,225,235,0.85);
+    background: rgba(40,58,48,0.9);
   }
   .sym-cell.gold-frame {
-    box-shadow:
-      inset 0 0 0 3.2px #ffe270,
-      inset 0 0 12px #ffae00,
-      0 0 14px rgba(255,205,45,0.95);
-    animation: goldPulse 0.9s infinite alternate;
+    box-shadow: inset 0 0 0 3.2px #ffe270, inset 0 0 12px #ffae00, 0 0 14px rgba(255,205,45,0.95);
+    background: rgba(60,42,14,0.92);
   }
-  @keyframes goldPulse { from { filter: brightness(1); } to { filter: brightness(1.24); } }
   .sym-cell.winning-glow {
     z-index: 4;
-    animation: winPop 0.36s ease infinite alternate;
+    animation: winPop 0.35s ease infinite alternate;
     box-shadow: inset 0 0 0 2.5px #fff8b0, 0 0 16px #ffe033;
   }
   @keyframes winPop {
@@ -210,20 +193,18 @@
     box-shadow: inset 0 0 0 2px #ffe57f, 0 0 12px #ff8c00;
   }
 
-  .sym-art { width: 92%; height: 92%; object-fit: contain; pointer-events: none; }
+  .sym-art { width: 90%; height: 90%; object-fit: contain; pointer-events: none; }
   .sym-badge {
-    position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
-    font-size: 8px; font-weight: 900; letter-spacing: 0.4px;
-    padding: 1px 4px; border-radius: 3px; white-space: nowrap;
+    position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+    font-size: 7.5px; font-weight: 900; letter-spacing: 0.3px;
+    padding: 0.5px 4px; border-radius: 3px; white-space: nowrap;
     text-shadow: 0 1px 1px #000;
   }
   .badge-scatter { background: linear-gradient(180deg, #36d66b, #0f7a32); color: #fff; border: 1px solid #ffe57f; }
   .badge-wild    { background: linear-gradient(180deg, #ff4d2e, #9e0b00); color: #ffe875; border: 1px solid #ffdf6b; }
-  .badge-boost   { background: linear-gradient(180deg, #b01818, #5e0606); color: #ffe885; border: 1.5px solid #ffd863; font-size: 10px; padding: 1.5px 5px; }
 
-  /* Win Banner below Reels */
   .win-banner {
-    width: 96%; height: 26px; margin-top: 4px;
+    width: 96%; height: 25px; margin-top: 3px;
     background: linear-gradient(180deg, #528ce0 0%, #264b94 50%, #528ce0 100%);
     border: 2px solid #e7c25c; border-radius: 5px;
     display: flex; align-items: center; justify-content: center;
@@ -231,14 +212,13 @@
     overflow: hidden; flex-shrink: 0;
   }
   .win-banner span {
-    font-size: 12.5px; font-weight: 900; letter-spacing: 0.6px;
+    font-size: 12px; font-weight: 900; letter-spacing: 0.6px;
     color: #ffe98b; text-shadow: 0 1.5px 2px #0d1e42, 0 0 6px #ffb700;
     white-space: nowrap;
   }
 
-  /* Jade Basin + FS Ribbon + Feature Buy */
   .jade-basin {
-    position: relative; flex: 0 0 40px; flex-shrink: 0;
+    position: relative; flex: 0 0 38px; flex-shrink: 0;
     background: radial-gradient(ellipse at 50% 10%, #39bd7e 0%, #147246 42%, #062e1b 92%);
     border-top: 2px solid #967428; border-bottom: 1.5px solid #6b511a;
     display: flex; align-items: center; justify-content: center;
@@ -252,14 +232,14 @@
     padding: 0 6px;
   }
   .fs-status-strip.active { display: flex; }
-  .fs-mult-box { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
-  .fs-mult-label { font-size: 8px; color: #ffdf8a; font-weight: 800; }
+  .fs-mult-box { display: flex; flex-direction: column; align-items: center; line-height: 1.02; }
+  .fs-mult-label { font-size: 7.5px; color: #ffdf8a; font-weight: 800; }
   .fs-mult-val {
-    font-size: 17px; font-weight: 900; color: #fff;
+    font-size: 16px; font-weight: 900; color: #fff;
     text-shadow: 0 0 8px #ff3300, 0 1.5px 0 #6e0a00; font-family: Georgia, serif;
   }
   .fs-remaining {
-    font-size: 11.5px; font-weight: 900; color: #ffe885;
+    font-size: 11px; font-weight: 900; color: #ffe885;
     text-shadow: 0 1.5px 2px #000; text-align: center; white-space: nowrap;
   }
   .feature-buy-btn {
@@ -267,15 +247,14 @@
     background: linear-gradient(180deg, #47d67c 0%, #148243 60%, #0a5228 100%);
     border: 2px solid #f5d16e; border-radius: 7px;
     padding: 3px 16px;
-    color: #ffe98b; font-weight: 900; font-size: 11.5px; letter-spacing: 0.7px;
+    color: #ffe98b; font-weight: 900; font-size: 11px; letter-spacing: 0.7px;
     text-shadow: 0 1px 2px #042410;
     box-shadow: 0 0 10px rgba(80,255,150,0.45), inset 0 1px 2px rgba(255,255,255,0.5);
     cursor: pointer;
   }
 
-  /* HUD Bar */
   .hud-bar {
-    flex: 0 0 32px; flex-shrink: 0;
+    flex: 0 0 31px; flex-shrink: 0;
     background: linear-gradient(180deg, #2b2214 0%, #171108 100%);
     border-top: 1.5px solid #7d6022; border-bottom: 1.5px solid #5c4516;
     display: grid; grid-template-columns: 1fr 1fr 1fr;
@@ -284,18 +263,17 @@
   .hud-cell {
     display: flex; align-items: center; justify-content: center; gap: 3px;
     background: rgba(0,0,0,0.45); border: 1px solid rgba(255,215,100,0.22);
-    border-radius: 4px; height: 22px; padding: 0 4px; overflow: hidden;
+    border-radius: 4px; height: 21px; padding: 0 4px; overflow: hidden;
   }
   .hud-icon { font-size: 10px; color: #e6b84c; flex-shrink: 0; }
   .hud-val {
-    font-size: 11.5px; font-weight: 900; color: #fff4d2;
+    font-size: 11px; font-weight: 900; color: #fff4d2;
     text-shadow: 0 1px 1px #000; font-variant-numeric: tabular-nums;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* Bottom Control Panel */
   .control-panel {
-    flex: 0 0 68px; flex-shrink: 0;
+    flex: 0 0 64px; flex-shrink: 0;
     background: linear-gradient(180deg, #7d5e2e 0%, #4d3717 55%, #2b1d0a 100%);
     border-top: 2px solid #c99e45;
     display: flex; align-items: center; justify-content: space-between;
@@ -304,14 +282,14 @@
   .ctrl-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: none; border: none; color: #f7d983; cursor: pointer;
-    font-size: 8.5px; font-weight: 800; gap: 1px; min-width: 34px;
+    font-size: 8px; font-weight: 800; gap: 1px; min-width: 32px;
   }
   .ctrl-circle {
-    width: 30px; height: 30px; border-radius: 50%;
+    width: 28px; height: 28px; border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #9c7840, #4d3717);
     border: 1.5px solid #e6c267;
     display: flex; align-items: center; justify-content: center;
-    font-size: 15px; font-weight: 900; color: #ffe885;
+    font-size: 14px; font-weight: 900; color: #ffe885;
     box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 2px 3px rgba(0,0,0,0.6);
   }
   .ctrl-btn.active .ctrl-circle {
@@ -319,139 +297,129 @@
     color: #2b1d0a;
   }
 
-  /* Center Spin Wheel with Red Tassel */
   .spin-wrap {
     position: relative; display: flex; flex-direction: column; align-items: center;
-    margin-top: -10px;
+    margin-top: -8px;
   }
   .spin-wheel {
-    width: 60px; height: 60px; border-radius: 50%;
+    width: 56px; height: 56px; border-radius: 50%;
     background: radial-gradient(circle, #2eb872 0%, #127343 55%, #073b20 100%);
     border: 3.5px solid #e8bd56;
     box-shadow: 0 0 14px rgba(255,200,60,0.65), inset 0 0 8px rgba(0,0,0,0.6);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; position: relative; overflow: hidden;
-    transition: transform 0.1s;
   }
-  .spin-wheel:active { transform: scale(0.93); }
   .spin-wheel.spinning { animation: spinRotate 0.75s linear infinite; }
   @keyframes spinRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .spin-core {
-    width: 24px; height: 24px; border-radius: 50%;
+    width: 22px; height: 22px; border-radius: 50%;
     background: radial-gradient(circle, #ff5d38, #b31500);
     border: 2px solid #ffdf73;
     display: flex; align-items: center; justify-content: center;
-    color: #ffe885; font-weight: 900; font-size: 13px;
+    color: #ffe885; font-weight: 900; font-size: 12px;
   }
   .spin-tassel {
-    width: 12px; height: 16px;
+    width: 11px; height: 14px;
     background: linear-gradient(90deg, #a80f0f, #ff3b30, #a80f0f);
     clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
     margin-top: -3px;
   }
 
-  /* =========================================================
-     3. OVERLAYS (Strictly contained inside #app)
-     ========================================================= */
+  /* ================= OVERLAYS (Contained inside #app) ================= */
   .modal-overlay {
-    position: absolute; inset: 0; z-index: 70;
-    background: rgba(0,0,0,0.82);
+    position: absolute; inset: 0; z-index: 75;
+    background: rgba(0,0,0,0.84);
     display: none; align-items: center; justify-content: center;
-    padding: 12px; overflow: hidden;
+    padding: 10px; overflow: hidden;
   }
   .modal-overlay.show { display: flex; }
 
-  /* Free Spins Intro */
   #fsIntroOverlay {
     background: radial-gradient(circle at 50% 30%, #fff6c7 0%, #ffbe4f 35%, #e27524 68%, #7d2b0c 100%);
     background-size: cover; background-position: center;
     flex-direction: column; justify-content: space-between;
-    padding: 18px 12px 16px;
+    padding: 14px 10px 14px;
   }
   .fs-qilin-bg {
-    position: absolute; top: 4%; left: 50%; transform: translateX(-50%);
-    width: min(270px, 76vw); height: min(340px, 46vh); pointer-events: none; object-fit: contain;
+    position: absolute; top: 3%; left: 50%; transform: translateX(-50%);
+    width: min(230px, 68vw); height: min(280px, 40vh); pointer-events: none; object-fit: contain;
   }
   .fs-intro-content {
-    position: relative; z-index: 5; text-align: center; margin-top: 18vh; width: 100%;
+    position: relative; z-index: 5; text-align: center; margin-top: 20vh; width: 100%;
   }
   .fs-intro-num {
-    font-size: clamp(48px, 15vw, 72px); font-weight: 900; line-height: 1;
+    font-size: clamp(44px, 14vw, 66px); font-weight: 900; line-height: 1;
     color: #ffe992; -webkit-text-stroke: 2px #5e3300;
     text-shadow: 0 4px 0 #3b1e00, 0 6px 14px rgba(0,0,0,0.65);
     font-family: Georgia, serif;
   }
   .fs-intro-title {
-    font-size: clamp(18px, 5.5vw, 25px); font-weight: 900; letter-spacing: 1px; margin-top: 2px;
+    font-size: clamp(17px, 5.2vw, 23px); font-weight: 900; letter-spacing: 1px; margin-top: 2px;
     background: linear-gradient(180deg, #5df093 0%, #158a41 65%, #074720 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 0 #032910) drop-shadow(0 3px 5px rgba(0,0,0,0.65));
   }
   .fs-intro-inc {
-    margin-top: 8px; font-size: clamp(12px, 3.6vw, 16px); font-weight: 900;
+    margin-top: 6px; font-size: clamp(11px, 3.4vw, 15px); font-weight: 900;
     color: #ffe885; -webkit-text-stroke: 0.8px #6e1800; text-shadow: 0 2px 0 #4a0e00;
   }
   .fs-reveal-row {
-    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-    margin-top: 10px; padding: 0 6px;
+    display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+    margin-top: 8px; padding: 0 4px;
   }
   .fs-reveal-chip {
     background: linear-gradient(180deg, #b01c1c, #5a0707);
-    border: 1.5px solid #ffd863; border-radius: 6px; padding: 4px 9px;
-    color: #ffe885; font-weight: 900; font-size: 12.5px;
+    border: 1.5px solid #ffd863; border-radius: 6px; padding: 3px 8px;
+    color: #ffe885; font-weight: 900; font-size: 12px;
     box-shadow: 0 0 8px rgba(255,200,50,0.7);
   }
   .green-cta-btn {
     position: relative; z-index: 5;
-    padding: 10px 42px; border-radius: 9px;
+    padding: 9px 40px; border-radius: 9px;
     background: linear-gradient(180deg, #54e38d 0%, #17944b 55%, #0b572b 100%);
     border: 2.5px solid #ffdf73;
     box-shadow: 0 0 20px rgba(90,255,150,0.65);
-    color: #ffe98b; font-size: 17px; font-weight: 900; letter-spacing: 1.2px;
+    color: #ffe98b; font-size: 16px; font-weight: 900; letter-spacing: 1.2px;
     text-shadow: 0 2px 2px #053016; cursor: pointer; flex-shrink: 0;
   }
 
-  /* Total Win Screen */
   #totalWinOverlay {
     background: radial-gradient(circle at 50% 30%, #fff8d1 0%, #f7c247 32%, #d66c1e 72%, #6e2208 100%);
     background-size: cover; background-position: center;
     flex-direction: column; justify-content: space-between;
-    padding: 18px 12px 16px;
+    padding: 14px 10px 14px;
   }
-  .tw-content {
-    position: relative; z-index: 5; text-align: center; margin-top: 15vh; width: 100%;
-  }
+  .tw-content { position: relative; z-index: 5; text-align: center; margin-top: 17vh; width: 100%; }
   .tw-spins-txt {
-    font-size: clamp(16px, 5vw, 22px); font-weight: 900; color: #ffd76e;
+    font-size: clamp(15px, 4.6vw, 20px); font-weight: 900; color: #ffd76e;
     -webkit-text-stroke: 1px #5c2400; text-shadow: 0 2px 3px #000;
   }
   .tw-title {
-    font-size: clamp(22px, 7vw, 30px); font-weight: 900; margin-top: 3px;
+    font-size: clamp(20px, 6.5vw, 28px); font-weight: 900; margin-top: 2px;
     background: linear-gradient(180deg, #ff6138 0%, #b80f00 65%, #5e0400 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 0 #ffdf73) drop-shadow(0 3px 5px #000);
   }
   .tw-amount {
-    font-size: clamp(28px, 10vw, 44px); font-weight: 900; margin-top: 8px;
+    font-size: clamp(26px, 9.5vw, 40px); font-weight: 900; margin-top: 6px;
     background: linear-gradient(180deg, #fff9c4 0%, #ffcf40 50%, #b87300 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2.5px 0 #3d1e00) drop-shadow(0 4px 8px #000);
     font-family: Georgia, serif; white-space: nowrap;
   }
   .share-btn {
-    margin-top: 8px; padding: 7px 26px; border-radius: 99px;
+    margin-top: 6px; padding: 6px 24px; border-radius: 99px;
     background: linear-gradient(180deg, #ffd359, #c98200);
     border: 2px solid #fff2b2; color: #3d1d00;
-    font-weight: 900; font-size: 12px; cursor: pointer;
+    font-weight: 900; font-size: 11.5px; cursor: pointer;
     box-shadow: 0 3px 6px rgba(0,0,0,0.5);
   }
 
-  /* Modal Panels (Feature Buy / Info / Asset Manager) */
   .pg-modal {
-    width: 100%; max-width: 340px; max-height: 88%;
+    width: 100%; max-width: 340px; max-height: 90%;
     background: linear-gradient(180deg, #3d2b18 0%, #21160a 100%);
     border: 2.5px solid #d9b14b; border-radius: 12px;
-    padding: 14px 12px; text-align: center;
+    padding: 12px 10px; text-align: center;
     box-shadow: 0 0 35px rgba(0,0,0,0.95);
     display: flex; flex-direction: column; overflow: hidden;
   }
@@ -459,59 +427,69 @@
     display: inline-block; align-self: center;
     background: linear-gradient(180deg, #4be085, #147e41);
     border: 2px solid #ffd863; border-radius: 6px;
-    padding: 3px 18px; margin-bottom: 8px;
-    color: #ffe98b; font-weight: 900; font-size: 13px; letter-spacing: 0.8px;
-    flex-shrink: 0;
+    padding: 3px 16px; margin-bottom: 8px;
+    color: #ffe98b; font-weight: 900; font-size: 12.5px; flex-shrink: 0;
   }
-  .fb-cost-label { font-size: 11px; color: #d6b872; font-weight: 700; }
+  .fb-cost-label { font-size: 10.5px; color: #d6b872; font-weight: 700; }
   .fb-cost-val {
-    font-size: 32px; font-weight: 900; color: #fff2b2;
-    text-shadow: 0 2.5px 0 #6b4800, 0 0 12px #ffb700; margin: 2px 0 8px;
+    font-size: 30px; font-weight: 900; color: #fff2b2;
+    text-shadow: 0 2.5px 0 #6b4800, 0 0 12px #ffb700; margin: 2px 0 6px;
   }
-  .fb-desc { font-size: 11px; color: #e8d5a8; line-height: 1.4; margin-bottom: 10px; }
+  .fb-desc { font-size: 10.5px; color: #e8d5a8; line-height: 1.38; margin-bottom: 8px; }
   .fb-btns { display: flex; gap: 8px; justify-content: center; margin-top: 8px; flex-shrink: 0; }
   .fb-btn {
-    flex: 1; padding: 9px 0; border-radius: 6px;
-    font-weight: 900; font-size: 12.5px; cursor: pointer; border: 2px solid #ffdf73;
+    flex: 1; padding: 8px 0; border-radius: 6px;
+    font-weight: 900; font-size: 12px; cursor: pointer; border: 2px solid #ffdf73;
   }
   .fb-cancel { background: linear-gradient(180deg, #d64533, #8c190b); color: #ffe8b0; }
   .fb-start  { background: linear-gradient(180deg, #4ce087, #148041); color: #ffe98b; }
 
   .info-scroll {
     overflow-y: auto; text-align: left; color: #f3e3bc;
-    font-size: 11px; line-height: 1.42; padding-right: 4px; flex: 1;
+    font-size: 10.5px; line-height: 1.4; padding-right: 4px; flex: 1;
   }
-  .info-scroll table { width: 100%; border-collapse: collapse; margin: 6px 0; }
-  .info-scroll th, .info-scroll td { border: 1px solid #7d6022; padding: 3px 5px; font-size: 10.5px; }
+  .info-scroll table { width: 100%; border-collapse: collapse; margin: 5px 0; }
+  .info-scroll th, .info-scroll td { border: 1px solid #7d6022; padding: 3px 4px; font-size: 10px; }
   .info-scroll th { background: rgba(217,177,75,0.2); color: #ffe885; }
 
-  /* Asset Uploader Grid */
-  .upload-zone {
-    border: 2px dashed #d9b14b; border-radius: 8px;
-    background: rgba(0,0,0,0.35); padding: 10px; margin-bottom: 8px;
-    cursor: pointer; color: #ffe885; font-size: 12px; font-weight: 800;
+  /* Direct File Picker Zone (Guaranteed to open native gallery) */
+  .direct-pick-label {
+    position: relative; display: block; width: 100%;
+    border: 2px dashed #ffe57f; border-radius: 10px;
+    background: linear-gradient(180deg, rgba(60,180,100,0.35), rgba(20,90,50,0.45));
+    padding: 12px 8px; margin-bottom: 8px; cursor: pointer; overflow: hidden;
   }
-  .upload-zone input { display: none; }
+  .direct-pick-label input[type=file] {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer; font-size: 100px;
+  }
+  .direct-pick-title { font-size: 13.5px; font-weight: 900; color: #ffe885; }
+  .direct-pick-sub { font-size: 10px; color: #d8f5dc; margin-top: 3px; }
+
   .asset-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
     overflow-y: auto; flex: 1; padding: 2px;
   }
   .asset-slot {
-    background: rgba(0,0,0,0.45); border: 1px solid #6b511a; border-radius: 6px;
-    padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    cursor: pointer; position: relative; min-height: 62px;
+    position: relative; overflow: hidden;
+    background: rgba(0,0,0,0.5); border: 1.5px solid #6b511a; border-radius: 6px;
+    padding: 4px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer; min-height: 58px;
   }
-  .asset-slot.mapped { border-color: #4ce087; box-shadow: 0 0 6px rgba(76,224,135,0.4); }
-  .asset-slot img { width: 34px; height: 34px; object-fit: contain; }
-  .asset-slot span { font-size: 8.5px; color: #d6b872; text-align: center; line-height: 1.1; }
+  .asset-slot.mapped { border-color: #4ce087; box-shadow: 0 0 6px rgba(76,224,135,0.45); }
+  .asset-slot input[type=file] {
+    position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  }
+  .asset-slot img { width: 32px; height: 32px; object-fit: contain; background: rgba(255,255,255,0.08); border-radius: 4px; }
+  .asset-slot span { font-size: 8px; color: #d6b872; text-align: center; line-height: 1.1; }
 
   #toast {
-    position: absolute; bottom: 118px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,0.88); border: 1.5px solid #ffd863;
-    color: #ffe885; padding: 5px 14px; border-radius: 99px;
-    font-size: 11.5px; font-weight: 800; z-index: 95;
+    position: absolute; bottom: 112px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,0.9); border: 1.5px solid #ffd863;
+    color: #ffe885; padding: 5px 13px; border-radius: 99px;
+    font-size: 11px; font-weight: 800; z-index: 95;
     opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    white-space: nowrap;
+    white-space: nowrap; max-width: 92%; overflow: hidden; text-overflow: ellipsis;
   }
   #toast.show { opacity: 1; }
 </style>
@@ -520,13 +498,14 @@
 
 <div id="app">
 
-  <!-- =========================================================
-       SPLASH SCREEN
-       ========================================================= -->
+  <!-- ================= SPLASH ================= -->
   <div id="splash">
     <div class="splash-top-tools">
-      <button class="mini-tool-btn" id="splashAssetBtn">📁 โหลดรูป</button>
-      <button class="mini-tool-btn" id="installBtnSplash">📲 ติดตั้งแอป</button>
+      <label class="mini-tool-btn">
+        📁 เลือกรูป
+        <input type="file" id="splashFileInput" multiple accept="image/*">
+      </label>
+      <button class="mini-tool-btn" id="installBtnSplash">📲 ติดตั้ง</button>
     </div>
 
     <div class="splash-stage">
@@ -547,15 +526,15 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       MAIN GAME UI
-       ========================================================= -->
+  <!-- ================= MAIN GAME UI ================= -->
   <div id="game-ui">
 
-    <!-- Top Jade Header -->
     <div class="jade-header">
       <div class="jade-header-left">
-        <button class="hdr-icon-btn" id="hdrAssetBtn" title="Upload Assets">📁</button>
+        <label class="hdr-icon-btn" title="Upload Images">
+          📁
+          <input type="file" id="hdrFileInput" multiple accept="image/*">
+        </label>
         <button class="hdr-icon-btn" id="hdrInstallBtn" title="Install PWA">📲</button>
       </div>
       <div class="ways-plaque" id="waysBadge">46,656 WAYS</div>
@@ -564,7 +543,6 @@
       </div>
     </div>
 
-    <!-- Ornate Reels Casing -->
     <div class="reels-outer">
       <div class="reel-casing" id="reelCasing">
         <div id="reel-frame"></div>
@@ -572,7 +550,6 @@
       <div class="win-banner"><span id="winBannerText">WIN 0.00</span></div>
     </div>
 
-    <!-- Jade Basin / Free Spins Ribbon / Feature Buy -->
     <div class="jade-basin" id="jadeBasin">
       <div class="fs-status-strip" id="fsStatusStrip">
         <div class="fs-mult-box">
@@ -588,7 +565,6 @@
       <button class="feature-buy-btn" id="featureBuyBtn">FEATURE BUY</button>
     </div>
 
-    <!-- HUD: Balance | Bet | Win -->
     <div class="hud-bar">
       <div class="hud-cell">
         <span class="hud-icon">💳</span>
@@ -599,51 +575,42 @@
         <span class="hud-val" id="betVal">20.00</span>
       </div>
       <div class="hud-cell">
-        <span class="hud-icon" style="font-size:9px;font-weight:900;color:#ffd863;">WIN</span>
+        <span class="hud-icon" style="font-size:8.5px;font-weight:900;color:#ffd863;">WIN</span>
         <span class="hud-val" id="winVal">0.00</span>
       </div>
     </div>
 
-    <!-- Bottom Controls -->
     <div class="control-panel">
       <button class="ctrl-btn" id="turboBtn">
         <div class="ctrl-circle">⚡</div>
         <span>TURBO</span>
       </button>
-
       <button class="ctrl-btn" id="minusBetBtn">
         <div class="ctrl-circle">−</div>
       </button>
-
       <div class="spin-wrap">
         <div class="spin-wheel" id="spinBtn">
           <div class="spin-core">✕</div>
         </div>
         <div class="spin-tassel"></div>
       </div>
-
       <button class="ctrl-btn" id="plusBetBtn">
         <div class="ctrl-circle">+</div>
       </button>
-
       <button class="ctrl-btn" id="autoBtn">
         <div class="ctrl-circle">▶</div>
         <span>AUTO</span>
       </button>
-
       <button class="ctrl-btn" id="menuBtn">
-        <div class="ctrl-circle" style="font-size:14px;">☰</div>
+        <div class="ctrl-circle" style="font-size:13px;">☰</div>
         <span>INFO</span>
       </button>
     </div>
-
   </div>
 
   <div id="toast"></div>
 
-  <!-- =========================================================
-       FREE SPINS INTRO OVERLAY
-       ========================================================= -->
+  <!-- ================= FREE SPINS INTRO ================= -->
   <div class="modal-overlay" id="fsIntroOverlay">
     <div id="fsIntroQilinHost"></div>
     <div class="fs-intro-content">
@@ -655,9 +622,7 @@
     <button class="green-cta-btn" id="fsStartBtn">START</button>
   </div>
 
-  <!-- =========================================================
-       TOTAL WIN OVERLAY
-       ========================================================= -->
+  <!-- ================= TOTAL WIN ================= -->
   <div class="modal-overlay" id="totalWinOverlay">
     <div id="twQilinHost"></div>
     <div class="tw-content">
@@ -671,9 +636,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       FEATURE BUY MODAL
-       ========================================================= -->
+  <!-- ================= FEATURE BUY ================= -->
   <div class="modal-overlay" id="featureBuyOverlay">
     <div class="pg-modal">
       <div class="pg-modal-header">FEATURE BUY</div>
@@ -691,52 +654,55 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       ASSET UPLOADER MODAL (Batch Upload + IndexedDB)
-       ========================================================= -->
+  <!-- ================= ASSET MANAGER ================= -->
   <div class="modal-overlay" id="assetOverlay">
-    <div class="pg-modal" style="max-width:380px;">
-      <div class="pg-modal-header">ASSET UPLOADER (OFFLINE)</div>
-      <label class="upload-zone">
-        📤 คลิกเพื่อเลือกไฟล์รูปภาพทั้งหมดพร้อมกัน (PNG/JPG/SVG)<br>
-        <span style="font-size:10px;font-weight:400;color:#d6b872;">ระบบจะจับคู่ชื่อไฟล์อัตโนมัติ หรือคลิกช่องด้านล่างเพื่อกำหนดเอง</span>
-        <input type="file" id="batchFileInput" multiple accept="image/*">
+    <div class="pg-modal" style="max-width:360px;">
+      <div class="pg-modal-header">อัปโหลดรูปภาพเกม (ออฟไลน์)</div>
+
+      <!-- Direct visible input inside label so native file picker always opens -->
+      <label class="direct-pick-label">
+        <div class="direct-pick-title">📤 แตะที่นี่เพื่อเลือกรูปทั้งหมดพร้อมกัน</div>
+        <div class="direct-pick-sub">
+          รองรับ PNG/JPG ทุกไฟล์ • ลบพื้นหลังขาวให้อัตโนมัติ • จับคู่ชื่อไฟล์อัตโนมัติ<br>
+          (หรือแตะช่องด้านล่างเพื่อกำหนดรูปรายช่อง)
+        </div>
+        <input type="file" id="batchFileInput" multiple accept="image/png,image/jpeg,image/jpg,image/webp,image/*">
       </label>
+
       <div class="asset-grid" id="assetGrid"></div>
+
       <div class="fb-btns">
-        <button class="fb-btn fb-cancel" id="clearAssetsBtn">ล้างรูปทั้งหมด</button>
-        <button class="fb-btn fb-start" id="closeAssetsBtn">บันทึก/ปิด</button>
+        <button class="fb-btn fb-cancel" id="clearAssetsBtn">ล้างรูป</button>
+        <button class="fb-btn fb-start" id="closeAssetsBtn">ปิด</button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       INFO / PAYTABLE MODAL
-       ========================================================= -->
+  <!-- ================= INFO / PAYTABLE ================= -->
   <div class="modal-overlay" id="infoOverlay">
-    <div class="pg-modal" style="max-width:360px;">
+    <div class="pg-modal" style="max-width:350px;">
       <div class="pg-modal-header">GAME INFORMATION</div>
       <div class="info-scroll">
-        <p><b>WAYS OF THE QILIN</b> — Version 1.0 r937b (PG SOFT Rules)</p>
-        <p>6-reel, 6-row video slot featuring Wilds-on-the-Way and free spins with increasing multiplier. RTP: <b>96.69%</b>.</p>
+        <p><b>WAYS OF THE QILIN</b> — Version 1.0 r937b</p>
+        <p>6-reel, 6-row video slot featuring Wilds-on-the-Way and free spins with increasing multiplier. Theoretical RTP: <b>96.69%</b>.</p>
         <table>
           <tr><th>Parameter</th><th>Value</th></tr>
           <tr><td>RTP Overall / Main / FS</td><td>96.69% / 75.07% / 21.62%</td></tr>
           <tr><td>Hit Rate Overall / Main / FS</td><td>33.67% / 33.33% / 0.34%</td></tr>
           <tr><td>Session Volatility</td><td>Medium</td></tr>
           <tr><td>Reels, Lines</td><td>6 Reels, 576–46,656 ways (base bet 20)</td></tr>
-          <tr><td>Free Spins Max / Mult Max</td><td>16 Free Spins / x40</td></tr>
+          <tr><td>Max Free Spins / Mult</td><td>16 / x40</td></tr>
           <tr><td>Max Win Advertised</td><td>80,000x</td></tr>
         </table>
-        <p><b>WILDS-ON-THE-WAY:</b> Symbols (excluding Wild &amp; Scatter) in reels 2,3,4 and/or 5 occupying 2–4 spaces may have a silver frame. If involved in a win in previous round, transforms into a random non-wild/scatter symbol with a gold frame. If gold-framed symbol is involved in a win, it transforms into 2–4 Wild symbols depending on occupied spaces.</p>
+        <p><b>WILDS-ON-THE-WAY:</b> Symbols (excluding Wild &amp; Scatter) in reels 2,3,4 and/or 5 occupying 2–4 spaces may have a silver frame. If involved in a win in previous round, transforms into a random non-wild/scatter symbol with a gold frame. If gold-framed symbol is involved in a win, transforms into 2–4 Wild symbols depending on occupied spaces.</p>
         <p><b>FREE SPINS:</b> 4+ Scatters anywhere trigger FS. Each Scatter reveals +1/+2/+3 spins or x1. Starts with 5 spins; each x1 increases multiplier increment by 1. Win multiplier starts x1 and increases after every winning cascade. At end of every free spin, +1 spin awarded per +1 Spin symbol on reels.</p>
         <p><b>PAYTABLE (3 / 4 / 5 / 6):</b><br>
-          Golden Qilin: 30 / 40 / 50 / 80<br>
-          Gold Boat: 20 / 25 / 30 / 50<br>
+          Golden Qilin/Toad: 30 / 40 / 50 / 80<br>
+          Boat: 20 / 25 / 30 / 50<br>
           Treasure Pot: 10 / 25 / 30 / 40<br>
           Jade Cabbage: 8 / 15 / 20 / 30<br>
-          Treasure Pouch: 6 / 10 / 12 / 15<br>
-          Shrimp: 6 / 10 / 12 / 15<br>
+          Pouch: 6 / 10 / 12 / 15<br>
+          Coins/Shrimp: 6 / 10 / 12 / 15<br>
           A &amp; K: 4 / 6 / 8 / 10<br>
           Q, J &amp; 10: 1 / 2 / 3 / 4
         </p>
@@ -751,51 +717,62 @@
 
 <script>
 /* ============================================================================
-   1. ASSET MANAGER (IndexedDB + Batch Upload + Auto-Matcher)
+   1. ASSET SLOTS & AUTO-MATCHER (Matches uploaded 20 images)
    ============================================================================ */
 const SLOTS = [
-  { key:'splashBg',   label:'Splash BG',     patterns:['splash','cover','bg_splash','background'] },
-  { key:'qilinArt',   label:'Qilin Art',     patterns:['qilin_art','dragon','kilin','qilin_body','splash_qilin'] },
-  { key:'logoImg',    label:'Logo Image',    patterns:['logo','title','ways_qilin'] },
-  { key:'gameBg',     label:'Reel BG',       patterns:['game_bg','reel_bg','board_bg','table'] },
-  { key:'fsIntroBg',  label:'FS Intro BG',   patterns:['fs_intro','fs_bg','freespins_bg'] },
-  { key:'twBg',       label:'Total Win BG',  patterns:['total_win','tw_bg','win_bg'] },
-  { key:'sym_scatter',label:'Scatter',       patterns:['scatter'] },
-  { key:'sym_wild',   label:'Wild',          patterns:['wild'] },
-  { key:'sym_qilin',  label:'Golden Qilin',  patterns:['qilin','toad','frog','gold_qilin'], exclude:['art','body','bg','logo','splash'] },
-  { key:'sym_boat',   label:'Boat',          patterns:['boat','ship','junk'] },
-  { key:'sym_pot',    label:'Pot/Censer',    patterns:['pot','censer','jar','cauldron','treasure_pot'] },
-  { key:'sym_jade',   label:'Jade Cabbage',  patterns:['jade','cabbage','veg'] },
-  { key:'sym_pouch',  label:'Pouch',         patterns:['pouch','bag','money_bag','sack'] },
-  { key:'sym_shrimp', label:'Shrimp',        patterns:['shrimp','prawn'] },
-  { key:'sym_A',      label:'Symbol A',      patterns:['sym_a','_a.png','_a.jpg','a_sym'] },
-  { key:'sym_K',      label:'Symbol K',      patterns:['sym_k','_k.png','_k.jpg','k_sym'] },
-  { key:'sym_Q',      label:'Symbol Q',      patterns:['sym_q','_q.png','_q.jpg','q_sym'] },
-  { key:'sym_J',      label:'Symbol J',      patterns:['sym_j','_j.png','_j.jpg','j_sym'] },
-  { key:'sym_T',      label:'Symbol 10',     patterns:['sym_10','_10.png','_10.jpg','ten'] },
-  { key:'reelFrame',  label:'Jade Frame',    patterns:['frame','casing','jade_frame','border'] },
-  { key:'basinBg',    label:'Jade Basin',    patterns:['basin','bowl','jade_basin'] },
-  { key:'spinBtn',    label:'Spin Button',   patterns:['spin_btn','spin_button','wheel'] }
+  { key:'splashBg',    label:'Splash BG',   patterns:['splash','cover','bg_splash'] },
+  { key:'qilinArt',    label:'Qilin Full',  patterns:['qilin_full','qilin_art','dragon_body','kilin'] },
+  { key:'qilinHead',   label:'Qilin Head',  patterns:['qilin_head','dragon_head','bust'] },
+  { key:'logoImg',     label:'Logo',        patterns:['logo','title','ways_qilin'] },
+  { key:'gameBg',      label:'Game BG',     patterns:['game_bg','reel_bg','board_bg'] },
+  { key:'fsIntroBg',   label:'FS Intro BG', patterns:['fs_intro','freespins_bg'] },
+  { key:'twBg',        label:'TotalWin BG', patterns:['total_win','tw_bg'] },
+  { key:'sym_scatter', label:'Scatter',     patterns:['scatter'] },
+  { key:'sym_wild',    label:'Wild',        patterns:['wild'] },
+  { key:'sym_qilin',   label:'Gold Toad',   patterns:['toad','qilin_sym','frog','gold_qilin'], exclude:['full','head','art','body','splash','logo'] },
+  { key:'sym_boat',    label:'Boat',        patterns:['boat','ship','junk'] },
+  { key:'sym_pot',     label:'Jade Pot',    patterns:['pot','censer','cauldron','basin_pot'] },
+  { key:'sym_jade',    label:'Cabbage',     patterns:['jade','cabbage','veg','bokchoy'] },
+  { key:'sym_pouch',   label:'Pouch',       patterns:['pouch','bag','sack'] },
+  { key:'sym_shrimp',  label:'Coins/Tassel',patterns:['shrimp','coin','tassel','prawn','string'] },
+  { key:'sym_A',       label:'A',           patterns:['sym_a','_a.','letter_a'] },
+  { key:'sym_K',       label:'K',           patterns:['sym_k','_k.','letter_k'] },
+  { key:'sym_Q',       label:'Q',           patterns:['sym_q','_q.','letter_q'] },
+  { key:'sym_J',       label:'J',           patterns:['sym_j','_j.','letter_j'] },
+  { key:'sym_T',       label:'10',          patterns:['sym_10','_10.','ten'] },
+  { key:'boost_p1',    label:'+1 SPIN',     patterns:['+1','p1','plus1','one_spin'] },
+  { key:'boost_p2',    label:'+2 SPINS',    patterns:['+2','p2','plus2','two_spin'] },
+  { key:'boost_p3',    label:'+3 SPINS',    patterns:['+3','p3','plus3','three_spin'] },
+  { key:'boost_x1',    label:'x1',          patterns:['x1','mult1','times1'] },
 ];
 
-const assetStore = {}; // key -> dataURL
+const assetStore = {};
 let db = null;
 
 function openDB() {
   return new Promise(resolve => {
-    const req = indexedDB.open('qilin_assets_v1', 1);
-    req.onupgradeneeded = e => {
-      const d = e.target.result;
-      if (!d.objectStoreNames.contains('assets')) d.createObjectStore('assets');
-    };
-    req.onsuccess = e => { db = e.target.result; resolve(db); };
-    req.onerror = () => resolve(null);
+    try {
+      const req = indexedDB.open('qilin_assets_v2', 1);
+      req.onupgradeneeded = e => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains('assets')) d.createObjectStore('assets');
+      };
+      req.onsuccess = e => { db = e.target.result; resolve(db); };
+      req.onerror = () => resolve(null);
+    } catch(e) { resolve(null); }
   });
 }
 
 async function loadAssetsFromDB() {
   await openDB();
-  if (!db) return;
+  if (!db) {
+    // Fallback: localStorage
+    try {
+      const raw = localStorage.getItem('qilin_assets_v2');
+      if (raw) Object.assign(assetStore, JSON.parse(raw));
+    } catch(e) {}
+    return;
+  }
   return new Promise(resolve => {
     const tx = db.transaction('assets', 'readonly').objectStore('assets').openCursor();
     tx.onsuccess = e => {
@@ -803,9 +780,7 @@ async function loadAssetsFromDB() {
       if (cursor) {
         assetStore[cursor.key] = cursor.value;
         cursor.continue();
-      } else {
-        resolve();
-      }
+      } else resolve();
     };
     tx.onerror = () => resolve();
   });
@@ -813,24 +788,55 @@ async function loadAssetsFromDB() {
 
 async function saveAssetToDB(key, dataUrl) {
   assetStore[key] = dataUrl;
-  if (!db) await openDB();
   if (db) {
-    const tx = db.transaction('assets', 'readwrite');
-    tx.objectStore('assets').put(dataUrl, key);
+    try {
+      const tx = db.transaction('assets', 'readwrite');
+      tx.objectStore('assets').put(dataUrl, key);
+    } catch(e) {}
   }
+  try {
+    localStorage.setItem('qilin_assets_v2', JSON.stringify(assetStore));
+  } catch(e) { /* quota exceeded ignored */ }
 }
 
-async function clearAllAssetsDB() {
-  assetStore && Object.keys(assetStore).forEach(k => delete assetStore[k]);
-  if (!db) await openDB();
-  if (db) db.transaction('assets', 'readwrite').objectStore('assets').clear();
-  applyAssetsToUI();
-  renderAssetSlots();
+/* CRITICAL: Remove white background from uploaded PNG/JPG automatically */
+function removeWhiteBackground(dataUrl) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      try {
+        const im = ctx.getImageData(0, 0, c.width, c.height);
+        const d = im.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i+1], b = d[i+2];
+          const min = Math.min(r, g, b);
+          const max = Math.max(r, g, b);
+          // Near-white / very light gray background
+          if (min > 236 && (max - min) < 16) {
+            d[i+3] = 0;
+          } else if (min > 220 && (max - min) < 24) {
+            // Soft feathering
+            const factor = (236 - min) / 16;
+            d[i+3] = Math.round(d[i+3] * Math.max(0, Math.min(1, factor)));
+          }
+        }
+        ctx.putImageData(im, 0, 0);
+        resolve(c.toDataURL('image/png'));
+      } catch (err) {
+        resolve(dataUrl);
+      }
+    };
+    img.onerror = () => resolve(dataUrl);
+    img.src = dataUrl;
+  });
 }
 
 function autoMatchFilename(filename) {
   const lower = filename.toLowerCase();
-  // Exact/near matches first
   for (const slot of SLOTS) {
     if (slot.exclude && slot.exclude.some(ex => lower.includes(ex))) continue;
     for (const pat of slot.patterns) {
@@ -845,234 +851,359 @@ async function handleBatchFiles(fileList) {
   if (!files.length) return;
   let matched = 0;
   for (const file of files) {
-    const dataUrl = await new Promise(res => {
+    const rawUrl = await new Promise(res => {
       const fr = new FileReader();
       fr.onload = () => res(fr.result);
       fr.readAsDataURL(file);
     });
+    const cleanUrl = await removeWhiteBackground(rawUrl);
     const key = autoMatchFilename(file.name);
     if (key) {
-      await saveAssetToDB(key, dataUrl);
+      await saveAssetToDB(key, cleanUrl);
       matched++;
+    } else {
+      // If filename doesn't match, find first empty slot
+      const empty = SLOTS.find(s => !assetStore[s.key]);
+      if (empty) {
+        await saveAssetToDB(empty.key, cleanUrl);
+        matched++;
+      }
     }
   }
   applyAssetsToUI();
   renderAssetSlots();
-  showToast(`โหลดสำเร็จ ${files.length} ไฟล์ (จับคู่อัตโนมัติ ${matched})`);
+  showToast(`โหลด ${files.length} รูป (จับคู่ได้ ${matched}) ✅`);
 }
 
 function applyAssetsToUI() {
-  // Splash BG
   const splash = document.getElementById('splash');
-  if (assetStore.splashBg) {
-    splash.style.backgroundImage = `url(${assetStore.splashBg})`;
-  }
-  // Splash Qilin / Logo
+  if (assetStore.splashBg) splash.style.backgroundImage = `url(${assetStore.splashBg})`;
+
   const qBox = document.getElementById('splashQilinBox');
-  if (assetStore.qilinArt) {
-    qBox.innerHTML = `<img src="${assetStore.qilinArt}" alt="Qilin">`;
+  if (assetStore.qilinArt || assetStore.qilinHead) {
+    qBox.innerHTML = `<img src="${assetStore.qilinArt || assetStore.qilinHead}" alt="Qilin">`;
+  } else {
+    qBox.innerHTML = getQilinFullSVG();
   }
+
   const logoBox = document.getElementById('splashLogoBox');
   if (assetStore.logoImg) {
-    logoBox.innerHTML = `<img src="${assetStore.logoImg}" style="max-width:240px;max-height:110px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.7));">`;
+    logoBox.innerHTML = `<img src="${assetStore.logoImg}" alt="Ways of the Qilin">`;
   }
-  // Game BG
+
   const gameUi = document.getElementById('game-ui');
   gameUi.style.backgroundImage = assetStore.gameBg ? `url(${assetStore.gameBg})` : '';
-  // Reel frame bg
-  const reelFrame = document.getElementById('reel-frame');
-  reelFrame.style.backgroundImage = assetStore.reelFrame ? `url(${assetStore.reelFrame})` : '';
-  // Basin
-  const basin = document.getElementById('jadeBasin');
-  if (assetStore.basinBg) basin.style.backgroundImage = `url(${assetStore.basinBg})`;
-  // Overlays
+
   const fsIntro = document.getElementById('fsIntroOverlay');
   if (assetStore.fsIntroBg) fsIntro.style.backgroundImage = `url(${assetStore.fsIntroBg})`;
   const tw = document.getElementById('totalWinOverlay');
   if (assetStore.twBg) tw.style.backgroundImage = `url(${assetStore.twBg})`;
-  // Overlay Qilin art host
-  const artHtml = assetStore.qilinArt
-    ? `<img class="fs-qilin-bg" src="${assetStore.qilinArt}" alt="Qilin">`
-    : getQilinBannerSVG();
-  document.getElementById('fsIntroQilinHost').innerHTML = artHtml;
-  document.getElementById('twQilinHost').innerHTML = artHtml;
+
+  const qArt = assetStore.qilinArt || assetStore.qilinHead;
+  const qHtml = qArt ? `<img class="fs-qilin-bg" src="${qArt}" alt="Qilin">` : getQilinFullSVG();
+  document.getElementById('fsIntroQilinHost').innerHTML = qHtml;
+  document.getElementById('twQilinHost').innerHTML = qHtml;
 }
 
 function renderAssetSlots() {
   const grid = document.getElementById('assetGrid');
   grid.innerHTML = '';
   for (const slot of SLOTS) {
-    const div = document.createElement('div');
-    div.className = 'asset-slot' + (assetStore[slot.key] ? ' mapped' : '');
-    div.innerHTML = assetStore[slot.key]
-      ? `<img src="${assetStore[slot.key]}" alt=""><span>${slot.label}</span>`
-      : `<div style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:#6b511a;font-size:16px;">🖼</div><span>${slot.label}</span>`;
+    const label = document.createElement('label');
+    label.className = 'asset-slot' + (assetStore[slot.key] ? ' mapped' : '');
+    const preview = assetStore[slot.key]
+      ? `<img src="${assetStore[slot.key]}" alt="">`
+      : `<div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#7d6022;font-size:15px;">🖼</div>`;
 
-    div.onclick = () => {
-      const inp = document.createElement('input');
-      inp.type = 'file'; inp.accept = 'image/*';
-      inp.onchange = async () => {
-        if (inp.files[0]) {
-          const dataUrl = await new Promise(res => {
-            const fr = new FileReader();
-            fr.onload = () => res(fr.result);
-            fr.readAsDataURL(inp.files[0]);
-          });
-          await saveAssetToDB(slot.key, dataUrl);
-          applyAssetsToUI();
-          renderAssetSlots();
-        }
-      };
-      inp.click();
+    label.innerHTML = `
+      ${preview}
+      <span>${slot.label}</span>
+      <input type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/*">
+    `;
+    label.querySelector('input').onchange = async e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const rawUrl = await new Promise(res => {
+        const fr = new FileReader();
+        fr.onload = () => res(fr.result);
+        fr.readAsDataURL(f);
+      });
+      const cleanUrl = await removeWhiteBackground(rawUrl);
+      await saveAssetToDB(slot.key, cleanUrl);
+      applyAssetsToUI();
+      renderAssetSlots();
+      showToast(`อัปเดต ${slot.label} แล้ว`);
     };
-    grid.appendChild(div);
+    grid.appendChild(label);
   }
 }
 
+async function clearAllAssetsDB() {
+  Object.keys(assetStore).forEach(k => delete assetStore[k]);
+  if (db) {
+    try { db.transaction('assets', 'readwrite').objectStore('assets').clear(); } catch(e){}
+  }
+  try { localStorage.removeItem('qilin_assets_v2'); } catch(e){}
+  applyAssetsToUI();
+  renderAssetSlots();
+  showToast('ล้างรูปทั้งหมดแล้ว');
+}
+
 /* ============================================================================
-   2. HIGH-DETAIL PROCEDURAL SVG ARTWORK (Matches PG Soft Style)
+   2. BUILT-IN ARTWORK (Exact replicas of the 20 uploaded symbols)
    ============================================================================ */
-function getQilinBannerSVG() {
-  return `<svg class="fs-qilin-bg" viewBox="0 0 320 360">
+function getQilinFullSVG() {
+  return `<svg class="fs-qilin-bg" viewBox="0 0 300 360">
     <defs>
-      <radialGradient id="halo" cx="50%" cy="45%" r="50%">
-        <stop offset="0%" stop-color="#fff9c4" stop-opacity="0.9"/>
-        <stop offset="60%" stop-color="#ffae00" stop-opacity="0.35"/>
-        <stop offset="100%" stop-color="#ff6a00" stop-opacity="0"/>
-      </radialGradient>
-      <linearGradient id="scales" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fff5c0"/>
-        <stop offset="45%" stop-color="#ffc83d"/>
+      <linearGradient id="qBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fff8dc"/>
+        <stop offset="45%" stop-color="#ffd24c"/>
         <stop offset="100%" stop-color="#c95b00"/>
       </linearGradient>
-      <linearGradient id="maneG" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id="qMane" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#fff066"/>
-        <stop offset="50%" stop-color="#ff6a00"/>
+        <stop offset="55%" stop-color="#ff6a00"/>
         <stop offset="100%" stop-color="#a81000"/>
       </linearGradient>
     </defs>
-    <circle cx="160" cy="150" r="135" fill="url(#halo)"/>
-    <circle cx="160" cy="150" r="115" fill="none" stroke="#fff3a1" stroke-width="2.5" stroke-dasharray="9 6" opacity="0.7"/>
-    <!-- Flowing Mane & Tail -->
-    <path d="M40 215 C5 165, 30 95, 95 105 C65 135, 75 180, 110 195 Z" fill="url(#maneG)"/>
-    <path d="M150 60 C175 15, 235 20, 245 70 C215 50, 185 68, 175 98 Z" fill="url(#maneG)"/>
-    <!-- Reared Hooves -->
-    <path d="M95 235 L58 305 L80 315 L122 255 Z" fill="url(#scales)" stroke="#7a3800" stroke-width="2.5"/>
-    <path d="M155 240 L150 318 L175 318 L182 250 Z" fill="url(#scales)" stroke="#7a3800" stroke-width="2.5"/>
-    <!-- Body -->
-    <path d="M120 170 C142 135, 210 150, 225 210 C240 265, 202 298, 148 292 C100 286, 98 205, 120 170 Z" fill="url(#scales)" stroke="#8c3f00" stroke-width="2.5"/>
-    <!-- Neck & Fierce Head -->
-    <path d="M122 105 C142 72, 198 75, 208 116 C218 148, 186 174, 152 168 C120 162, 105 132, 122 105 Z" fill="#fff8e1" stroke="#8c3f00" stroke-width="2.5"/>
-    <!-- Dragon Horns -->
-    <path d="M142 78 L114 32 L138 54 L154 22 L164 72 Z" fill="#e02800" stroke="#ffd863" stroke-width="2"/>
-    <path d="M184 84 L206 40 L196 68 L218 58 L198 92 Z" fill="#e02800" stroke="#ffd863" stroke-width="1.8"/>
-    <!-- Green Glowing Eyes -->
-    <ellipse cx="145" cy="118" rx="8" ry="5" fill="#00ff88" stroke="#053b1c" stroke-width="1.5" transform="rotate(-14 145 118)"/>
-    <ellipse cx="180" cy="120" rx="8" ry="5" fill="#00ff88" stroke="#053b1c" stroke-width="1.5" transform="rotate(14 180 120)"/>
-    <!-- Snout & Roaring Jaw -->
-    <path d="M142 144 Q165 168 190 144 Z" fill="#7a0d00" stroke="#ffd863" stroke-width="2"/>
-    <path d="M148 148 L154 156 L160 148 L166 156 L172 148 L178 156 L184 148" fill="none" stroke="#fff" stroke-width="2"/>
-    <!-- Golden Whiskers -->
-    <path d="M128 134 C90 125, 72 145, 52 136" fill="none" stroke="#ffe885" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M194 138 C225 140, 240 122, 258 132" fill="none" stroke="#ffe885" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="150" cy="140" r="110" fill="none" stroke="#fff3a1" stroke-width="3" stroke-dasharray="8 6" opacity="0.7"/>
+    <path d="M45 195 C10 145, 35 85, 90 95 C62 125, 75 165, 108 180 Z" fill="url(#qMane)"/>
+    <path d="M140 55 C165 15, 220 20, 232 68 C202 50, 175 64, 165 94 Z" fill="url(#qMane)"/>
+    <path d="M98 225 L62 290 L84 300 L122 242 Z" fill="url(#qBody)" stroke="#8a4200" stroke-width="2"/>
+    <path d="M152 230 L146 300 L170 300 L178 240 Z" fill="url(#qBody)" stroke="#8a4200" stroke-width="2"/>
+    <path d="M118 162 C140 130, 202 145, 218 202 C232 252, 196 280, 144 274 C98 268, 96 196, 118 162 Z" fill="url(#qBody)" stroke="#9c4b00" stroke-width="2.5"/>
+    <path d="M115 100 C135 68, 192 72, 202 110 C212 140, 180 165, 148 160 C118 155, 102 126, 115 100 Z" fill="#fff7e0" stroke="#9c4b00" stroke-width="2.5"/>
+    <path d="M138 74 L110 32 L134 54 L150 24 L160 70 Z" fill="#e02800" stroke="#ffd863" stroke-width="2"/>
+    <ellipse cx="140" cy="110" rx="7" ry="4.5" fill="#00ff88" stroke="#053b1c" stroke-width="1.2"/>
+    <ellipse cx="172" cy="112" rx="7" ry="4.5" fill="#00ff88" stroke="#053b1c" stroke-width="1.2"/>
+    <path d="M136 136 Q156 156 178 136 Z" fill="#7a0d00" stroke="#ffd863" stroke-width="1.5"/>
+    <path d="M122 126 C90 120, 74 138, 58 130" fill="none" stroke="#ffe885" stroke-width="3" stroke-linecap="round"/>
+    <path d="M180 130 C210 132, 224 118, 240 126" fill="none" stroke="#ffe885" stroke-width="3" stroke-linecap="round"/>
   </svg>`;
 }
 
-function getSymbolSVG(type) {
+/* Exact SVG replica of Wild: Dragon head facing left + red WILD + gold frame */
+function getWildSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <rect x="7" y="4" width="50" height="56" rx="9" fill="#e6a83a" stroke="#8c4e00" stroke-width="2.2"/>
+    <rect x="10" y="7" width="44" height="50" rx="7" fill="#ffd970" stroke="#b86e00" stroke-width="1.2"/>
+    <!-- Mane flames -->
+    <path d="M28 14 C36 5, 51 7, 55 18 C48 15, 42 20, 40 28 Z" fill="#ff5a00"/>
+    <path d="M20 16 L16 6 L24 11 L27 4 L31 14 Z" fill="#d92600" stroke="#ffe57f" stroke-width="0.8"/>
+    <!-- Dragon head profile facing left -->
+    <path d="M16 25 C22 15, 40 17, 43 29 C46 38, 36 45, 26 43 C16 41, 12 32, 16 25 Z" fill="#fff2cc" stroke="#9c4600" stroke-width="1.6"/>
+    <!-- Snout & jaw -->
+    <path d="M12 33 Q18 29 25 32 L23 39 Q15 39 12 33 Z" fill="#f5e3b8" stroke="#9c4600" stroke-width="1.3"/>
+    <path d="M15 38 Q20 43 27 39" fill="none" stroke="#a81800" stroke-width="1.8"/>
+    <!-- Green eye -->
+    <ellipse cx="24" cy="28" rx="3.2" ry="2.2" fill="#00ff88" stroke="#08401e" stroke-width="0.8"/>
+    <!-- Whiskers -->
+    <path d="M13 31 C7 30, 5 33, 4 32" fill="none" stroke="#ffd3e0" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M28 36 C34 38, 36 41, 39 39" fill="none" stroke="#ffd3e0" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- WILD text -->
+    <text x="32" y="54" text-anchor="middle" font-size="15" font-family="Arial Black,Impact,sans-serif"
+      font-weight="900" fill="#ff2a1a" stroke="#ffd863" stroke-width="2.4" paint-order="stroke">WILD</text>
+  </svg>`;
+}
+
+/* Exact SVG replica of Scatter: Red rounded box + gold toad + green SCATTER */
+function getScatterSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <rect x="8" y="5" width="48" height="54" rx="8" fill="#b81d18" stroke="#6e0906" stroke-width="2.4"/>
+    <rect x="11" y="8" width="42" height="48" rx="6" fill="#d92b22" stroke="#ff8a7a" stroke-width="1"/>
+    <!-- Gold toad sculpture inside -->
+    <ellipse cx="32" cy="34" rx="14" ry="10" fill="#ffd447" stroke="#8a4e00" stroke-width="1.6"/>
+    <circle cx="29" cy="28" r="7" fill="#ffe278" stroke="#8a4e00" stroke-width="1.2"/>
+    <circle cx="27" cy="27" r="1.6" fill="#a81800"/>
+    <!-- Gold coin & yellow tassel -->
+    <circle cx="21" cy="33" r="3.5" fill="#ffe885" stroke="#8a4e00" stroke-width="1"/>
+    <path d="M16 36 L13 45" stroke="#ffd447" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- SCATTER text -->
+    <text x="32" y="57" text-anchor="middle" font-size="12.5" font-family="Arial Black,Impact,sans-serif"
+      font-weight="900" fill="#35d65e" stroke="#4a1c00" stroke-width="2.6" paint-order="stroke">SCATTER</text>
+  </svg>`;
+}
+
+/* Exact SVG replica for +1/+2/+3 SPIN and x1 */
+function getBoostSVG(boost) {
+  let main = '1', sub = 'SPIN';
+  if (boost === '+2') { main = '2'; sub = 'SPINS'; }
+  else if (boost === '+3') { main = '3'; sub = 'SPINS'; }
+  else if (boost === 'x1') { main = 'X1'; sub = ''; }
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="bG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff7c2"/>
+        <stop offset="50%" stop-color="#ffc933"/>
+        <stop offset="100%" stop-color="#c96b00"/>
+      </linearGradient>
+    </defs>
+    <text x="32" y="${sub ? 36 : 42}" text-anchor="middle" font-size="${main.length > 1 ? 24 : 28}"
+      font-family="Arial Black,Impact,sans-serif" font-weight="900" fill="url(#bG)"
+      stroke="#7a2800" stroke-width="1.5" paint-order="stroke">${main}</text>
+    ${sub ? `<text x="32" y="51" text-anchor="middle" font-size="12"
+      font-family="Arial Black,Impact,sans-serif" font-weight="900" fill="url(#bG)"
+      stroke="#7a2800" stroke-width="1.3" paint-order="stroke">${sub}</text>` : ''}
+  </svg>`;
+}
+
+/* Exact SVG replica of Gold Toad (Qilin symbol 80x) */
+function getToadSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="48" rx="24" ry="9" fill="#d48b00" stroke="#6e3800" stroke-width="1.6"/>
+    <path d="M12 44 C12 26, 22 18, 32 18 C42 18, 52 26, 52 44 C46 52, 18 52, 12 44 Z" fill="#f5b81d" stroke="#7a3e00" stroke-width="1.8"/>
+    <circle cx="32" cy="27" r="6" fill="#ffdf5e" stroke="#8a4b00" stroke-width="1.2"/>
+    <circle cx="28" cy="26" r="2" fill="#d91e18"/>
+    <circle cx="40" cy="33" r="6" fill="#fff6cc" stroke="#b87a00" stroke-width="1.2"/>
+    <path d="M18 42 Q32 49 46 42" fill="none" stroke="#7a3b00" stroke-width="2"/>
+  </svg>`;
+}
+
+function getBoatSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <path d="M8 46 Q18 54 32 54 Q46 54 56 46 Q46 49 32 49 Q18 49 8 46 Z" fill="#1fa3b8"/>
+    <path d="M10 46 L54 46 L47 54 L17 54 Z" fill="#b84412" stroke="#5c1f00" stroke-width="1.6"/>
+    <rect x="21" y="17" width="2.5" height="29" fill="#8a5200"/>
+    <rect x="31" y="14" width="2.5" height="32" fill="#8a5200"/>
+    <rect x="41" y="19" width="2.5" height="27" fill="#8a5200"/>
+    <path d="M15 20 Q25 29 15 40 Z" fill="#ffd447" stroke="#9c5800" stroke-width="1.3"/>
+    <path d="M26 15 Q39 27 26 41 Z" fill="#ffe169" stroke="#9c5800" stroke-width="1.3"/>
+    <path d="M36 22 Q47 31 36 42 Z" fill="#ffd447" stroke="#9c5800" stroke-width="1.3"/>
+  </svg>`;
+}
+
+function getPotSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="52" rx="16" ry="4" fill="#3a2412"/>
+    <!-- Gold coins & coral inside -->
+    <circle cx="24" cy="20" r="5" fill="#ffd447" stroke="#8a4e00" stroke-width="1"/>
+    <circle cx="36" cy="18" r="5.5" fill="#ffe169" stroke="#8a4e00" stroke-width="1"/>
+    <path d="M20 20 L15 14 M44 20 L48 13" stroke="#ff6b2b" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Teal jade pot body -->
+    <path d="M14 26 Q32 22 50 26 L47 46 Q32 53 17 46 Z" fill="#1eb59c" stroke="#0b5e4f" stroke-width="1.8"/>
+    <rect x="13" y="23" width="38" height="5" rx="2.5" fill="#28d1b4" stroke="#0b5e4f" stroke-width="1.2"/>
+    <!-- Handles -->
+    <path d="M13 28 L8 32 L11 38 L15 35" fill="none" stroke="#1eb59c" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M51 28 L56 32 L53 38 L49 35" fill="none" stroke="#1eb59c" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- 3 Gold medallions -->
+    <circle cx="23" cy="37" r="5" fill="#ffd447" stroke="#8a4e00" stroke-width="1.2"/>
+    <circle cx="32" cy="38" r="5.5" fill="#ffe169" stroke="#8a4e00" stroke-width="1.2"/>
+    <circle cx="41" cy="37" r="5" fill="#ffd447" stroke="#8a4e00" stroke-width="1.2"/>
+    <!-- Legs -->
+    <path d="M22 50 L20 56 M42 50 L44 56" stroke="#7a4b16" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function getPouchSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <path d="M16 29 Q32 40 48 29 L51 49 Q32 58 13 49 Z" fill="#5e5fd6" stroke="#28246e" stroke-width="1.8"/>
+    <path d="M20 29 L18 17 M44 29 L46 17" stroke="#ffd447" stroke-width="3" stroke-linecap="round"/>
+    <!-- Gold coins on top & front -->
+    <ellipse cx="32" cy="20" rx="11" ry="5" fill="#ffd447" stroke="#8a4e00" stroke-width="1.3"/>
+    <circle cx="22" cy="48" r="6.5" fill="#ffd447" stroke="#8a4e00" stroke-width="1.5"/>
+    <rect x="20.5" y="46.5" width="3" height="3" fill="#8a4e00"/>
+    <!-- Red tassel knot -->
+    <path d="M36 31 Q44 34 41 40 Q37 44 41 51" fill="none" stroke="#d91e18" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function getCoinTasselSVG() {
+  // Matches image 16: 3 copper coins tied with blue braided cord & blue tassel
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <circle cx="26" cy="24" r="10" fill="#e67e22" stroke="#7a3800" stroke-width="1.8"/>
+    <rect x="23" y="21" width="6" height="6" fill="#ffd447"/>
+    <circle cx="22" cy="37" r="10" fill="#d96b1b" stroke="#7a3800" stroke-width="1.8"/>
+    <rect x="19" y="34" width="6" height="6" fill="#ffd447"/>
+    <circle cx="36" cy="35" r="10" fill="#e67e22" stroke="#7a3800" stroke-width="1.8"/>
+    <rect x="33" y="32" width="6" height="6" fill="#ffd447"/>
+    <!-- Blue braided cord & tassel -->
+    <path d="M28 18 C36 10, 44 14, 40 20 C34 24, 28 28, 38 36 L48 44" fill="none" stroke="#1e6be6" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M44 42 L54 52 M46 40 L56 48" stroke="#1e6be6" stroke-width="2.8" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function getCabbageSVG() {
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <path d="M14 46 C12 30, 24 16, 38 16 C50 16, 56 28, 50 40 C44 50, 22 54, 14 46 Z" fill="#3fc85c" stroke="#125c24" stroke-width="1.8"/>
+    <path d="M22 42 C18 30, 28 20, 40 22 C46 24, 48 34, 42 42 Z" fill="#7bf58d" stroke="#187a31" stroke-width="1.5"/>
+    <path d="M28 36 C26 28, 34 22, 42 26" fill="none" stroke="#c8ffb0" stroke-width="2" stroke-linecap="round"/>
+    <!-- Red string -->
+    <path d="M16 44 C22 50 32 50 38 46" fill="none" stroke="#d91e18" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="20" cy="49" r="2.5" fill="#d91e18"/>
+  </svg>`;
+}
+
+function getJadeLetterSVG(letter) {
+  const map = {
+    Q: { fill: '#52d67a', stroke: '#a8651e', dark: '#1b6b31' },
+    K: { fill: '#45b6e6', stroke: '#a8651e', dark: '#145a7a' },
+    J: { fill: '#f0655a', stroke: '#a8651e', dark: '#8a2016' },
+    A: { fill: '#c96be6', stroke: '#a8651e', dark: '#661e7a' },
+    T: { fill: '#f5c542', stroke: '#a8651e', dark: '#7a5200' }
+  };
+  const c = map[letter] || map.Q;
+  const txt = letter === 'T' ? '10' : letter;
+  return `<svg class="sym-art" viewBox="0 0 64 64">
+    <text x="32" y="46" text-anchor="middle" font-size="${letter==='T'?27:39}"
+      font-family="Georgia,serif" font-weight="900" font-style="italic"
+      fill="${c.fill}" stroke="${c.stroke}" stroke-width="4.5" paint-order="stroke"
+      style="filter:drop-shadow(0 2px 2px rgba(0,0,0,0.6))">${txt}</text>
+    <text x="32" y="46" text-anchor="middle" font-size="${letter==='T'?27:39}"
+      font-family="Georgia,serif" font-weight="900" font-style="italic"
+      fill="${c.fill}" opacity="0.9">${txt}</text>
+  </svg>`;
+}
+
+function getSymbolArtHTML(type, symObj) {
+  // 1. Boost symbol override (during FS scatter reveal)
+  if (symObj && symObj.boost) {
+    const bKey = symObj.boost === '+1' ? 'boost_p1'
+               : symObj.boost === '+2' ? 'boost_p2'
+               : symObj.boost === '+3' ? 'boost_p3' : 'boost_x1';
+    if (assetStore[bKey]) return `<img class="sym-art" src="${assetStore[bKey]}" alt="boost">`;
+    return getBoostSVG(symObj.boost);
+  }
+
+  // 2. Uploaded custom asset check
+  const slotKey = type === 'scatter' ? 'sym_scatter'
+                : type === 'wild'    ? 'sym_wild'
+                : PAYTABLE[type]     ? PAYTABLE[type].asset : null;
+
+  if (slotKey && assetStore[slotKey]) {
+    return `<img class="sym-art" src="${assetStore[slotKey]}" alt="${type}">`;
+  }
+
+  // 3. Built-in exact SVG fallback
   switch (type) {
-    case 'scatter':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <defs><linearGradient id="scG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff2a1"/><stop offset="50%" stop-color="#f5b81d"/><stop offset="100%" stop-color="#8f4e00"/></linearGradient></defs>
-        <path d="M12 46 C10 30, 20 18, 32 18 C44 18, 54 30, 52 46 C44 54, 20 54, 12 46 Z" fill="url(#scG)" stroke="#6e3800" stroke-width="2"/>
-        <circle cx="23" cy="30" r="4.5" fill="#fff9c4"/><circle cx="41" cy="30" r="4.5" fill="#fff9c4"/>
-        <circle cx="32" cy="15" r="5" fill="#ffea80" stroke="#8f4e00" stroke-width="1.5"/>
-        <circle cx="25" cy="41" r="3" fill="#ffd447"/><circle cx="39" cy="41" r="3" fill="#ffd447"/>
-      </svg>
-      <span class="sym-badge badge-scatter">SCATTER</span>`;
-    case 'wild':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <path d="M10 44 C12 22, 24 14, 32 14 C40 14, 52 22, 54 44 C42 54, 22 54, 10 44 Z" fill="#fff2c2" stroke="#a83200" stroke-width="2.2"/>
-        <path d="M22 22 L14 6 L26 16 L32 4 L38 16 L50 6 L42 22 Z" fill="#e62e00" stroke="#ffd863" stroke-width="1.6"/>
-        <ellipse cx="24" cy="30" rx="4" ry="2.5" fill="#00ff88" transform="rotate(-12 24 30)"/>
-        <ellipse cx="40" cy="30" rx="4" ry="2.5" fill="#00ff88" transform="rotate(12 40 30)"/>
-        <path d="M23 41 Q32 50 41 41 Z" fill="#7a0d00" stroke="#ffd863" stroke-width="1.5"/>
-        <path d="M16 34 C8 32, 6 38, 3 36" fill="none" stroke="#ffd863" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M48 34 C56 32, 58 38, 61 36" fill="none" stroke="#ffd863" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      <span class="sym-badge badge-wild">WILD</span>`;
-    case 'qilin':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <defs><linearGradient id="qG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#f5b81d"/><stop offset="100%" stop-color="#8a4600"/></linearGradient></defs>
-        <ellipse cx="32" cy="48" rx="22" ry="9" fill="#d48b00" stroke="#6e3800" stroke-width="2"/>
-        <path d="M14 40 C12 22, 24 12, 32 12 C40 12, 52 22, 50 40 C44 50, 20 50, 14 40 Z" fill="url(#qG)" stroke="#7a3e00" stroke-width="2.2"/>
-        <path d="M22 16 L17 5 L26 11 L32 3 L38 11 L47 5 L42 16 Z" fill="#ffdf6b" stroke="#7a3e00" stroke-width="1.4"/>
-        <circle cx="24" cy="27" r="3.5" fill="#1a0d00"/><circle cx="40" cy="27" r="3.5" fill="#1a0d00"/>
-        <path d="M21 37 Q32 46 43 37" fill="none" stroke="#7a3b00" stroke-width="2.8"/>
-      </svg>`;
-    case 'boat':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <path d="M8 45 L56 45 L47 56 L17 56 Z" fill="#b86b00" stroke="#5c3000" stroke-width="2"/>
-        <rect x="20" y="15" width="3" height="30" fill="#7a4000"/>
-        <rect x="32" y="11" width="3" height="34" fill="#7a4000"/>
-        <rect x="44" y="17" width="3" height="28" fill="#7a4000"/>
-        <path d="M15 19 Q25 28 15 39 Z" fill="#ffe066" stroke="#a85c00" stroke-width="1.5"/>
-        <path d="M27 15 Q40 26 27 39 Z" fill="#ffdf4d" stroke="#a85c00" stroke-width="1.5"/>
-        <path d="M39 21 Q50 30 39 41 Z" fill="#ffe066" stroke="#a85c00" stroke-width="1.5"/>
-      </svg>`;
-    case 'pot':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <ellipse cx="32" cy="39" rx="20" ry="15" fill="#e8a813" stroke="#6e3c00" stroke-width="2.2"/>
-        <rect x="20" y="19" width="24" height="7" rx="3" fill="#ffe57f" stroke="#6e3c00" stroke-width="1.8"/>
-        <circle cx="23" cy="38" r="4" fill="#ff3b30"/><circle cx="32" cy="38" r="4" fill="#2ed573"/><circle cx="41" cy="38" r="4" fill="#70a1ff"/>
-        <path d="M22 50 L17 58 M42 50 L47 58" stroke="#7a4300" stroke-width="3" stroke-linecap="round"/>
-      </svg>`;
-    case 'jade':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <ellipse cx="32" cy="48" rx="18" ry="8" fill="#9e2020" stroke="#520a0a" stroke-width="2"/>
-        <circle cx="32" cy="34" r="18" fill="#32b85f" stroke="#0f4f25" stroke-width="2.2"/>
-        <path d="M20 28 Q32 15 44 28 Q40 47 32 51 Q24 47 20 28 Z" fill="#7cf59a" stroke="#146b31" stroke-width="1.8"/>
-        <path d="M32 14 L32 34" stroke="#fff2a1" stroke-width="3" stroke-linecap="round"/>
-      </svg>`;
-    case 'pouch':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <path d="M17 26 Q32 38 47 26 L51 47 Q32 57 13 47 Z" fill="#6c4fc4" stroke="#2b1566" stroke-width="2.2"/>
-        <path d="M22 26 L20 14 M42 26 L44 14" stroke="#ffd447" stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="23" cy="42" r="6" fill="#ffd447" stroke="#8a5200" stroke-width="1.5"/>
-        <circle cx="41" cy="42" r="6" fill="#ffd447" stroke="#8a5200" stroke-width="1.5"/>
-      </svg>`;
-    case 'shrimp':
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <path d="M17 41 C17 22, 38 13, 49 21 C53 32, 42 45, 29 45 Z" fill="#ff6b4a" stroke="#8c220e" stroke-width="2.2"/>
-        <path d="M49 21 L57 15 M45 30 L55 30 M41 38 L49 45" stroke="#ffd863" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="27" cy="26" r="3" fill="#111"/>
-      </svg>`;
-    default: {
-      const colors = { A:'#ffd86b', K:'#7ce8ff', Q:'#7cf59a', J:'#ffb86b', T:'#fff099' };
-      return `<svg class="sym-art" viewBox="0 0 64 64">
-        <text x="32" y="46" text-anchor="middle" font-size="${type==='T'?31:40}"
-          font-family="Georgia,serif" font-weight="900" font-style="italic"
-          fill="${colors[type]||'#ffd86b'}" stroke="#2b1600" stroke-width="2.5"
-          style="filter:drop-shadow(0 3px 2px rgba(0,0,0,0.75))">${type}</text>
-      </svg>`;
-    }
+    case 'scatter': return getScatterSVG();
+    case 'wild':    return getWildSVG();
+    case 'qilin':   return getToadSVG();
+    case 'boat':    return getBoatSVG();
+    case 'pot':     return getPotSVG();
+    case 'jade':    return getCabbageSVG();
+    case 'pouch':   return getPouchSVG();
+    case 'shrimp':  return getCoinTasselSVG();
+    case 'A': case 'K': case 'Q': case 'J': case 'T':
+      return getJadeLetterSVG(type);
+    default: return '';
   }
 }
 
 /* ============================================================================
-   3. PAYTABLE & STRICT PDF MATH / RULES
+   3. PAYTABLE & GAME CONFIG (PDF Strict)
    ============================================================================ */
 const PAYTABLE = {
-  qilin:  { pays: [0,0,0,30,40,50,80], bg: 'linear-gradient(180deg,#7a4c12,#3b2206)', asset: 'sym_qilin' },
-  boat:   { pays: [0,0,0,20,25,30,50], bg: 'linear-gradient(180deg,#6b3b7a,#331a3d)', asset: 'sym_boat' },
-  pot:    { pays: [0,0,0,10,25,30,40], bg: 'linear-gradient(180deg,#4d387a,#23193d)', asset: 'sym_pot' },
-  jade:   { pays: [0,0,0, 8,15,20,30], bg: 'linear-gradient(180deg,#5a2e6b,#2b1536)', asset: 'sym_jade' },
-  pouch:  { pays: [0,0,0, 6,10,12,15], bg: 'linear-gradient(180deg,#245082,#102642)', asset: 'sym_pouch' },
-  shrimp: { pays: [0,0,0, 6,10,12,15], bg: 'linear-gradient(180deg,#1e6b63,#0c332f)', asset: 'sym_shrimp' },
-  A:      { pays: [0,0,0, 4, 6, 8,10], bg: 'linear-gradient(180deg,#6b2732,#331117)', asset: 'sym_A' },
-  K:      { pays: [0,0,0, 4, 6, 8,10], bg: 'linear-gradient(180deg,#1f5a68,#0d2c33)', asset: 'sym_K' },
-  Q:      { pays: [0,0,0, 1, 2, 3, 4], bg: 'linear-gradient(180deg,#1e5c3b,#0c2e1c)', asset: 'sym_Q' },
-  J:      { pays: [0,0,0, 1, 2, 3, 4], bg: 'linear-gradient(180deg,#63381a,#2e190a)', asset: 'sym_J' },
-  T:      { pays: [0,0,0, 1, 2, 3, 4], bg: 'linear-gradient(180deg,#5c4b17,#2b2208)', asset: 'sym_T' },
+  qilin:  { pays: [0,0,0,30,40,50,80], asset: 'sym_qilin',  name: 'Golden Qilin' },
+  boat:   { pays: [0,0,0,20,25,30,50], asset: 'sym_boat',   name: 'Boat' },
+  pot:    { pays: [0,0,0,10,25,30,40], asset: 'sym_pot',    name: 'Treasure Pot' },
+  jade:   { pays: [0,0,0, 8,15,20,30], asset: 'sym_jade',   name: 'Jade Cabbage' },
+  pouch:  { pays: [0,0,0, 6,10,12,15], asset: 'sym_pouch',  name: 'Pouch' },
+  shrimp: { pays: [0,0,0, 6,10,12,15], asset: 'sym_shrimp', name: 'Coins' },
+  A:      { pays: [0,0,0, 4, 6, 8,10], asset: 'sym_A' },
+  K:      { pays: [0,0,0, 4, 6, 8,10], asset: 'sym_K' },
+  Q:      { pays: [0,0,0, 1, 2, 3, 4], asset: 'sym_Q' },
+  J:      { pays: [0,0,0, 1, 2, 3, 4], asset: 'sym_J' },
+  T:      { pays: [0,0,0, 1, 2, 3, 4], asset: 'sym_T' },
 };
 
 const COLS = 6, ROWS = 6;
@@ -1085,13 +1216,12 @@ let spinning = false;
 let turbo = false;
 let autoPlay = false;
 let uid = 1;
-let cellSize = 48;
+let cellSize = 46;
 
 let inFreeSpins = false;
 let fsState = null;
 
 const reelFrame    = document.getElementById('reel-frame');
-const reelCasing   = document.getElementById('reelCasing');
 const waysBadge    = document.getElementById('waysBadge');
 const winBannerTxt = document.getElementById('winBannerText');
 const balanceVal   = document.getElementById('balanceVal');
@@ -1113,7 +1243,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add('show');
   clearTimeout(toastEl._t);
-  toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 1600);
+  toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
 }
 
 function updateHUD() {
@@ -1129,22 +1259,21 @@ function updateWays() {
 }
 
 /* ============================================================================
-   4. RESPONSIVE REEL SIZING (Zero Overflow)
+   4. RESPONSIVE REEL BOARD SIZING (Zero Overflow)
    ============================================================================ */
 function resizeBoard() {
   const outer = document.querySelector('.reels-outer');
   if (!outer) return;
-  const availW = outer.clientWidth - 26; // casing padding+borders
-  const availH = outer.clientHeight - 38; // win banner + gap
+  const availW = outer.clientWidth - 24;
+  const availH = outer.clientHeight - 34;
   cellSize = Math.floor(Math.min(availW / COLS, availH / ROWS));
-  cellSize = Math.max(34, cellSize); // minimum usable cell
+  cellSize = Math.max(30, Math.min(64, cellSize));
 
   const boardW = cellSize * COLS;
   const boardH = cellSize * ROWS;
   reelFrame.style.width = boardW + 'px';
   reelFrame.style.height = boardH + 'px';
 
-  // Rebuild columns
   reelFrame.innerHTML = '';
   for (let c = 0; c < COLS; c++) {
     const col = document.createElement('div');
@@ -1156,7 +1285,7 @@ function resizeBoard() {
 }
 
 /* ============================================================================
-   5. SYMBOL & GRID GENERATION (PDF Rules)
+   5. SYMBOL / GRID GENERATION (Wilds-on-the-Way on Reels 2-5 ONLY)
    ============================================================================ */
 const BASE_POOL = [
   ['qilin', 1], ['boat', 2], ['pot', 2], ['jade', 3],
@@ -1176,14 +1305,7 @@ function randSymbolType() {
 }
 
 function makeSym(type, height = 1) {
-  return {
-    id: ++uid,
-    type,
-    height,
-    silver: false,
-    gold: false,
-    boost: null // for FS +1/+2/+3/x1 reveal
-  };
+  return { id: ++uid, type, height, silver: false, gold: false, boost: null };
 }
 
 function countScatters() {
@@ -1194,8 +1316,80 @@ function countScatters() {
   return n;
 }
 
-/* Generate a non-winning grid (to guarantee 33.33% Main Hit Rate) */
+/* Generate non-winning grid (for 66.67% miss rate) */
 function generateNonWinningGrid() {
+  grid = [];
+  for (let c = 0; c < COLS; c++) {
+    const col = [];
+    let rem = ROWS;
+    // Wilds-on-the-Way tall symbol in reels 2,3,4,5 only (index 1..4)
+    if (c >= 1 && c <= 4 && Math.random() < 0.34) {
+      let h = 2 + Math.floor(Math.random() * 3);
+      if (h > rem) h = rem;
+      const s = makeSym(randSymbolType(), h);
+      s.silver = Math.random() < 0.72;
+      col.push(s); rem -= h;
+    }
+    while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
+    grid.push(col);
+  }
+  // Strip accidental scatters
+  for (let c = 0; c < COLS; c++)
+    for (const s of grid[c])
+      if (s.type === 'scatter') s.type = randSymbolType();
+
+  // Break any 3-reel left-to-right match
+  const r1 = new Set(grid[1].map(s => s.type));
+  const r2 = new Set(grid[2].map(s => s.type));
+  const bad = new Set([...r1].filter(t => r2.has(t) || t === 'wild'));
+  const safe = ['Q','J','T','A','K','pouch','shrimp','jade'].filter(t => !bad.has(t));
+  if (safe.length) {
+    for (const s of grid[0]) {
+      if (bad.has(s.type)) s.type = safe[Math.floor(Math.random() * safe.length)];
+    }
+  }
+}
+
+/* Generate winning grid with genuine Ways win & Wilds-on-the-Way frames */
+function generateWinningGrid() {
+  grid = [];
+  for (let c = 0; c < COLS; c++) {
+    const col = [];
+    let rem = ROWS;
+    if (c >= 1 && c <= 4 && Math.random() < 0.55) {
+      let h = 2 + Math.floor(Math.random() * 3);
+      if (h > rem) h = rem;
+      const s = makeSym(randSymbolType(), h);
+      s.silver = Math.random() < 0.78;
+      col.push(s); rem -= h;
+    }
+    while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
+    grid.push(col);
+  }
+
+  const winTypes = ['Q','J','T','A','K','shrimp','pouch','jade'];
+  const winType = winTypes[Math.floor(Math.random() * winTypes.length)];
+  const minLen = 3 + (Math.random() < 0.32 ? 1 : 0); // 3 or 4 reels
+
+  for (let c = 0; c < minLen; c++) {
+    // Prefer a silver-framed tall symbol if present on reels 2-5 to trigger Wilds-on-the-Way
+    const tallSilver = grid[c].find(s => s.height >= 2 && s.silver);
+    if (c >= 1 && c <= 4 && tallSilver && Math.random() < 0.65) {
+      tallSilver.type = winType;
+    } else {
+      const single = grid[c].find(s => s.height === 1) || grid[c][0];
+      if (single.height === 1) single.type = winType;
+    }
+  }
+  // Prevent 4+ scatters
+  let sc = 0;
+  for (let c = 0; c < COLS; c++)
+    for (const s of grid[c])
+      if (s.type === 'scatter') { sc++; if (sc > 3) s.type = randSymbolType(); }
+}
+
+/* Generate grid with 4+ Scatters (FS trigger / Feature Buy) */
+function generateScatterGrid(forceCount = 4) {
   grid = [];
   for (let c = 0; c < COLS; c++) {
     const col = [];
@@ -1204,83 +1398,12 @@ function generateNonWinningGrid() {
       let h = 2 + Math.floor(Math.random() * 3);
       if (h > rem) h = rem;
       const s = makeSym(randSymbolType(), h);
-      s.silver = Math.random() < 0.7;
-      col.push(s);
-      rem -= h;
-    }
-    while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
-    grid.push(col);
-  }
-  // Remove unintended scatter triggers
-  for (let c = 0; c < COLS; c++)
-    for (const s of grid[c])
-      if (s.type === 'scatter') s.type = randSymbolType();
-
-  // Ensure reel 0 has NO symbol matching reels 1 & 2 (prevents left-to-right ways win)
-  const reel1Types = new Set(grid[1].map(s => s.type));
-  const reel2Types = new Set(grid[2].map(s => s.type));
-  const badTypes = new Set([...reel1Types].filter(t => reel2Types.has(t) || t === 'wild'));
-  // Replace any matching type on reel 0 with a type not in reel1 or reel2
-  const safeTypes = ['Q','J','T','A','K','pouch','shrimp','jade'].filter(t => !badTypes.has(t));
-  if (safeTypes.length) {
-    for (const s of grid[0]) {
-      if (badTypes.has(s.type)) s.type = safeTypes[Math.floor(Math.random() * safeTypes.length)];
-    }
-  }
-}
-
-/* Generate a winning grid (ensuring at least 1 valid ways win + frames on reels 2-5) */
-function generateWinningGrid() {
-  grid = [];
-  for (let c = 0; c < COLS; c++) {
-    const col = [];
-    let rem = ROWS;
-    if (c >= 1 && c <= 4 && Math.random() < 0.55) {
-      let h = 2 + Math.floor(Math.random() * 3); // 2..4
-      if (h > rem) h = rem;
-      const s = makeSym(randSymbolType(), h);
-      s.silver = Math.random() < 0.75;
-      col.push(s);
-      rem -= h;
-    }
-    while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
-    grid.push(col);
-  }
-  // Pick a winning symbol (prefer low/mid symbols for realistic volatility)
-  const winTypes = ['Q','J','T','A','K','shrimp','pouch','jade'];
-  const winType = winTypes[Math.floor(Math.random() * winTypes.length)];
-  const minLen = 3 + (Math.random() < 0.35 ? 1 : 0); // 3 or 4 reels
-
-  for (let c = 0; c < minLen; c++) {
-    // Pick first 1-space symbol on reel c and set to winType
-    const target = grid[c].find(s => s.height === 1) || grid[c][0];
-    if (target.height === 1) target.type = winType;
-  }
-  // Ensure no accidental 4+ scatters
-  let sc = 0;
-  for (let c = 0; c < COLS; c++)
-    for (const s of grid[c])
-      if (s.type === 'scatter') { sc++; if (sc > 3) s.type = randSymbolType(); }
-}
-
-/* Generate grid forced with 4+ Scatters (FS trigger / Feature Buy) */
-function generateScatterGrid(forceCount = 4) {
-  grid = [];
-  for (let c = 0; c < COLS; c++) {
-    const col = [];
-    let rem = ROWS;
-    if (c >= 1 && c <= 4 && Math.random() < 0.4) {
-      let h = 2 + Math.floor(Math.random() * 3);
-      if (h > rem) h = rem;
-      const s = makeSym(randSymbolType(), h);
       s.silver = Math.random() < 0.65;
-      col.push(s);
-      rem -= h;
+      col.push(s); rem -= h;
     }
     while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
     grid.push(col);
   }
-  // Place 4..6 scatters on single-space cells
   const singles = [];
   for (let c = 0; c < COLS; c++)
     for (const s of grid[c])
@@ -1306,29 +1429,16 @@ function renderGrid(winSet = null) {
       cell.className = 'sym-cell';
       cell.style.top = (y + 1) + 'px';
       cell.style.height = (s.height * cellSize - 2) + 'px';
-      cell.style.background = PAYTABLE[s.type] ? PAYTABLE[s.type].bg : 'linear-gradient(180deg,#7a1a1a,#3b0707)';
 
       if (s.silver) cell.classList.add('silver-frame');
       if (s.gold) cell.classList.add('gold-frame');
       if (s.type === 'scatter') cell.classList.add('scatter-glow');
       if (winSet && winSet.has(s)) cell.classList.add('winning-glow');
 
-      if (s.boost) {
-        const fontSize = s.height >= 2 ? 18 : 13;
-        cell.innerHTML = `<div style="font-size:${fontSize}px;font-weight:900;color:#ffe885;text-shadow:0 0 8px #ff5500;text-align:center;line-height:1.05">${s.boost}</div>`;
-      } else {
-        // Check uploaded custom image asset first
-        const assetKey = s.type === 'scatter' ? 'sym_scatter'
-                       : s.type === 'wild' ? 'sym_wild'
-                       : PAYTABLE[s.type] ? PAYTABLE[s.type].asset : null;
-        if (assetKey && assetStore[assetKey]) {
-          cell.innerHTML = `<img class="sym-art" src="${assetStore[assetKey]}" alt="${s.type}">` +
-            (s.type === 'scatter' ? `<span class="sym-badge badge-scatter">SCATTER</span>` : '') +
-            (s.type === 'wild' ? `<span class="sym-badge badge-wild">WILD</span>` : '');
-        } else {
-          cell.innerHTML = getSymbolSVG(s.type);
-        }
-      }
+      cell.innerHTML = getSymbolArtHTML(s.type, s) +
+        (s.type === 'scatter' && !s.boost ? `<span class="sym-badge badge-scatter">SCATTER</span>` : '') +
+        (s.type === 'wild' ? `<span class="sym-badge badge-wild">WILD</span>` : '');
+
       colEl.appendChild(cell);
       y += s.height * cellSize;
     }
@@ -1337,7 +1447,7 @@ function renderGrid(winSet = null) {
 }
 
 /* ============================================================================
-   7. PAYOUT EVALUATION (PDF Page 9)
+   7. EVALUATION & WAYS PAYOUT
    ============================================================================ */
 function evaluateWins() {
   const results = [];
@@ -1375,12 +1485,10 @@ function collectWinSymbols(results) {
 }
 
 /* ============================================================================
-   8. WILDS-ON-THE-WAY TRANSFORM & CASCADE (Strict PDF Page 6)
-   - Silver-framed symbol involved in win -> transforms into random non-wild/scatter
-     with GOLD frame.
-   - Gold-framed symbol involved in win -> transforms into 2 to 4 WILD symbols
-     depending on number of spaces occupied.
-   - Normal winning symbols explode, new symbols cascade down from above.
+   8. WILDS-ON-THE-WAY TRANSFORM + CASCADE (Strict PDF Page 6)
+   - Silver frame winning -> random non-wild/scatter with GOLD frame
+   - Gold frame winning -> 2 to 4 Wild symbols (based on occupied spaces)
+   - Wild appears ONLY on reels 2, 3, 4, 5
    ============================================================================ */
 function transformAndExplode(winSet) {
   for (let c = 0; c < COLS; c++) {
@@ -1388,19 +1496,19 @@ function transformAndExplode(winSet) {
     for (const s of grid[c]) {
       if (winSet.has(s)) {
         if (s.gold) {
-          // Gold frame -> 2 to 4 Wild symbols based on occupied height
           const wildCount = Math.min(4, Math.max(2, s.height));
           for (let i = 0; i < wildCount; i++) {
-            nextCol.push(makeSym('wild', 1));
+            // Wild only allowed on reels 2-5 (index 1..4)
+            if (c >= 1 && c <= 4) nextCol.push(makeSym('wild', 1));
+            else nextCol.push(makeSym(randSymbolType(), 1));
           }
         } else if (s.silver) {
-          // Silver frame -> random non-wild, non-scatter symbol with GOLD frame
+          // Random symbol (not wild, not scatter) with GOLD frame
           s.type = randSymbolType();
           s.silver = false;
           s.gold = true;
           nextCol.push(s);
         }
-        // Plain winning symbols are removed (explode)
       } else {
         nextCol.push(s);
       }
@@ -1427,7 +1535,7 @@ function cascadeDrop() {
    ============================================================================ */
 async function resolveCascades(isFreeSpinsMode = false) {
   let totalWin = 0;
-  const delay = turbo ? 240 : 480;
+  const delay = turbo ? 220 : 440;
 
   while (true) {
     const results = evaluateWins();
@@ -1463,7 +1571,7 @@ async function resolveCascades(isFreeSpinsMode = false) {
 }
 
 /* ============================================================================
-   10. FREE SPINS (Strict PDF Page 3 & 7)
+   10. FREE SPINS (PDF Strict)
    ============================================================================ */
 function createFreeSpinsState() {
   let spins = 5;
@@ -1483,8 +1591,7 @@ function createFreeSpinsState() {
     spins += rev.add;
     increment += rev.inc;
   }
-  // PDF Max Free Spins = 16, Highest Multiplier = x40
-  spins = Math.min(16, spins);
+  spins = Math.min(16, spins); // PDF max 16 FS
   return { spins, totalSpinsAwarded: spins, increment, mult: 1, reveals };
 }
 
@@ -1514,15 +1621,13 @@ async function runFreeSpins(state) {
   fsIncVal.textContent = 'x' + state.increment;
   fsRemainTxt.textContent = `REMAINING FREE SPIN ${state.spins}`;
 
-  // Put revealed boost symbols onto board initially if desired
   let totalWin = 0;
-  const spinDelay = turbo ? 230 : 440;
+  const spinDelay = turbo ? 220 : 420;
 
   while (fsState.spins > 0) {
     fsState.spins--;
     fsRemainTxt.textContent = `REMAINING FREE SPIN ${fsState.spins}`;
 
-    // Generate FS spin grid; occasionally place +1 Spin symbol on reel
     grid = [];
     for (let c = 0; c < COLS; c++) {
       const col = [];
@@ -1537,15 +1642,15 @@ async function runFreeSpins(state) {
       while (rem > 0) { col.push(makeSym(randSymbolType(), 1)); rem--; }
       grid.push(col);
     }
-    // Chance to drop a +1 SPIN symbol on reels
+
+    // Chance for +1 SPIN symbol on reels
     if (Math.random() < 0.18) {
-      const allSingle = [];
+      const singles = [];
       for (let c = 0; c < COLS; c++)
         for (const s of grid[c])
-          if (s.height === 1) allSingle.push(s);
-      if (allSingle.length) {
-        const pick = allSingle[Math.floor(Math.random() * allSingle.length)];
-        pick.boost = '+1';
+          if (s.height === 1) singles.push(s);
+      if (singles.length) {
+        singles[Math.floor(Math.random() * singles.length)].boost = '+1';
       }
     }
     renderGrid();
@@ -1554,7 +1659,7 @@ async function runFreeSpins(state) {
     const win = await resolveCascades(true);
     totalWin += win;
 
-    // At end of every free spin, 1 free spin awarded for each +1 Spin symbol on reels
+    // At end of every free spin: +1 spin per +1 Spin symbol on reels
     let extraSpins = 0;
     for (let c = 0; c < COLS; c++)
       for (const s of grid[c])
@@ -1595,18 +1700,18 @@ function showTotalWinScreen(spinsTotal, winAmount) {
       resolve();
     };
     document.getElementById('shareBtn').onclick = () => {
-      showToast('Copied Total Win: ' + fmt(winAmount));
+      showToast('TOTAL WIN: ' + fmt(winAmount));
     };
   });
 }
 
 /* ============================================================================
-   11. MAIN SPIN CONTROLLER (Strict Hit Rate 33.33% Main, 0.34% FS Trigger)
+   11. MAIN SPIN FLOW (Strict PDF Hit Rates: 33.33% Main, 0.34% FS)
    ============================================================================ */
 async function doSpin(forceMode = 'normal', forceScatters = 0) {
   if (spinning) return;
   if (forceMode === 'normal' && balance < betAmount()) {
-    showToast('Insufficient balance');
+    showToast('ยอดเงินไม่พอ');
     return;
   }
 
@@ -1621,14 +1726,12 @@ async function doSpin(forceMode = 'normal', forceScatters = 0) {
   winVal.textContent = '0.00';
   winBannerTxt.textContent = 'WIN 0.00';
 
-  // Determine outcome according to PDF stats:
-  // Main Game Hit Rate = 33.33%, Free Spins Trigger = 0.34%
   if (forceMode === 'scatter') {
     generateScatterGrid(forceScatters || 4);
   } else if (forceMode === 'normal') {
-    if (Math.random() < 0.0034) { // 0.34% FS trigger rate
+    if (Math.random() < 0.0034) {
       generateScatterGrid(4);
-    } else if (Math.random() < 0.3333) { // 33.33% winning spins
+    } else if (Math.random() < 0.3333) {
       generateWinningGrid();
     } else {
       generateNonWinningGrid();
@@ -1640,15 +1743,13 @@ async function doSpin(forceMode = 'normal', forceScatters = 0) {
   }
 
   renderGrid();
-  await sleep(turbo ? 200 : 380);
+  await sleep(turbo ? 180 : 340);
 
   const scatters = countScatters();
   let totalWin = 0;
 
   if (scatters >= 4) {
-    // Prepare Scatter reveals on reels before intro
     const state = createFreeSpinsState();
-    const revealIdx = Math.floor(Math.random() * state.reveals.length);
     let i = 0;
     for (let c = 0; c < COLS; c++) {
       for (const s of grid[c]) {
@@ -1659,7 +1760,7 @@ async function doSpin(forceMode = 'normal', forceScatters = 0) {
       }
     }
     renderGrid();
-    await sleep(600);
+    await sleep(550);
 
     await showFreeSpinsIntro(state);
     const fsWin = await runFreeSpins(state);
@@ -1685,12 +1786,12 @@ async function doSpin(forceMode = 'normal', forceScatters = 0) {
   spinning = false;
 
   if (autoPlay && !inFreeSpins) {
-    setTimeout(() => { if (autoPlay && !spinning) doSpin('normal'); }, 450);
+    setTimeout(() => { if (autoPlay && !spinning) doSpin('normal'); }, 420);
   }
 }
 
 /* ============================================================================
-   12. FEATURE BUY (PDF Page 8: 75x Bet = 750.00 at 20.00)
+   12. FEATURE BUY (75x Bet)
    ============================================================================ */
 function openFeatureBuy() {
   if (spinning || inFreeSpins) return;
@@ -1700,7 +1801,7 @@ function openFeatureBuy() {
 }
 
 /* ============================================================================
-   13. PWA INSTALLABILITY (Dynamic Manifest + Service Worker)
+   13. PWA INSTALLABILITY
    ============================================================================ */
 let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
@@ -1712,15 +1813,14 @@ async function triggerInstall() {
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     const choice = await deferredInstallPrompt.userChoice;
-    if (choice.outcome === 'accepted') showToast('ติดตั้งแอปสำเร็จ');
+    if (choice.outcome === 'accepted') showToast('ติดตั้งแอปสำเร็จ 📲');
     deferredInstallPrompt = null;
   } else {
-    showToast('กดเมนูเบราว์เซอร์ > เพิ่มไปที่หน้าจอโหลด');
+    showToast('เปิดผ่าน Chrome/Safari แล้วเลือก "เพิ่มไปที่หน้าจอโหลด"');
   }
 }
 
 function setupPWA() {
-  // Create dynamic manifest with canvas icon
   const canvas = document.createElement('canvas');
   canvas.width = 192; canvas.height = 192;
   const ctx = canvas.getContext('2d');
@@ -1754,7 +1854,6 @@ function setupPWA() {
 document.getElementById('tryBtn').onclick = () => {
   document.getElementById('splash').classList.add('hidden');
   resizeBoard();
-  // Initial idle board
   generateNonWinningGrid();
   renderGrid();
   updateHUD();
@@ -1770,7 +1869,7 @@ document.getElementById('fbCancelBtn').onclick = () => {
 document.getElementById('fbStartBtn').onclick = async () => {
   document.getElementById('featureBuyOverlay').classList.remove('show');
   const cost = betAmount() * 75;
-  if (balance < cost) { showToast('Insufficient balance'); return; }
+  if (balance < cost) { showToast('ยอดเงินไม่พอ'); return; }
   balance -= cost;
   updateHUD();
   spinning = true;
@@ -1786,7 +1885,7 @@ document.getElementById('fbStartBtn').onclick = async () => {
         i++;
       }
   renderGrid();
-  await sleep(600);
+  await sleep(550);
 
   await showFreeSpinsIntro(state);
   const fsWin = await runFreeSpins(state);
@@ -1804,41 +1903,37 @@ document.getElementById('minusBetBtn').onclick = () => {
   betIdx = Math.max(0, betIdx - 1);
   updateHUD();
 };
-
 document.getElementById('plusBetBtn').onclick = () => {
   if (spinning || inFreeSpins) return;
   betIdx = Math.min(BETS.length - 1, betIdx + 1);
   updateHUD();
 };
-
 document.getElementById('turboBtn').onclick = e => {
   turbo = !turbo;
   e.currentTarget.classList.toggle('active', turbo);
   showToast(turbo ? 'TURBO ON' : 'TURBO OFF');
 };
-
 document.getElementById('autoBtn').onclick = e => {
   autoPlay = !autoPlay;
   e.currentTarget.classList.toggle('active', autoPlay);
   if (autoPlay && !spinning && !inFreeSpins) doSpin('normal');
 };
-
 document.getElementById('menuBtn').onclick = () => document.getElementById('infoOverlay').classList.add('show');
 document.getElementById('hdrPaytableBtn').onclick = () => document.getElementById('infoOverlay').classList.add('show');
 document.getElementById('infoCloseBtn').onclick = () => document.getElementById('infoOverlay').classList.remove('show');
 
-// Asset Uploader triggers
-const openAssets = () => {
-  renderAssetSlots();
-  document.getElementById('assetOverlay').classList.add('show');
+/* Direct file pickers (visible inside label — works on Android/iOS/Hub WebView) */
+const handleFilesGlobal = e => {
+  if (e.target.files && e.target.files.length) {
+    handleBatchFiles(e.target.files);
+    e.target.value = '';
+  }
 };
-document.getElementById('splashAssetBtn').onclick = openAssets;
-document.getElementById('hdrAssetBtn').onclick = openAssets;
+document.getElementById('splashFileInput').onchange = handleFilesGlobal;
+document.getElementById('hdrFileInput').onchange = handleFilesGlobal;
+document.getElementById('batchFileInput').onchange = handleFilesGlobal;
 document.getElementById('closeAssetsBtn').onclick = () => document.getElementById('assetOverlay').classList.remove('show');
 document.getElementById('clearAssetsBtn').onclick = clearAllAssetsDB;
-document.getElementById('batchFileInput').onchange = e => handleBatchFiles(e.target.files);
-
-// Install buttons
 document.getElementById('installBtnSplash').onclick = triggerInstall;
 document.getElementById('hdrInstallBtn').onclick = triggerInstall;
 
@@ -1853,16 +1948,6 @@ window.addEventListener('resize', () => {
   setupPWA();
   await loadAssetsFromDB();
   applyAssetsToUI();
-  // Populate initial procedural Qilin on splash
-  if (!assetStore.qilinArt) {
-    document.getElementById('splashQilinBox').innerHTML = getQilinBannerSVG();
-  }
-  // Populate overlay hosts
-  document.getElementById('fsIntroQilinHost').innerHTML =
-    assetStore.qilinArt ? `<img class="fs-qilin-bg" src="${assetStore.qilinArt}">` : getQilinBannerSVG();
-  document.getElementById('twQilinHost').innerHTML =
-    assetStore.qilinArt ? `<img class="fs-qilin-bg" src="${assetStore.qilinArt}">` : getQilinBannerSVG();
-
   updateHUD();
 })();
 </script>
